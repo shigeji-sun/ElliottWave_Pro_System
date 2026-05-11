@@ -1,0 +1,5 @@
+Package: ElliottWavePro
+Title: ElliottWave Pro Trading System
+Version: 2.9.2
+Description: Professional Elliott Wave analysis tool for R/Shiny.
+Encoding: UTF-8
