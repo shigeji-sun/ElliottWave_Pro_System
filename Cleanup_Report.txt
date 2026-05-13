@@ -1,0 +1,385 @@
+=== DebugTool7_Cleanup ログ ===
+実行日時: 20251223_135527 
+バックアップ: backup_removed_20251223_135527.zip 
+削除対象:
+  
+
+=== DebugTool7_Cleanup ログ ===
+実行日時: 20251223_141206 
+バックアップ: backup_removed_20251223_141206.zip 
+削除対象:
+  
+
+=== DebugTool7_Cleanup ログ ===
+実行日時: 20251225_151412 
+バックアップ: backup_removed_20251225_151412.zip 
+削除対象:
+  
+
+=== DebugTool7_Cleanup ログ ===
+実行日時: 20251225_153032 
+バックアップ: backup_removed_20251225_153032.zip 
+削除対象:
+  
+
+=== DebugTool7_Cleanup ログ ===
+実行日時: 20251226_093737 
+バックアップ: backup_removed_20251226_093737.zip 
+削除対象:
+  
+
+=== DebugTool7_Cleanup ログ ===
+実行日時: 20251226_093737 
+バックアップ: backup_removed_20251226_093737.zip 
+削除対象:
+  
+
+
+=== クリーンアップ完了 ===
+バックアップファイル: backup_removed_20251226_093737.zip 
+ログ: Cleanup_Report.txt 
+現行構成は変更されていません。
+
+========== UTF-8 再保存処理 開始 ==========
+対象ファイル数: 21 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/app.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/copy_and_check.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/copy_and_check_run.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/DebugTool7_Cleanup.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/DebugTool7_FullRecord.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/DebugTool7_StructureCheck.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/DebugTool7_StructureSetup_v2.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/debugTool7_VersionPolicy.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/modules/debug_module.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/modules/fileInput_module.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/modules/oscillator_module.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/modules/plot_module.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/load_data.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/load_data_old.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/plotting.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/plotting_old.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/stats.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/stats_old.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/utils.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/utils_old.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/ディレクトリ構成（完全版）.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/ディレクトリ構成（完全版）.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/app.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/copy_and_check.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/copy_and_check_run.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/DebugTool7_Cleanup.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/DebugTool7_FullRecord.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/DebugTool7_StructureCheck.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/DebugTool7_StructureSetup_v2.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/debugTool7_VersionPolicy.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/modules/debug_module.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/modules/fileInput_module.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/modules/oscillator_module.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/modules/plot_module.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/load_data.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/load_data_old.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/plotting.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/plotting_old.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/stats.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/stats_old.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/utils.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/R/utils_old.R 
+[UTF-8再保存] C:/Users/user/Desktop/test7/debugTool7/ディレクトリ構成（完全版）.R 
+
+========== UTF-8 再保存処理 完了 ==========
+
+============================================================
+【DebugTool7 Cleanup 実行結果サマリー】
+
+結果:
+  ・不要フォルダは存在しませんでした（＝理想的なクリーン状態）
+  ・バックアップファイル（ZIP）とログが正常に生成されました
+  ・現行構成に一切の変更はありません
+
+意味:
+  → あなたの DebugTool7 プロジェクト環境は完全に健全です。
+     削除・修正すべき一時フォルダや破損ファイルは存在しません。
+
+生成されたファイル:
+  1. backup_removed_20251226_093737.zip   ：バックアップアーカイブ（空の場合あり）
+  2. Cleanup_Report.txt  ：実行内容・日時・対象フォルダの記録
+
+これらのファイルは環境操作の履歴証拠として残ります。
+特にチーム開発やGit管理時に、クリーンアップ日時の明示に有用です。
+
+次に行うべきステップ:
+  ① RStudioを再起動（不要ですが念のためメモリをクリア）
+  ② 以下を実行して構成チェックへ進む:
+     source('DebugTool7_StructureSetup_v2.R', encoding = 'UTF-8')
+
+============================================================
+【完了】Cleanup処理は正常に終了しました。
+============================================================
+
+
+=== DebugTool7_Cleanup ログ ===
+実行日時: 2025-12-26 10:06:07.916834 
+結果: 不要フォルダなし（クリーン状態）
+次の推奨手順: StructureSetup_v2.R に進む
+------------------------------------------------------------
+
+=== DebugTool7_Cleanup ログ ===
+実行日時: 20251226_100607 
+バックアップ: backup_removed_20251226_100607.zip 
+削除対象:
+  
+
+------------------------------------------------------------
+DebugTool7 Cleanup 正常完了レポート
+実行日時: 2025-12-26 10:06:07.949227 
+環境状態: 正常（不要フォルダなし・UTF-8再保存済）
+バックアップ: backup_removed_20251226_100607.zip 
+今後の推奨手順: StructureSetup_v2.R に進む
+------------------------------------------------------------
+
+
+=== DebugTool7_Cleanup ログ ===
+実行日時: 2025-12-26 10:06:39.239247 
+結果: 不要フォルダなし（クリーン状態）
+次の推奨手順: StructureSetup_v2.R に進む
+------------------------------------------------------------
+
+=== DebugTool7_Cleanup ログ ===
+実行日時: 20251226_100639 
+バックアップ: backup_removed_20251226_100639.zip 
+削除対象:
+  
+
+------------------------------------------------------------
+DebugTool7 Cleanup 正常完了レポート
+実行日時: 2025-12-26 10:06:39.269643 
+環境状態: 正常（不要フォルダなし・UTF-8再保存済）
+バックアップ: backup_removed_20251226_100639.zip 
+今後の推奨手順: StructureSetup_v2.R に進む
+------------------------------------------------------------
+
+
+=== DebugTool7_Cleanup ログ ===
+実行日時: 2025-12-26 10:21:42.476174 
+結果: 不要フォルダなし（クリーン状態）
+次の推奨手順: StructureSetup_v2.R に進む
+------------------------------------------------------------
+
+=== DebugTool7_Cleanup ログ ===
+実行日時: 20251226_102142 
+バックアップ: backup_removed_20251226_102142.zip 
+削除対象:
+  
+
+------------------------------------------------------------
+DebugTool7 Cleanup 正常完了レポート
+実行日時: 2025-12-26 10:21:42.501733 
+環境状態: 正常（不要フォルダなし・UTF-8再保存済）
+バックアップ: backup_removed_20251226_102142.zip 
+今後の推奨手順: StructureSetup_v2.R に進む
+------------------------------------------------------------
+
+
+============================================================
+DebugTool7 Cleanup ログ（クリーン状態）
+実行日時: 2025-12-26 10:58:11.335725 
+結果: 不要フォルダなし（クリーン）
+作業ディレクトリ:
+ C:/Users/user/Desktop/test7/debugTool7 
+解析対象階層:
+�t�H���_�[ �p�X�̈ꗗ:  �{�����[�� Windows
+�{�����[�� �V���A���ԍ��� D2DF-9D67 �ł�
+C:.
+|   .gitignore
+|   .Rhistory
+|   app.R
+|   backup_removed_20251223_135527.zip
+|   backup_removed_20251223_141206.zip
+|   backup_removed_20251225_151412.zip
+|   backup_removed_20251225_153032.zip
+|   backup_removed_20251226_093737.zip
+|   backup_removed_20251226_100607.zip
+|   backup_removed_20251226_100639.zip
+|   backup_removed_20251226_102142.zip
+|   Cleanup_Report.txt
+|   copy_and_check.R
+|   copy_and_check_run.R
+|   debug7.Rproj
+|   DebugTool7_Cleanup.-old R
+|   DebugTool7_Cleanup.R
+|   DebugTool7_FullRecord.R
+|   DebugTool7_StructureCheck.R
+|   DebugTool7_StructureSetup_v2.R
+|   debugTool7_VersionPolicy.R
+|   R Markdown �p�t���[�`���[�g�T���v��.Rmd
+|   �f�B���N�g���\���i���S�Łj.R
+|   
++---inst
++---modules
+|       debug_module.R
+|       fileInput_module.R
+|       oscillator_module.R
+|       plot_module.R
+|       
++---R
+|       load_data.R
+|       load_data_old.R
+|       plotting.R
+|       plotting_old.R
+|       stats.R
+|       stats_old.R
+|       utils.R
+|       utils_old.R
+|       
+\---tests
+    \---test-data
+            10min.csv
+            15min.csv
+            1min.csv
+            20min.csv
+            30min.csv
+            3min.csv
+            5min.csv
+            60min.csv
+            N225f_2021.xlsx
+            
+------------------------------------------------------------
+今後の推奨手順: StructureSetup_v2.R に進む
+============================================================
+
+
+============================================================
+DebugTool7 Cleanup 実行詳細ログ
+実行日時: 20251226_105811 
+バックアップ: backup_removed_20251226_105811.zip 
+削除対象:
+  
+
+解析対象階層構造:
+�t�H���_�[ �p�X�̈ꗗ:  �{�����[�� Windows
+�{�����[�� �V���A���ԍ��� D2DF-9D67 �ł�
+C:.
+|   .gitignore
+|   .Rhistory
+|   app.R
+|   backup_removed_20251223_135527.zip
+|   backup_removed_20251223_141206.zip
+|   backup_removed_20251225_151412.zip
+|   backup_removed_20251225_153032.zip
+|   backup_removed_20251226_093737.zip
+|   backup_removed_20251226_100607.zip
+|   backup_removed_20251226_100639.zip
+|   backup_removed_20251226_102142.zip
+|   backup_removed_20251226_105811.zip
+|   Cleanup_Report.txt
+|   copy_and_check.R
+|   copy_and_check_run.R
+|   debug7.Rproj
+|   DebugTool7_Cleanup.-old R
+|   DebugTool7_Cleanup.R
+|   DebugTool7_FullRecord.R
+|   DebugTool7_StructureCheck.R
+|   DebugTool7_StructureSetup_v2.R
+|   debugTool7_VersionPolicy.R
+|   R Markdown �p�t���[�`���[�g�T���v��.Rmd
+|   �f�B���N�g���\���i���S�Łj.R
+|   
++---inst
++---modules
+|       debug_module.R
+|       fileInput_module.R
+|       oscillator_module.R
+|       plot_module.R
+|       
++---R
+|       load_data.R
+|       load_data_old.R
+|       plotting.R
+|       plotting_old.R
+|       stats.R
+|       stats_old.R
+|       utils.R
+|       utils_old.R
+|       
+\---tests
+    \---test-data
+            10min.csv
+            15min.csv
+            1min.csv
+            20min.csv
+            30min.csv
+            3min.csv
+            5min.csv
+            60min.csv
+            N225f_2021.xlsx
+            
+============================================================
+
+------------------------------------------------------------
+DebugTool7 Cleanup 正常完了レポート
+実行日時: 2025-12-26 10:58:12.108555 
+環境状態: 正常（UTF-8再保存済・階層構造記録含む）
+バックアップ: backup_removed_20251226_105811.zip 
+作業ディレクトリ: C:/Users/user/Desktop/test7/debugTool7 
+
+解析対象階層（tree /F /A 出力）:
+�t�H���_�[ �p�X�̈ꗗ:  �{�����[�� Windows
+�{�����[�� �V���A���ԍ��� D2DF-9D67 �ł�
+C:.
+|   .gitignore
+|   .Rhistory
+|   app.R
+|   backup_removed_20251223_135527.zip
+|   backup_removed_20251223_141206.zip
+|   backup_removed_20251225_151412.zip
+|   backup_removed_20251225_153032.zip
+|   backup_removed_20251226_093737.zip
+|   backup_removed_20251226_100607.zip
+|   backup_removed_20251226_100639.zip
+|   backup_removed_20251226_102142.zip
+|   backup_removed_20251226_105811.zip
+|   Cleanup_Report.txt
+|   copy_and_check.R
+|   copy_and_check_run.R
+|   debug7.Rproj
+|   DebugTool7_Cleanup.-old R
+|   DebugTool7_Cleanup.R
+|   DebugTool7_FullRecord.R
+|   DebugTool7_StructureCheck.R
+|   DebugTool7_StructureSetup_v2.R
+|   debugTool7_VersionPolicy.R
+|   R Markdown �p�t���[�`���[�g�T���v��.Rmd
+|   �f�B���N�g���\���i���S�Łj.R
+|   
++---inst
++---modules
+|       debug_module.R
+|       fileInput_module.R
+|       oscillator_module.R
+|       plot_module.R
+|       
++---R
+|       load_data.R
+|       load_data_old.R
+|       plotting.R
+|       plotting_old.R
+|       stats.R
+|       stats_old.R
+|       utils.R
+|       utils_old.R
+|       
+\---tests
+    \---test-data
+            10min.csv
+            15min.csv
+            1min.csv
+            20min.csv
+            30min.csv
+            3min.csv
+            5min.csv
+            60min.csv
+            N225f_2021.xlsx
+            
+今後の推奨手順: StructureSetup_v2.R に進む
+------------------------------------------------------------
+
