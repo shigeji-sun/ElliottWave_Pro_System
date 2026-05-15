@@ -161,12 +161,18 @@ dashboardPage(
               shapes.forEach(function(sh) {
                 if(sh.is_tri) {
                   evt.preventDefault();
-                  var scale = (evt.deltaY > 0) ? 0.92 : 1.08; // 感度を少し上げる
+                  var scale = (evt.deltaY > 0) ? 0.90 : 1.10; // 感度を調整
                   sh.current_s *= scale;
+                  
+                  // 現在のパスから頂点の座標を取得し、中心からの相対距離でスケーリング
                   var xr = el.layout.xaxis.range, yr = el.layout.yaxis.range;
                   var tw = (new Date(xr[1]).getTime() - new Date(xr[0]).getTime()) * 0.15 * sh.current_s;
                   var yh_log = (parseFloat(yr[1]) - parseFloat(yr[0])) * 0.2 * sh.current_s;
-                  var y_top = Math.pow(10, sh.cy_log + yh_log), y_btm = Math.pow(10, sh.cy_log - yh_log);
+                  
+                  // ドラッグ移動後の座標(sh.cx, sh.cy_log)を維持しつつ、サイズのみ変更
+                  var y_top = Math.pow(10, sh.cy_log + yh_log);
+                  var y_btm = Math.pow(10, sh.cy_log - yh_log);
+                  
                   sh.path = 'M ' + (sh.cx - tw) + ',' + y_btm + ' L ' + (sh.cx + tw) + ',' + y_btm + ' L ' + sh.cx + ',' + y_top + ' Z';
                   needs_update = true;
                 }
@@ -194,6 +200,18 @@ dashboardPage(
                 var sh = shapes[idx]; if(!sh) continue;
                 
                 sh.editable = true; sh.captureevents = true;
+
+                // --- 三角形の移動座標同期 ---
+                if(sh.is_tri && sh.path) {
+                  var p = sh.path.replace(/[MLZ]/g, '').trim().split(/[ ,]+/);
+                  if(p.length >= 6) {
+                    var x_btm_l = parseFloat(p[0]), y_btm = parseFloat(p[1]);
+                    var x_btm_r = parseFloat(p[2]);
+                    var x_top = parseFloat(p[4]), y_top = parseFloat(p[5]);
+                    sh.cx = x_top;
+                    sh.cy_log = (Math.log10(y_top) + Math.log10(y_btm)) / 2;
+                  }
+                }
 
                 // --- 賢いオートスナップ (近くに節目がある場合のみ発動) ---
                 if(sh.type === 'line') {
