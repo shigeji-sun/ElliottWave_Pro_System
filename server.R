@@ -80,67 +80,60 @@ shinyServer(function(input, output, session) {
     log_info(paste0("文字「", input$tool_text_commit$text, "」を固定しました"))
   })
 
-  # --- 自動スクリプト（波動解析）の実行回路 (適正化) ---
-  update_wave_analysis <- function() {
-    if (!input$opt_wave) return()
+  # --- 波動解析・細分化回路 (価格データ変更時のみ計算) ---
+  zigzag_shapes <- reactive({
+    if (!input$opt_wave) return(list())
     df <- if (input$tf_active == "high") data_high() else data_low()
-    if (is.null(df) || nrow(df) < 20) return()
+    if (is.null(df) || nrow(df) < 20) return(list())
     
-    tryCatch({
-      source("R/wave_detect.R", local = TRUE)
-      zz <- detect_zigzag(df, threshold = 0.01)
-      if (!is.null(zz) && nrow(zz) >= 2) {
-        zz_shapes <- lapply(1:(nrow(zz)-1), function(i) {
-          list(
-            type = "line", x0 = zz$DateTime[i], y0 = zz$Price[i],
-            x1 = zz$DateTime[i+1], y1 = zz$Price[i+1],
-            line = list(color = "rgba(255, 0, 0, 0.4)", width = 2, dash = "dot"),
-            editable = FALSE, is_zigzag = TRUE
-          )
-        })
-        all_shapes <- c(stored_shapes(), zz_shapes)
-        plotlyProxy("main_chart", session) %>% 
-          plotlyProxyInvoke("relayout", list(shapes = all_shapes))
-        log_info(paste0("ZigZag解析完了: ", nrow(zz), "点"))
-      }
-    }, error = function(e) {
-      log_info(paste("波動解析エラー:", e$message))
-    })
-  }
+    # R/wave_logic.R の高速解析エンジンを呼び出し
+    # (内部で自動的にホルダーキャッシュが働きます)
+    calculate_zigzag_shapes(df, threshold = 0.01)
+  })
 
-  # --- JSON同期門 (Rは脇役に徹し、記録と計算のみを行う) ---
+  # チャート反映の統合回路 (図形描画と波動解析を並行して合成)
+  observe({
+    user_s <- stored_shapes()
+    zz_s   <- zigzag_shapes()
+    
+    # 図形データと波動解析データを合体させてチャートへ送る
+    all_shapes <- c(user_s, zz_s)
+    plotlyProxy("main_chart", session) %>% 
+      plotlyProxyInvoke("relayout", list(shapes = all_shapes))
+    
+    if (length(zz_s) > 0) {
+      log_info(paste0("ZigZag解析表示完了: ", length(zz_s) + 1, "点"))
+    }
+  })
+
+  # --- JSON同期門 (図形データの記録・保存を最優先し、解析とは分離) ---
   observeEvent(input$sync_shapes_json, {
     req(input$sync_shapes_json)
     raw_shapes <- jsonlite::fromJSON(input$sync_shapes_json, simplifyVector = FALSE)
     raw_shapes <- force_list(raw_shapes)
     
-    # 自動計算されたZigZagなどは保存対象から除外する
+    # 自動計算されたZigZagなどは保存対象から除外（ユーザーの描画のみを抽出）
     shapes <- Filter(function(s) is.null(s$is_zigzag) || !s$is_zigzag, raw_shapes)
     
     if (!identical(shapes, stored_shapes())) {
-      log_info("図形データを保存し、自動スクリプトを実行します")
+      # 描画の保存は瞬時に終わらせる
       undo_stack(c(list(list(shapes = stored_shapes(), annos = stored_annotations())), undo_stack()))
       stored_shapes(shapes)
       save_drawings(shapes, stored_annotations())
-      # 描画後に自動で波動解析を回す
-      update_wave_analysis()
+      # ここで重い解析(update_wave_analysis)を直接呼ばないことで、描画レスポンスを向上
     }
   }, ignoreNULL = FALSE)
 
 
-  # --- 文字入力・同期門 (js_add_text 門の正式開通) ---
+  # --- 文字入力・同期門 ---
   observeEvent(input$sync_annotations_json, {
     req(input$sync_annotations_json)
     annos <- jsonlite::fromJSON(input$sync_annotations_json, simplifyVector = FALSE)
     annos <- force_list(annos)
     
     if (!identical(annos, stored_annotations())) {
-      # 診断用タグ: js_add_text
-      log_info("文字データを保存し、自動スクリプトを実行します")
       stored_annotations(annos)
       save_drawings(stored_shapes(), annos)
-      # 描画後に自動で波動解析を回す
-      update_wave_analysis()
     }
   }, ignoreNULL = FALSE)
 

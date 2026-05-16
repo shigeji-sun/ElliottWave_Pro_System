@@ -1260,3 +1260,65 @@ trace(source) 設定完了
 ==== DebugTool7 source() トレース開始 ====
 開始時刻: 1769509245 
 trace(source) 設定完了
+
+
+==================================================
+[TRACE START] 2026-05-15 18:49:29.086508
+Root: C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System
+==================================================
+
+==== [DEBUG START] 環境および追跡エンジンの監査 ====
+監査結果:
+  [なし] .Rprofile
+  [なし] ~/.Rprofile
+  [存在] C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+[2026-05-15 18:49:30.481585] source( file.path("R", "drawing_tools.R") )
+[2026-05-15 18:50:11.063374] source( "R/wave_detect.R" )
+[2026-05-15 18:50:12.006583] source( "R/wave_detect.R" )
+[2026-05-15 18:50:27.034878] source( "R/wave_detect.R" )
+[2026-05-15 18:50:27.955979] source( "R/wave_detect.R" )
+[2026-05-15 18:50:34.336846] source( "R/wave_detect.R" )
+[2026-05-15 18:50:35.193014] source( "R/wave_detect.R" )
+[2026-05-15 18:50:56.71448] source( "R/wave_detect.R" )
+[2026-05-15 18:50:57.56658] source( "R/wave_detect.R" )
+[2026-05-15 18:51:03.353579] source( "R/wave_detect.R" )
+[2026-05-15 18:51:04.301864] source( "R/wave_detect.R" )
+[2026-05-15 18:51:09.778309] source( "R/wave_detect.R" )
+[2026-05-15 18:51:10.721704] source( "R/wave_detect.R" )
+[2026-05-15 18:51:35.189379] source( "R/wave_detect.R" )
+[2026-05-15 18:51:36.2675] source( "R/wave_detect.R" )
+[2026-05-15 18:51:38.869213] source( "R/wave_detect.R" )
+[2026-05-15 18:51:39.696249] source( "R/wave_detect.R" )
+[2026-05-15 18:51:40.528947] source( "R/wave_detect.R" )
+[2026-05-15 18:51:41.420917] source( "R/wave_detect.R" )
+[2026-05-15 18:51:43.041722] source( "R/wave_detect.R" )
+[2026-05-15 18:51:43.458371] source( "R/wave_detect.R" )
+[2026-05-15 18:51:44.001498] source( "R/wave_detect.R" )
+[2026-05-15 18:51:44.48333] source( "R/wave_detect.R" )
+[2026-05-15 18:51:44.899839] source( "R/wave_detect.R" )
+[2026-05-15 18:51:45.298803] source( "R/wave_detect.R" )
+[2026-05-15 18:51:46.07895] source( "R/wave_detect.R" )
+[2026-05-15 18:51:46.689688] source( "R/wave_detect.R" )
+[2026-05-15 18:51:48.44185] source( "R/wave_detect.R" )
+[2026-05-15 18:51:49.195631] source( "R/wave_detect.R" )
+[2026-05-15 18:51:50.002971] source( "R/wave_detect.R" )
+[2026-05-15 18:51:50.789085] source( "R/wave_detect.R" )
+[2026-05-15 18:51:51.912721] source( "R/wave_detect.R" )
+[2026-05-15 18:51:56.414525] source( "R/wave_detect.R" )
+[2026-05-15 18:51:57.52699] source( "R/wave_detect.R" )
+[2026-05-15 19:04:47.131114] source( "R/wave_detect.R" )
+[2026-05-15 19:04:47.961858] source( "R/wave_detect.R" )
+[2026-05-15 19:04:52.922106] source( "R/wave_detect.R" )
+[2026-05-15 19:04:53.774809] source( "R/wave_detect.R" )
+[2026-05-15 19:04:58.37728] source( "R/wave_detect.R" )
+[2026-05-15 19:04:59.228572] source( "R/wave_detect.R" )
+[2026-05-15 19:05:02.133761] source( "R/wave_detect.R" )
+[2026-05-15 19:05:02.996346] source( "R/wave_detect.R" )
+[2026-05-15 19:05:06.560311] source( "R/wave_detect.R" )
+[2026-05-15 19:05:07.48383] source( "R/wave_detect.R" )
+[2026-05-15 19:05:11.633592] source( "R/wave_detect.R" )
+[2026-05-15 19:05:12.508101] source( "R/wave_detect.R" )
+[2026-05-15 19:05:20.87396] source( "R/wave_detect.R" )
+[2026-05-15 19:05:21.739494] source( "R/wave_detect.R" )
+[2026-05-15 19:05:23.134747] source( "R/wave_detect.R" )
+[2026-05-15 19:05:23.99879] source( "R/wave_detect.R" )

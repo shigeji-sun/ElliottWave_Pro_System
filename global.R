@@ -23,6 +23,10 @@ if (file.exists(WAVE_ENGINE_PATH)) {
   message("⚠️ [Warning] wave_detect.R not found at: ", WAVE_ENGINE_PATH)
 }
 
+# --- 細分化モジュールの読み込み (サクサク稼働のためのキャッシュ管理・ロジック分離) ---
+source("R/cache_manager.R")
+source("R/wave_logic.R")
+
 # --- ユーティリティ関数 ---
 
 # 描画データの保存

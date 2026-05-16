@@ -1,26 +1,39 @@
-#C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/app.R
+# C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/app.R
+# ==============================================================================
+# ElliottWave Pro システム: 正規起動・統合制御エントリポイント (自己修復版)
+# ==============================================================================
 
-# --- 究極のエラー回避プロトコル ---
-# trace_log 不在によるクラッシュを物理的に阻止します
-assign("trace_log", tempfile(), envir = .GlobalEnv)
+# --- 1. 旧デバッグの「残像」を強制排除 (負のスパイラル脱出) ---
+# source() 関数にかかっている古い追跡命令を、何よりも先に解除します。
 try(base::untrace(base::source), silent = TRUE)
+
+# --- 2. デバッグ環境の初期化 ---
+# 正規のデバッグエンジンを読み込み、新しいログ出力を開始します。
+if (file.exists("R/debug_source_trace.R")) {
+  source("R/debug_source_trace.R")
+}
+
+# --- 3. システム構成の自己診断を実行 ---
+# ここで作図ツールなどのファイル整合性をチェックします。
+if (file.exists("R/ui_diagnose.R")) {
+  source("R/ui_diagnose.R")
+}
 
 library(shiny)
 library(plotly)
 library(shinyjs)
 library(shinydashboard)
-library(DT)
-library(dplyr)
-library(lubridate)
 
-# 診断ツール（エラーの源）を通さず、本体ファイルのみを安全に結合
-message(">>> Loading core system files (UI/SERVER/GLOBAL)...")
+# --- 4. アプリ本体ファイルの読み込み ---
+# ここで不具合（読み込みエラーなど）があればデバッグエンジンが記録します。
+message(">>> 本体システムのロードを開始します...")
 
-# global.R に必要な定義をすべて読み込む
-source("global.R", local = FALSE)
-source("ui.R", local = FALSE)
-source("server.R", local = FALSE)
+if (file.exists("global.R")) source("global.R", local = TRUE)
+if (file.exists("ui.R"))     source("ui.R", local = TRUE)
+if (file.exists("server.R")) source("server.R", local = TRUE)
 
-# 起動
-message(">>> Starting ElliottWave Pro System (Clean Start)...")
+# --- 5. アプリケーションの起動 ---
+message(">>> システムを起動します。")
+
+# global.R で定義された ui, server を使用
 shinyApp(ui = ui, server = server)
