@@ -1322,3 +1322,58 @@ Root: C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System
 [2026-05-15 19:05:21.739494] source( "R/wave_detect.R" )
 [2026-05-15 19:05:23.134747] source( "R/wave_detect.R" )
 [2026-05-15 19:05:23.99879] source( "R/wave_detect.R" )
+
+
+==================================================
+[TRACE START] 2026-05-17 08:36:16.937542
+Root: C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System
+==================================================
+
+
+==================================================
+[ULTIMATE ASSET AUDIT START] 2026-05-17 09:34:46.642796
+==================================================
+1. パッケージ資産・バージョン監査結果:
+  ☁️ [READY] shiny (v1.12.1)
+  ☁️ [READY] shinydashboard (v0.7.3)
+  ☁️ [READY] plotly (v4.12.0)
+  ☁️ [READY] shinyjs (v2.1.1)
+  ☁️ [READY] DT (v0.34.0)
+  ✅ [LOADED] dplyr (v1.2.0)
+  ☁️ [READY] lubridate (v1.9.4)
+  ✅ [LOADED] htmlwidgets (v1.6.4)
+
+2. global.R 依存関係監査:
+  [存在] global.R
+    -> 連動ファイル検知: source(WAVE_ENGINE_PATH)
+    -> 連動ファイル検知: source("R/cache_manager.R")
+    -> 連動ファイル検知: source("R/wave_logic.R")
+
+3. 開発標準ツール監査:
+  ✅ devtools
+  ✅ lintr
+  ✅ styler
+  ✅ testthat
+
+
+==================================================
+📊 【ElliottWave Pro】 システム健全性レポート (2026-05-17 09:41:59.5002)
+==================================================
+
+【手順 1/4】 パソコンの起動設定を確認しています...
+  📢 設定ファイルが見つかりました: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+  ✅ このファイルの中身はクリーンで、正常です。
+
+【手順 2/4】 アプリを動かすための『道具（パッケージ）』を点検しています...
+  ✅ shiny (画面表示の基本): 準備完了 (v1.12.1)
+  ✅ plotly (チャート描画): 準備完了 (v4.12.0)
+  ✅ shinyjs (ボタン操作の補助): 準備完了 (v2.1.1)
+  ✅ dplyr (データ計算): 準備完了 (v1.2.0)
+
+【手順 3/4】 アプリの心臓部（global.R）の繋がりを点検しています...
+  ✅ global.R は正しい場所にあります。
+
+【手順 4/4】 最後に、これから動くプログラムの監視を開始します...
+  ✅ 監視スタート。不具合があればここに自動的に記録されます。
+
+--- 監査レポート 終了 ---
