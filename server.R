@@ -155,8 +155,15 @@ server <- function(input, output, session) {
     }
     session$sendCustomMessage("set_js_tool", tool)
     
-    # 他のツールでも、以前のモードをリセットしてから切り替える
-    target_mode <- switch(tool, "line"="drawline", "rect"="drawrect", "circle"="drawcircle", "pan")
+    # [整合性] すべてのツールモードを網羅し、命令の欠落を解消
+    target_mode <- switch(tool, 
+      "line"   = "drawline", 
+      "hline"  = "drawline", 
+      "vline"  = "drawline", 
+      "rect"   = "drawrect", 
+      "circle" = "drawcircle", 
+      "channel"= "drawline",
+      "pan")
     
     plotlyProxy("main_chart", session) %>% 
       plotlyProxyInvoke("relayout", list(dragmode = target_mode, 

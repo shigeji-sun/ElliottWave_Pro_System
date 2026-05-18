@@ -34,19 +34,27 @@ ui <- dashboardPage(
           if(el) Plotly.relayout(el, { 'xaxis.range': msg.xr, 'yaxis.range': msg.yr });
         });
 
+        // 日付・座標の安全な取得 (文字列・数値両対応)
+        function get_ms(val) {
+          if(!val) return 0;
+          var d = new Date(val);
+          return isNaN(d.getTime()) ? parseFloat(val) : d.getTime();
+        }
+
         // スナップ計算 (しきい値付き：近くに高値・安値がある場合のみ吸着)
         function get_nearest_snap(el, target_x, target_y) {
           if(!el._candleData) return {y: target_y, x: target_x};
           var d = el._candleData;
-          var tx = (typeof target_x === 'number') ? target_x : new Date(target_x).getTime();
+          var tx = get_ms(target_x);
           var best_idx = 0, min_dx = Infinity;
           for(var i=0; i<d.x.length; i++) {
-            var dx = Math.abs(new Date(d.x[i]).getTime() - tx);
+            var dx = Math.abs(get_ms(d.x[i]) - tx);
             if(dx < min_dx) { min_dx = dx; best_idx = i; }
           }
           
           // Xのしきい値判定 (バー2本分程度の距離)
-          var x_range = Math.abs(new Date(el.layout.xaxis.range[1]).getTime() - new Date(el.layout.xaxis.range[0]).getTime());
+          var xr = el.layout.xaxis.range;
+          var x_range = Math.abs(get_ms(xr[1]) - get_ms(xr[0]));
           if(min_dx > x_range * 0.02) return {y: target_y, x: target_x};
 
           var prices = [d.high[best_idx], d.low[best_idx], d.open[best_idx], d.close[best_idx]].filter(Boolean);
@@ -66,15 +74,16 @@ ui <- dashboardPage(
 
         Shiny.addCustomMessageHandler('js_add_triangle', function(msg) {
           var el = document.getElementById('main_chart'); if(!el) return;
-          // 円描画バグを防ぐため、強制的にpanモードへリセット
           Plotly.relayout(el, { dragmode: 'pan' });
           
           var xr = el.layout.xaxis.range, yr = el.layout.yaxis.range;
-          var cx = (new Date(xr[0]).getTime() + new Date(xr[1]).getTime()) / 2;
+          var t0 = get_ms(xr[0]), t1 = get_ms(xr[1]);
+          var cx = (t0 + t1) / 2;
           var cy_log = (parseFloat(yr[0]) + parseFloat(yr[1])) / 2;
-          var tw = (new Date(xr[1]).getTime() - new Date(xr[0]).getTime()) * 0.15; 
+          var tw = (t1 - t0) * 0.15; 
           var yh_log = (parseFloat(yr[1]) - parseFloat(yr[0])) * 0.2; 
           var y_top = Math.pow(10, cy_log + yh_log), y_btm = Math.pow(10, cy_log - yh_log);
+          
           var new_tri = {
             type: 'path', is_tri: true, cx: cx, cy_log: cy_log, current_s: 1.0,
             path: 'M ' + (cx - tw) + ',' + y_btm + ' L ' + (cx + tw) + ',' + y_btm + ' L ' + cx + ',' + y_top + ' Z',
@@ -166,7 +175,8 @@ ui <- dashboardPage(
                   
                   // 現在のパスから頂点の座標を取得し、中心からの相対距離でスケーリング
                   var xr = el.layout.xaxis.range, yr = el.layout.yaxis.range;
-                  var tw = (new Date(xr[1]).getTime() - new Date(xr[0]).getTime()) * 0.15 * sh.current_s;
+                  var t0 = get_ms(xr[0]), t1 = get_ms(xr[1]);
+                  var tw = (t1 - t0) * 0.15 * sh.current_s;
                   var yh_log = (parseFloat(yr[1]) - parseFloat(yr[0])) * 0.2 * sh.current_s;
                   
                   // ドラッグ移動後の座標(sh.cx, sh.cy_log)を維持しつつ、サイズのみ変更
