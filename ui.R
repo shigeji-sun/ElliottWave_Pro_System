@@ -7,7 +7,7 @@ library(shinyjs)
 if (!exists("DATA_DIR")) DATA_DIR <- "C:/Users/user/Desktop/test8/debugTool8/data_cache"
 data_files <- list.files(DATA_DIR, pattern = "\\.rds$")
 
-dashboardPage(
+ui <- dashboardPage(
   dashboardHeader(disable = TRUE),
   dashboardSidebar(disable = TRUE),
   dashboardBody(

@@ -74,6 +74,21 @@ if (file.exists("server.R")) {
               why = "サーバー側のプログラムに該当する命令が見つかりません。ボタンを押しても反応しない原因になります。")
     if (!res) all_issues[[length(all_issues) + 1]] <- paste("論理欠落:", n)
   }
+  
+  # Step C-2: 変数定義監査 (ui/server)
+  cat("\n🔍 Step C-2: 変数定義監査 (Variable Definitions)\n")
+  ui_code <- readLines("ui.R", warn = FALSE)
+  has_ui <- any(grepl("^ui\\s*(<-|=)", ui_code))
+  audit_log("Step C-2", "ui 変数の定義 (ui.R)", has_ui, 
+            detail = "app.R が読み込むための正規の変数名です。",
+            why = "ui.R 内で 'ui <-' と定義されていません。起動時にエラーになります。")
+  if(!has_ui) all_issues[[length(all_issues) + 1]] <- "ui変数未定義"
+
+  has_sv <- any(grepl("^server\\s*(<-|=)", code))
+  audit_log("Step C-2", "server 変数の定義 (server.R)", has_sv, 
+            detail = "app.R が読み込むための正規の変数名です。",
+            why = "server.R 内で 'server <-' と定義されていません。起動時にエラーになります。")
+  if(!has_sv) all_issues[[length(all_issues) + 1]] <- "server変数未定義"
 }
 
 # ---------------------------------------------------------

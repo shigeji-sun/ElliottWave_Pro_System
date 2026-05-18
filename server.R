@@ -16,7 +16,7 @@ force_list <- function(x) {
   return(x)
 }
 
-shinyServer(function(input, output, session) {
+server <- function(input, output, session) {
   if (!exists("DATA_DIR")) DATA_DIR <- "C:/Users/user/Desktop/test8/debugTool8/data_cache"
 
   stored_shapes <- reactiveVal(list())
@@ -24,6 +24,7 @@ shinyServer(function(input, output, session) {
   undo_stack <- reactiveVal(list())
   redo_stack <- reactiveVal(list())
   active_tool <- reactiveVal("pan")
+  ignore_next_sync <- reactiveVal(FALSE)
 
   # --- データ永続化 (save_drawings) ---
   save_drawings <- function(shapes, annos) {
@@ -108,6 +109,12 @@ shinyServer(function(input, output, session) {
 
   # --- JSON同期門 (図形データの記録・保存を最優先し、解析とは分離) ---
   observeEvent(input$sync_shapes_json, {
+    # [整合性] サーバー起因の更新による返信なら無視する
+    if (ignore_next_sync()) {
+      ignore_next_sync(FALSE)
+      return()
+    }
+    
     req(input$sync_shapes_json)
     raw_shapes <- jsonlite::fromJSON(input$sync_shapes_json, simplifyVector = FALSE)
     raw_shapes <- force_list(raw_shapes)
@@ -217,4 +224,4 @@ shinyServer(function(input, output, session) {
     stored_shapes(list()); stored_annotations(list())
     plotlyProxy("main_chart", session) %>% plotlyProxyInvoke("relayout", list(shapes = list(), annotations = list()))
   })
-})
+}

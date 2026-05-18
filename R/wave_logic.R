@@ -16,8 +16,6 @@ calculate_zigzag_shapes <- function(df, threshold = 0.01) {
   }
   
   # 倉庫になければ計算実行
-  # message(">>> [CALC] 新規の波動解析を開始します...")
-  source("R/wave_detect.R", local = TRUE)
   zz <- detect_zigzag(df, threshold = threshold)
   
   if (!is.null(zz) && nrow(zz) >= 2) {
@@ -32,6 +30,17 @@ create_plotly_lines <- function(zz) {
   if (is.null(zz) || nrow(zz) < 2) return(list())
   
   lapply(1:(nrow(zz)-1), function(i) {
+    list(
+      type = "line", 
+      x0 = zz$DateTime[i], y0 = zz$Price[i],
+      x1 = zz$DateTime[i+1], y1 = zz$Price[i+1],
+      line = list(color = "rgba(255, 0, 0, 0.4)", width = 2, dash = "dot"),
+      editable = FALSE, 
+      is_zigzag = TRUE
+    )
+  })
+}
+ion(i) {
     list(
       type = "line", 
       x0 = zz$DateTime[i], y0 = zz$Price[i],

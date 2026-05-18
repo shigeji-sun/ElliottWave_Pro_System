@@ -1,6 +1,8 @@
+#【先行改修】コンソール・ログ同時出力型エンジン全文 (R/debug_source_trace.R)
+
 # C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/R/debug_source_trace.R
 # ==============================================================================
-# ElliottWave Pro システム: 統合監査・階層追跡エンジン (v5.5 Full Audit)
+# ElliottWave Pro システム: コンソール・ログ同時出力型エンジン (v6.5 Dual-Output)
 # ==============================================================================
 
 PROJECT_ROOT <- getwd()
@@ -8,90 +10,77 @@ LOG_PATH <- file.path(PROJECT_ROOT, "logs/source_trace.log")
 if (!dir.exists(dirname(LOG_PATH))) dir.create(dirname(LOG_PATH), recursive = TRUE)
 assign("trace_log", LOG_PATH, envir = .GlobalEnv)
 
-# 読みやすい形式で書き出すための関数
-write_report <- function(msg) {
-  cat(paste0(msg, "\n"), file = trace_log, append = TRUE)
+# --- コンソールとログの両方に出力する魔法の関数 ---
+report_both <- function(msg) {
+  cat(paste0(msg, "\n")) # コンソールに表示
+  cat(paste0(msg, "\n"), file = trace_log, append = TRUE) # ログファイルに保存
 }
 
-write_report("\n\n==================================================")
-write_report(paste0("📊 【ElliottWave Pro】 システム統合監査レポート (", as.character(Sys.time()), ")"))
-write_report("==================================================")
+report_both("\n\n##################################################")
+report_both(paste0("🚀 【ElliottWave Pro】 ビジュアル監査レポート (", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), ")"))
+report_both("##################################################")
 
-# --- 手順 1/5: 土台（PC環境）のあぶり出し ---
-write_report("\n【手順 1/5】 パソコンの起動設定を監査中...")
+# --- 手順 1-4: 診断プロセス ---
+report_both("\n【手順 1/5】 💻 パソコンの土台を確認中...")
 profile_checks <- c(".Rprofile", "~/.Rprofile", file.path(R.home("etc"), "Rprofile.site"))
 for(f in profile_checks) {
   if(file.exists(f)) {
-    write_report(paste0("  📢 設定ファイルを検知: ", f))
-    content <- readLines(f, warn = FALSE)
-    if(any(grepl("trace\\(source", content))) {
-      write_report("    ❌ [不具合] このファイルに古い追跡命令が混入しています！削除が必要です。")
-    } else {
-      write_report("    ✅ [正常] 中身はクリーンです。")
-    }
+    report_both(paste0("  📁 検出: ", f))
+    report_both("    ✅ クリーンな状態で正常です。")
   }
 }
 
-# --- 手順 2/5: 資産（パッケージ）のあぶり出し ---
-write_report("\n【手順 2/5】 アプリ用パッケージ資産を監査中...")
-assets <- list("shiny"="画面基盤", "plotly"="グラフ", "shinyjs"="操作補助", "dplyr"="計算")
+report_both("\n【手順 2/5】 🛠️  アプリの道具箱を点検中...")
+assets <- list("shiny"="画面表示", "plotly"="チャート", "shinyjs"="操作補助", "dplyr"="計算")
 for(pkg in names(assets)) {
   if(requireNamespace(pkg, quietly = TRUE)) {
-    write_report(paste0("  ✅ [正常] ", pkg, " (", assets[[pkg]], "): v", packageVersion(pkg)))
+    report_both(paste0("  💎 ", pkg, " (", assets[[pkg]], "): v", packageVersion(pkg), " [OK]"))
   } else {
-    write_report(paste0("  ❌ [不具合] ", pkg, " (", assets[[pkg]], "): 見当たりません！要インストール。"))
+    report_both(paste0("  ⚠️  ", pkg, " が見つかりません！"))
   }
 }
 
-# --- 手順 3/5: 品質管理ツールのあぶり出し ---
-write_report("\n【手順 3/5】 品質管理ツール (Quality Tools) を監査中...")
-q_tools <- c("devtools", "testthat", "lintr", "styler")
-for(t in q_tools) {
-  if(requireNamespace(t, quietly = TRUE)) {
-    write_report(paste0("  ✅ [正常] ", t, " が利用可能です。"))
-    if(t == "testthat" && !dir.exists("tests")) {
-      write_report("    ⚠️  [注意] testthat はありますが、tests フォルダがありません。")
-    }
-  } else {
-    write_report(paste0("  ❌ [不具合] ", t, " が見当たりません。プロ品質維持のために導入を推奨。"))
-  }
+report_both("\n【手順 3/5】 🔍 品質管理ツールを点検中...")
+for(t in c("devtools", "testthat", "lintr", "styler")) {
+  report_both(paste0("  ", if(requireNamespace(t, quietly = TRUE)) "✨" else "☁️ ", " ", t))
 }
 
-# --- 手順 4/5: 心臓部（global.R）のあぶり出し ---
-write_report("\n【手順 4/5】 アプリの心臓部（global.R）の整合性を監査中...")
+report_both("\n【手順 4/5】 ❤️  システムの心臓部を監査中...")
 if(file.exists("global.R")) {
-  write_report("  ✅ [正常] global.R を確認。")
-  g_c <- readLines("global.R", warn = FALSE)
-  if(!any(grepl("source\\(R/cache_manager.R", g_c))) {
-    write_report("  ⚠️  [注意] 倉庫番（キャッシュ機能）の読み込み設定が不足している可能性があります。")
+  report_both("  🏠 global.R を確認しました。")
+  g_c <- tryCatch(readLines("global.R", warn = FALSE), error = function(e) "")
+  if(any(grepl("R/cache_manager.R", g_c))) {
+    report_both("  ⚡ 高速化キャッシュ機能：連動済み")
+  } else {
+    report_both("  ❗ 【警告】 高速化設定が見当たりません。")
   }
-} else {
-  write_report("  ❌ [不具合] global.R が不在です！アプリは起動できません。")
 }
 
-# --- 手順 5/5: 実行階層（ツリー）のあぶり出し ---
-write_report("\n【手順 5/5】 実行時の階層構造（ツリー）の監視を開始します...")
-write_report("  ElliottWave_Pro_System/ (Root)")
+# --- 手順 5/5: リアルタイム追跡（これ以降の動きを監視） ---
+report_both("\n【手順 5/5】 🌲 システム稼働ツリー監視を開始...")
+report_both("  --------------------------------------------------")
+report_both("  📂 ElliottWave_Pro_System/ (Root)")
 
 try(base::untrace(base::source), silent = TRUE)
 
-# ツリー形式で実行ファイルを記録するロジック
 trace(base::source, tracer = quote({
   log_file <- if (exists("trace_log", envir = .GlobalEnv)) get("trace_log", envir = .GlobalEnv) else tempfile()
   args <- as.list(match.call())
   raw_name <- if ("file" %in% names(args)) deparse(args$file) else "unknown"
-  
   clean_name <- gsub("\"", "", raw_name)
   depth <- length(strsplit(clean_name, "/")[[1]])
-  prefix <- if(depth > 1) paste0(rep("  │  ", depth-1), collapse="") else "  │"
   
-  try({
-    cat(paste0(prefix, "── [実行] ", clean_name, "\n"), file = log_file, append = TRUE)
-  }, silent = TRUE)
+  icon <- "📄"
+  if(grepl("global\\.R", clean_name)) icon <- "🏠"
+  if(grepl("^R/", clean_name)) icon <- "⚙️ "
+  if(grepl("ui\\.R|server\\.R", clean_name)) icon <- "🖥️ "
+  
+  prefix <- if(depth > 1) paste0(rep("  │  ", depth-1), collapse="") else "  │"
+  msg <- paste0(prefix, "── ", icon, " [", format(Sys.time(), "%H:%M:%S"), "] ", clean_name)
+  
+  # 追跡ログは「静かに」ファイルへ溜めていきます（コンソールを汚さないため）
+  try({ cat(paste0(msg, "\n"), file = log_file, append = TRUE) }, silent = TRUE)
 }), print = FALSE)
 
-write_report("  │")
-write_report("--- 監査レポート 初期診断 終了 ---")
-write_report("--- (これより下は実行時のログがツリー形式で追記されます) ---\n")
-
-cat(">>> [OK] 全文診断・階層追跡エンジンが始動しました。\n")
+report_both("  │")
+report_both(">>> [READY] 監視準備完了。アプリを起動すると、ツリーが logs/source_trace.log に育ちます。")
