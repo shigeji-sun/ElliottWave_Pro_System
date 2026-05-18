@@ -3,9 +3,18 @@
 # ElliottWave Pro システム: 正規起動・統合制御エントリポイント (自己修復版)
 # ==============================================================================
 
+# --- 0. 作業ディレクトリの絶対固定 (パスの迷子を防止) ---
+setwd("C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System")
+
 # --- 1. 旧デバッグの「残像」を強制排除 (負のスパイラル脱出) ---
-# source() 関数にかかっている古い追跡命令を、何よりも先に解除します。
-try(base::untrace(base::source), silent = TRUE)
+
+# 全ての環境（.GlobalEnv, base）から source の追跡を完全に解除します。
+try({
+  base::untrace(base::source)
+  base::untrace(utils::read.table) # 念のため他の可能性も解除
+}, silent = TRUE)
+options(error = NULL) # エラーハンドラの初期化
+
 
 # --- 2. デバッグ環境の初期化 ---
 # 正規のデバッグエンジンを読み込み、新しいログ出力を開始します。

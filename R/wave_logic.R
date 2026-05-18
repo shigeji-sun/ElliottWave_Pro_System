@@ -40,14 +40,3 @@ create_plotly_lines <- function(zz) {
     )
   })
 }
-ion(i) {
-    list(
-      type = "line", 
-      x0 = zz$DateTime[i], y0 = zz$Price[i],
-      x1 = zz$DateTime[i+1], y1 = zz$Price[i+1],
-      line = list(color = "rgba(255, 0, 0, 0.4)", width = 2, dash = "dot"),
-      editable = FALSE, 
-      is_zigzag = TRUE
-    )
-  })
-}
