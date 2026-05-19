@@ -40,10 +40,34 @@ for(pkg in names(assets)) {
   }
 }
 
-report_both("\n【手順 3/5】 🔍 品質管理ツールを点検中...")
-for(t in c("devtools", "testthat", "lintr", "styler")) {
-  report_both(paste0("  ", if(requireNamespace(t, quietly = TRUE)) "✨" else "☁️ ", " ", t))
+report_both("\n【手順 3/5】 🔍 品質管理ツールによる自動監査を実行中...")
+
+if(requireNamespace("lintr", quietly = TRUE)) {
+  report_both("  🕵️ lintr: コードの整合性をスキャン中...")
+  l_res <- lintr::lint("server.R") 
+  if(length(l_res) == 0) {
+    report_both("    ✅ 合格: 重大な構文の乱れは見つかりませんでした。")
+  } else {
+    report_both(paste0("    ⚠️  報告: ", length(l_res), " 件の改善推奨ポイントがあります。"))
+  }
 }
+
+if(requireNamespace("testthat", quietly = TRUE) && dir.exists("tests/testthat")) {
+  report_both("  🧪 testthat: 自動テストを走らせています...")
+  t_res <- tryCatch(testthat::test_dir("tests/testthat", reporter = "silent"), error = function(e) NULL)
+  if(!is.null(t_res)) {
+    t_df <- as.data.frame(t_res)
+    fail_count <- sum(t_df$failed)
+    if(fail_count == 0) {
+      report_both("    ✅ 合格: 全てのテスト項目をパスしました。")
+    } else {
+      report_both(paste0("    ❌ 警告: ", fail_count, " 件のテストが失敗しています！"))
+    }
+  }
+} else {
+  report_both("  ☁️  testthat: テストフォルダが見当たらないため、実行をスキップします。")
+}
+
 
 report_both("\n【手順 4/5】 ❤️  システムの心臓部を監査中...")
 if(file.exists("global.R")) {

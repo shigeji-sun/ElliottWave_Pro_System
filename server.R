@@ -99,11 +99,20 @@ server <- function(input, output, session) {
     
     # 図形データと波動解析データを合体させてチャートへ送る
     all_shapes <- c(user_s, zz_s)
+    
+    # [整合性] 自ら更新する際は次の同期を無視するフラグを立てる
+    ignore_next_sync(TRUE)
+    
     plotlyProxy("main_chart", session) %>% 
       plotlyProxyInvoke("relayout", list(shapes = all_shapes))
     
+    # ログは点数が変わった時だけ出すように変更 (連打防止)
     if (length(zz_s) > 0) {
-      log_info(paste0("ZigZag解析表示完了: ", length(zz_s) + 1, "点"))
+      current_pts <- length(zz_s) + 1
+      if (!exists("prev_pts", envir = session$userData) || session$userData$prev_pts != current_pts) {
+        log_info(paste0("ZigZag解析表示完了: ", current_pts, "点"))
+        session$userData$prev_pts <- current_pts
+      }
     }
   })
 
@@ -119,17 +128,26 @@ server <- function(input, output, session) {
     raw_shapes <- jsonlite::fromJSON(input$sync_shapes_json, simplifyVector = FALSE)
     raw_shapes <- force_list(raw_shapes)
     
-    # 自動計算されたZigZagなどは保存対象から除外（ユーザーの描画のみを抽出）
-    shapes <- Filter(function(s) is.null(s$is_zigzag) || !s$is_zigzag, raw_shapes)
+    # [重要] 自動計算されたZigZagなどは保存対象から除外
+    # これにより、ユーザーの描画データだけが「純粋な資産」として守られます
+    shapes <- Filter(function(s) {
+      is.null(s$is_zigzag) || !s$is_zigzag
+    }, raw_shapes)
     
+    # 座標の検証 (1970年へのジャンプを防止)
+    shapes <- lapply(shapes, function(s) {
+      if (!is.null(s$x0) && (is.null(s$x0) || s$x0 == 0 || s$x0 == "null")) return(NULL)
+      s
+    })
+    shapes <- shapes[!sapply(shapes, is.null)]
+
     if (!identical(shapes, stored_shapes())) {
-      # 描画の保存は瞬時に終わらせる
       undo_stack(c(list(list(shapes = stored_shapes(), annos = stored_annotations())), undo_stack()))
       stored_shapes(shapes)
       save_drawings(shapes, stored_annotations())
-      # ここで重い解析(update_wave_analysis)を直接呼ばないことで、描画レスポンスを向上
     }
   }, ignoreNULL = FALSE)
+
 
 
   # --- 文字入力・同期門 ---
