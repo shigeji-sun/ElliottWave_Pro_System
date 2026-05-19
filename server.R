@@ -63,35 +63,42 @@ server <- function(input, output, session) {
     raw <- force_list(raw)
     shapes <- Filter(function(s) is.null(s$is_zigzag) || !s$is_zigzag, raw)
     
-    # 新規描画の検出とプロ仕様の拘束
+    # 新規描画の検出とプロ仕様の拘束 (ブロック 1：基本性能)
     if (length(shapes) > length(stored_shapes())) {
       new_idx <- length(shapes)
       sh <- shapes[[new_idx]]
       
-      # [プロ仕様] 水平線の全幅拘束
-      if(active_tool() == "hline" && sh$type == "line") {
+      # [プロ仕様] 水平線の全幅拘束 (MT4 OBJ_HLINE 準拠)
+      if(active_tool() == "hline" && (!is.null(sh$type) && sh$type == "line")) {
         shapes[[new_idx]]$xref <- "paper"
         shapes[[new_idx]]$x0 <- 0
         shapes[[new_idx]]$x1 <- 1
-        log_info("水平線を全幅表示に拡張しました")
+        log_info("➔ [拘束確定] 水平線をMT4仕様(全幅)へ強制拡張しました")
       }
-      # [プロ仕様] 垂直線の全幅拘束
-      if(active_tool() == "vline" && sh$type == "line") {
+      
+      # [プロ仕様] 垂直線の全幅拘束 (MT4 OBJ_VLINE 準拠)
+      if(active_tool() == "vline" && (!is.null(sh$type) && sh$type == "line")) {
         shapes[[new_idx]]$yref <- "paper"
         shapes[[new_idx]]$y0 <- 0
         shapes[[new_idx]]$y1 <- 1
-        log_info("垂直線を全幅表示に拡張しました")
+        log_info("➔ [拘束確定] 垂直線をMT4仕様(天地貫通)へ強制拡張しました")
       }
-      # [プロ仕様] 平行線 (Channel) の自動生成ロジック
-      if(active_tool() == "channel" && sh$type == "line") {
+      
+      # 矩形・円の確定実況
+      if(active_tool() %in% c("rect", "circle")) {
+        log_info(paste0("➔ [確定] 新しいオブジェクト [", active_tool(), "] をリストに登録しました"))
+      }
+
+      # [プロ仕様] 平行線 (Channel) の自動生成ロジック (復旧・強化)
+      if(active_tool() == "channel" && (!is.null(sh$type) && sh$type == "line")) {
         c2 <- sh
-        # 10年前のデータでもズレない相対オフセット計算
+        # 相対オフセット計算 (表示範囲の5%分を平行移動)
         y_offset <- (sh$y1 - sh$y0) * 0.05 
-        if(y_offset == 0) y_offset <- sh$y0 * 0.01 # 水平に近い場合
+        if(y_offset == 0) y_offset <- sh$y0 * 0.01 
         c2$y0 <- sh$y0 + y_offset
         c2$y1 <- sh$y1 + y_offset
         shapes <- c(shapes, list(c2))
-        log_info("平行線 (Channel) を自動生成しました")
+        log_info("➔ [自動生成] 平行線 (Channel) を MT4 互換ロジックで作成しました")
       }
     }
     

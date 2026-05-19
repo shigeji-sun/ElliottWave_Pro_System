@@ -135,6 +135,13 @@ ui <- dashboardPage(
               Shiny.setInputValue('sync_shapes_json', JSON.stringify(shapes), {priority: 'event'});
             }
           }, {passive: false});
+          
+          // --- 【追記】作図の瞬間を逃さない高感度同期センサー ---
+          el.on('plotly_relayout', function(data) {
+             console.log('📢 [JS実況] チャートの変更を感知。Rサーバーへ同期パルスを送信中...');
+             Shiny.setInputValue('sync_shapes_json', JSON.stringify(el.layout.shapes || []), {priority: 'event'});
+             Shiny.setInputValue('sync_annotations_json', JSON.stringify(el.layout.annotations || []), {priority: 'event'});
+          });
         });
 
         Shiny.addCustomMessageHandler('js_add_triangle', function(msg) {
