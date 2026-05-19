@@ -136,7 +136,7 @@ ui <- dashboardPage(
             }
           }, {passive: false});
           
-          // --- 【追記】作図の瞬間を逃さない高感度同期センサー ---
+          // --- 【重要】作図の瞬間を逃さない高感度同期センサー ---
           el.on('plotly_relayout', function(data) {
              console.log('📢 [JS実況] チャートの変更を感知。Rサーバーへ同期パルスを送信中...');
              Shiny.setInputValue('sync_shapes_json', JSON.stringify(el.layout.shapes || []), {priority: 'event'});
@@ -169,38 +169,38 @@ ui <- dashboardPage(
     actionButton("btn_close_full", "全画面を閉じる", class = "btn-danger", style = "margin-bottom: 15px;"),
     fluidRow(
       box(width = 3, title = "1. 描画ツール", status = "primary", solidHeader = TRUE,
-        actionButton("btn_pan", HTML("移動 (Pan) <i class='fa fa-arrows-alt pull-right'></i>"), class="btn-drawing"),
-        actionButton("btn_line", HTML("トレンド線 <i class='fa fa-slash pull-right'></i>"), class="btn-drawing"),
-        actionButton("btn_hline", HTML("水平線 － <i class='pull-right'></i>"), class="btn-drawing"),
-        actionButton("btn_vline", HTML("垂直線 ‖ <i class='pull-right'></i>"), class="btn-drawing"),
-        actionButton("btn_rect", HTML("矩形 (□) <i class='fa fa-square-o pull-right'></i>"), class="btn-drawing"),
-        actionButton("btn_circle", HTML("円 (○) <i class='fa fa-circle-o pull-right'></i>"), class="btn-drawing"),
-        actionButton("btn_tri", HTML("三角形 (Δ) ▲ <i class='pull-right'></i>"), class="btn-drawing"),
-        actionButton("btn_text", HTML("文字配置 (T) A <i class='pull-right'></i>"), class="btn-drawing"),
-        actionButton("btn_channel", HTML("平行線 (Channel) ‖ <i class='pull-right'></i>"), class="btn-drawing")
+          actionButton("btn_pan", HTML("移動 (Pan) <i class='fa fa-arrows-alt pull-right'></i>"), class="btn-drawing"),
+          actionButton("btn_line", HTML("トレンド線 <i class='fa fa-slash pull-right'></i>"), class="btn-drawing"),
+          actionButton("btn_hline", HTML("水平線 － <i class='pull-right'></i>"), class="btn-drawing"),
+          actionButton("btn_vline", HTML("垂直線 ‖ <i class='pull-right'></i>"), class="btn-drawing"),
+          actionButton("btn_rect", HTML("矩形 (□) <i class='fa fa-square-o pull-right'></i>"), class="btn-drawing"),
+          actionButton("btn_circle", HTML("円 (○) <i class='fa fa-circle-o pull-right'></i>"), class="btn-drawing"),
+          actionButton("btn_tri", HTML("三角形 (Δ) ▲ <i class='pull-right'></i>"), class="btn-drawing"),
+          actionButton("btn_text", HTML("文字配置 (T) A <i class='pull-right'></i>"), class="btn-drawing"),
+          actionButton("btn_channel", HTML("平行線 (Channel) ‖ <i class='pull-right'></i>"), class="btn-drawing")
       ),
       box(width = 2, title = "2. スタイル", status = "success", solidHeader = TRUE,
-        selectInput("style_color", "色", choices = c("黒" = "black", "赤" = "red", "青" = "blue")),
-        selectInput("style_width", "太さ", choices = c("細(1)" = 1, "中(2)" = 2, "太(3)" = 3))
+          selectInput("style_color", "色", choices = c("黒" = "black", "赤" = "red", "青" = "blue")),
+          selectInput("style_width", "太さ", choices = c("細(1)" = 1, "中(2)" = 2, "太(3)" = 3))
       ),
       box(width = 2, title = "3. 修正・文字", status = "warning", solidHeader = TRUE,
-        div(style="display: flex; gap: 5px;",
-          actionButton("btn_undo", "戻す", width = "100%", class="btn-warning"),
-          actionButton("btn_redo", "進む", width = "100%", class="btn-success")
-        ),
-        br(),
-        actionButton("btn_reset", "表示リセット", width = "100%", class="btn-info", style="margin-bottom: 5px;"),
-        actionButton("btn_clear", "全消去", width = "100%", class="btn-danger")
+          div(style="display: flex; gap: 5px;",
+              actionButton("btn_undo", "戻す", width = "100%", class="btn-warning"),
+              actionButton("btn_redo", "進む", width = "100%", class="btn-success")
+          ),
+          br(),
+          actionButton("btn_reset", "表示リセット", width = "100%", class="btn-info", style="margin-bottom: 5px;"),
+          actionButton("btn_clear", "全消去", width = "100%", class="btn-danger")
       ),
       box(width = 5, title = "チャート設定", status = "info", solidHeader = TRUE,
-        fluidRow(
-          column(6, selectInput("data_high", "上位:", choices = NULL)),
-          column(6, selectInput("data_low", "下位:", choices = NULL))
-        ),
-        radioButtons("display_mode", NULL, choices = c("上位", "下位"), inline = TRUE),
-        checkboxInput("auto_wave", "自動波動カウント", value = TRUE),
-        checkboxInput("show_fractal", "フラクタル表示", value = FALSE),
-        uiOutput("status_ui")
+          fluidRow(
+            column(6, selectInput("data_high", "上位:", choices = NULL)),
+            column(6, selectInput("data_low", "下位:", choices = NULL))
+          ),
+          radioButtons("display_mode", NULL, choices = c("上位", "下位"), inline = TRUE),
+          checkboxInput("auto_wave", "自動波動カウント", value = TRUE),
+          checkboxInput("show_fractal", "フラクタル表示", value = FALSE),
+          uiOutput("status_ui")
       )
     ),
     fluidRow(

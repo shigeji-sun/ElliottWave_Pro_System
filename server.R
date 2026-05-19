@@ -23,7 +23,7 @@ server <- function(input, output, session) {
   active_tool <- reactiveVal("pan")
   ignore_next_sync <- reactiveVal(FALSE)
   
-  # ファイルリスト更新 (C:/Users/user/Desktop/test8/debugTool8/data_cache)
+  # ファイルリスト更新
   observe({
     files <- list.files("C:/Users/user/Desktop/test8/debugTool8/data_cache", pattern = "\\.rds$")
     updateSelectInput(session, "data_high", choices = files, selected = if("30min.rds" %in% files) "30min.rds" else NULL)
@@ -53,7 +53,7 @@ server <- function(input, output, session) {
     plotlyProxy("main_chart", session) %>% 
       plotlyProxyInvoke("relayout", list(shapes = c(user_s, zz_s), annotations = user_a))
   })
-
+  
   # --- 3. JSON同期・プロ仕様ロジック (水平・鉛直・平行線) ---
   observeEvent(input$sync_shapes_json, {
     if (ignore_next_sync()) { ignore_next_sync(FALSE); return() }
@@ -88,17 +88,16 @@ server <- function(input, output, session) {
       if(active_tool() %in% c("rect", "circle")) {
         log_info(paste0("➔ [確定] 新しいオブジェクト [", active_tool(), "] をリストに登録しました"))
       }
-
-      # [プロ仕様] 平行線 (Channel) の自動生成ロジック (復旧・強化)
+      
+      # [プロ仕様] 平行線 (Channel) の自動生成ロジック
       if(active_tool() == "channel" && (!is.null(sh$type) && sh$type == "line")) {
         c2 <- sh
-        # 相対オフセット計算 (表示範囲の5%分を平行移動)
         y_offset <- (sh$y1 - sh$y0) * 0.05 
         if(y_offset == 0) y_offset <- sh$y0 * 0.01 
         c2$y0 <- sh$y0 + y_offset
         c2$y1 <- sh$y1 + y_offset
         shapes <- c(shapes, list(c2))
-        log_info("➔ [自動生成] 平行線 (Channel) を MT4 互換ロジックで作成しました")
+        log_info("➔ [自動生成] 平行線 (Channel) を作成しました")
       }
     }
     
@@ -107,7 +106,7 @@ server <- function(input, output, session) {
       if(exists("save_drawings")) save_drawings(shapes, stored_annotations())
     }
   }, ignoreNULL = FALSE)
-
+  
   observeEvent(input$sync_annotations_json, {
     req(input$sync_annotations_json)
     annos <- jsonlite::fromJSON(input$sync_annotations_json, simplifyVector = FALSE)
@@ -116,14 +115,14 @@ server <- function(input, output, session) {
       if(exists("save_drawings")) save_drawings(stored_shapes(), annos)
     }
   })
-
+  
   # --- 4. ツール切り替え・実況配線 ---
   observe({
     tool <- active_tool()
     target_mode <- switch(tool, 
-      "line" = "drawline", "hline" = "drawline", "vline" = "drawline", "channel" = "drawline",
-      "rect" = "drawrect", "circle" = "drawcircle", "tri" = "pan", "text" = "pan",
-      "pan")
+                          "line" = "drawline", "hline" = "drawline", "vline" = "drawline", "channel" = "drawline",
+                          "rect" = "drawrect", "circle" = "drawcircle", "tri" = "pan", "text" = "pan",
+                          "pan")
     
     session$sendCustomMessage("set_js_tool", tool)
     newshape_cfg <- list(line = list(color=input$style_color, width=as.numeric(input$style_width)))
@@ -131,7 +130,7 @@ server <- function(input, output, session) {
     plotlyProxy("main_chart", session) %>% 
       plotlyProxyInvoke("relayout", list(dragmode = target_mode, newshape = newshape_cfg))
   })
-
+  
   # 実況ログ配線
   observeEvent(input$btn_pan, { active_tool("pan"); log_info("ツールを [panモード] に切り替えました") })
   observeEvent(input$btn_line, { active_tool("line"); log_info("ツールを [トレンド線モード] に切り替えました") })
@@ -151,7 +150,7 @@ server <- function(input, output, session) {
     stored_shapes(list()); stored_annotations(list())
     log_info("全ての描画を消去しました")
   })
-
+  
   # --- 5. チャート本体 ---
   output$main_chart <- renderPlotly({
     df <- data_reactive(); req(df)
