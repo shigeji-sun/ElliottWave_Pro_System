@@ -34,12 +34,13 @@ library(shinyjs)
 library(shinydashboard)
 
 # --- 4. アプリ本体ファイルの読み込み ---
-# ここで不具合（読み込みエラーなど）があればデバッグエンジンが記録します。
+# [プロ仕様] ファイル名を固有名称（EW_Pro_...）に変更し、他システムとの混線を物理的に遮断
 message(">>> 本体システムのロードを開始します...")
 
 if (file.exists("global.R")) source("global.R", local = TRUE)
-if (file.exists("ui.R"))     source("ui.R", local = TRUE)
-if (file.exists("server.R")) source("server.R", local = TRUE)
+if (file.exists("EW_Pro_UI.R"))     source("EW_Pro_UI.R", local = TRUE)
+if (file.exists("EW_Pro_Server.R")) source("EW_Pro_Server.R", local = TRUE)
+
 
 # --- 5. アプリケーションの起動 ---
 message(">>> システムを起動します。")

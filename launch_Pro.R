@@ -77,17 +77,17 @@ if (file.exists("server.R")) {
   
   # Step C-2: 変数定義監査 (ui/server)
   cat("\n🔍 Step C-2: 変数定義監査 (Variable Definitions)\n")
-  ui_code <- readLines("ui.R", warn = FALSE)
+  ui_code <- readLines("EW_Pro_UI.R", warn = FALSE)
   has_ui <- any(grepl("^ui\\s*(<-|=)", ui_code))
-  audit_log("Step C-2", "ui 変数の定義 (ui.R)", has_ui, 
+  audit_log("Step C-2", "ui 変数の定義 (EW_Pro_UI.R)", has_ui, 
             detail = "app.R が読み込むための正規の変数名です。",
-            why = "ui.R 内で 'ui <-' と定義されていません。起動時にエラーになります。")
+            why = "EW_Pro_UI.R 内で 'ui <-' と定義されていません。起動時にエラーになります。")
   if(!has_ui) all_issues[[length(all_issues) + 1]] <- "ui変数未定義"
 
   has_sv <- any(grepl("^server\\s*(<-|=)", code))
-  audit_log("Step C-2", "server 変数の定義 (server.R)", has_sv, 
+  audit_log("Step C-2", "server 変数の定義 (EW_Pro_Server.R)", has_sv, 
             detail = "app.R が読み込むための正規の変数名です。",
-            why = "server.R 内で 'server <-' と定義されていません。起動時にエラーになります。")
+            why = "EW_Pro_Server.R 内内で 'server <-' と定義されていません。起動時にエラーになります。")
   if(!has_sv) all_issues[[length(all_issues) + 1]] <- "server変数未定義"
 }
 
@@ -110,31 +110,31 @@ audit_detail_strict <- function(file, pattern, step_id, title, detail, why) {
 }
 
 # D-1: 文字入力 (Capture Phase)
-res <- audit_detail_strict("ui.R", "addEventListener.*mousedown.*true", "Step D-1", "文字入力・最優先起動機能", 
+res <- audit_detail_strict("EW_Pro_UI.R", "addEventListener.*mousedown.*true", "Step D-1", "文字入力・最優先起動機能", 
                     detail = "『キャプチャ相』を採用。Plotlyのズーム機能がクリックを『横取り』する前に、最優先で文字入力を起動します。",
                     why = "クリックの優先権を奪う設定（true）が見つかりません。これではチャートにクリックを無視されます。")
 if (!is.null(res)) all_issues[[length(all_issues) + 1]] <- res
 
 # D-2: スナップ
-res <- audit_detail_strict("ui.R", "get_nearest_snap", "Step D-2", "MT4式スナップ機能", 
+res <- audit_detail_strict("EW_Pro_UI.R", "get_nearest_snap", "Step D-2", "MT4式スナップ機能", 
                     detail = "マウス座標とキャンドルデータ(OHLC)をミリ秒単位で照合し、ヒゲの先端に吸着させる計算回路。",
                     why = "スナップ用の計算関数（get_nearest_snap）が見つかりません。磁石機能が働きません。")
 if (!is.null(res)) all_issues[[length(all_issues) + 1]] <- res
 
 # D-3: 拡大縮小
-res <- audit_detail_strict("ui.R", "addEventListener.*wheel", "Step D-3", "三角形・拡大縮小機能", 
+res <- audit_detail_strict("EW_Pro_UI.R", "addEventListener.*wheel", "Step D-3", "三角形・拡大縮小機能", 
                     detail = "配置した三角形に対して、マウスホイールの回転を検知しサイズを動的に変更する回路。",
                     why = "ホイール操作を監視する命令（wheelイベント）が見つかりません。配置後の調整ができません。")
 if (!is.null(res)) all_issues[[length(all_issues) + 1]] <- res
 
 # D-4: クラッシュ保護
-res <- audit_detail_strict("server.R", "force_list|deep_as_list|safe_list", "Step D-4", "クラッシュ保護機能", 
+res <- audit_detail_strict("EW_Pro_Server.R", "force_list|deep_as_list|safe_list", "Step D-4", "クラッシュ保護機能", 
                     detail = "JSからの不安定なデータを『名簿(list)』に強制変換。Atomic Vectorエラーによる画面消失を物理的に防ぐ盾。",
                     why = "データ型を保護する関数が見つかりません。不規則な操作で画面が真っ白になる危険があります。")
 if (!is.null(res)) all_issues[[length(all_issues) + 1]] <- res
 
 # D-5: 平行線
-res <- audit_detail_strict("ui.R", "current_js_tool === .channel.", "Step D-5", "平行線・連動生成機能", 
+res <- audit_detail_strict("EW_Pro_UI.R", "current_js_tool === .channel.", "Step D-5", "平行線・連動生成機能", 
                     detail = "1本のトレンド線から、幅を保ったまま2本目の基準線を自動で複製・配置する回路。",
                     why = "平行線モードの連動ロジックが見つかりません。1本しか線が引けません。")
 if (!is.null(res)) all_issues[[length(all_issues) + 1]] <- res
