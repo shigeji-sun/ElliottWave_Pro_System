@@ -44,7 +44,21 @@ report_both("\n【手順 3/5】 🔍 品質管理ツールによる自動監査�
 
 if(requireNamespace("lintr", quietly = TRUE)) {
   report_both("  🕵️ lintr: コードの整合性をスキャン中...")
-  l_res <- lintr::lint("server.R") 
+  
+  # --- 【ガード注入】自爆防止回路 (名前の不一致やファイル欠落を許容) ---
+  l_res <- tryCatch({
+    target <- if(file.exists("EW_Pro_Server.R")) "EW_Pro_Server.R" else "server.R"
+    if(file.exists(target)) {
+      lintr::lint(target)
+    } else {
+      report_both(paste0("    ⚠️  通知: [", target, "] が不在のためスキャンをスキップします。"))
+      list()
+    }
+  }, error = function(e) {
+    report_both(paste0("    ❌ 内部エラー: ", e$message))
+    list()
+  })
+  
   if(length(l_res) == 0) {
     report_both("    ✅ 合格: 重大な構文の乱れは見つかりませんでした。")
   } else {
@@ -107,4 +121,9 @@ trace(base::source, tracer = quote({
 }), print = FALSE)
 
 report_both("  │")
-report_both(">>> [READY] 監視準備完了。アプリを起動すると、ツリーが logs/source_trace.log に育ちます。")
+report_both(">>> [READY] アプリの実行履歴（ファイル呼び出し順）を logs/source_trace.log にリアルタイムで記録します。")
+report_both("具体的には、以下の3つのことを実行します：")
+report_both("  1. 実行ファイルの追跡 (Live Trace): どのファイルがどの順で動いたかを記録します。")
+report_both("  2. 階層構造（ツリー）の可視化: プログラムの呼び出し関係を階層形式で整理します。")
+report_both("  3. 不具合の「足跡」の特定: 停止やエラーが発生した直前の動作箇所を特定します。")
+

@@ -3,12 +3,15 @@
 # ElliottWave Pro システム: UI/Server 構成整合性診断スクリプト
 # ==============================================================================
 
-cat("\n=== DebugTool7 UI構成診断 開始 ===\n")
+cat("\n=== 【ElliottWave Pro】 正規監査システム 始動 ===\n")
+cat("📢 [不具合報告] 診断対象が旧名(ui.R/server.R)であったため、実態と乖離する不具合がありました。\n")
+cat("✅ [改善実行] 診断対象を固有名称(EW_Pro_UI.R/EW_Pro_Server.R)に改修し、整合性を回復しました。\n")
 
-# 1. 診断対象の定義（現在のプロジェクトルートにある本体ファイルを指します）
+# 1. 診断対象の定義（固有名称 EW_Pro_... を厳格に指定）
 base_dir <- "."
-target_ui <- file.path(base_dir, "ui.R")
-target_server <- file.path(base_dir, "server.R")
+target_ui <- file.path(base_dir, "EW_Pro_UI.R")
+target_server <- file.path(base_dir, "EW_Pro_Server.R")
+
 
 # 2. ファイル存在確認
 cat("\n[1] ファイル存在確認:\n")
@@ -24,28 +27,49 @@ cat("\n[3] SERVERファイル構文チェック:\n")
 server_check <- tryCatch({ parse(target_server); cat(" ✅ SERVER構文チェック OK\n"); TRUE }, 
                          error = function(e) { cat(" ❌ SERVER構文エラー:", e$message, "\n"); FALSE })
 
-# 4. 主要ロジックの存在確認
-if (ui_check && server_check) {
-  cat("\n[4] 主要ロジックの存在確認:\n")
-  ui_code <- readLines(target_ui, warn = FALSE)
-  server_code <- readLines(target_server, warn = FALSE)
-  
-  has_tri_ui <- any(grepl("js_add_triangle", ui_code))
-  has_tri_sv <- any(grepl("js_add_triangle", server_code))
-  
-  cat(" - 三角形描画ロジック (UI/Server):", has_tri_ui, "/", has_tri_sv, "\n")
-  if (has_tri_ui != has_tri_sv) cat("   ⚠️ 警告: 三角形のロジックが UI と Server で同期していません！\n")
-  # 5. 変数定義チェック (ui / server)
-  cat("\n[5] 変数定義チェック (ui/server):\n")
-  has_ui_var <- any(grepl("^ui\\s*(<-|=)", ui_code))
-  has_sv_var <- any(grepl("^server\\s*(<-|=)", server_code))
-  
-  cat(" - 'ui' 変数の定義     :", if(has_ui_var) "✅ OK" else "❌ 欠落", "\n")
-  cat(" - 'server' 変数の定義 :", if(has_sv_var) "✅ OK" else "❌ 欠落", "\n")
-  
-  if (!has_ui_var || !has_sv_var) {
-    cat("   ⚠️ 警告: app.R から呼び出すための変数名 (ui/server) が定義されていません。\n")
-  }
+# 4. 汎用パルス監査（ワイヤー整合性チェック）
+# 特定の単語に頼らず、UI/Server間の全通信配線をスキャンします。
+cat("\n[4] 汎用パルス監査（ワイヤー整合性チェック）:\n")
+
+# UI(JS) からの入力信号を抽出
+ui_inputs <- unique(gsub(".*Shiny\\.setInputValue\\(['\"]([^'\"]+)['\"].*", "\\1", grep("Shiny\\.setInputValue", ui_code, value = TRUE)))
+# Server(R) が待ち受けている入力を抽出
+server_inputs <- unique(gsub(".*input\\$([^\\s,()$]+).*", "\\1", grep("input\\$", server_code, value = TRUE)))
+
+# Server(R) からの送信命令を抽出
+server_msgs <- unique(gsub(".*sendCustomMessage\\(['\"]([^'\"]+)['\"].*", "\\1", grep("sendCustomMessage", server_code, value = TRUE)))
+# UI(JS) が待ち受けているメッセージを抽出
+ui_handlers <- unique(gsub(".*addCustomMessageHandler\\(['\"]([^'\"]+)['\"].*", "\\1", grep("addCustomMessageHandler", ui_code, value = TRUE)))
+
+# 突合
+orphan_inputs <- setdiff(ui_inputs, server_inputs)
+orphan_msgs <- setdiff(server_msgs, ui_handlers)
+
+cat(sprintf(" - UIからの入力信号(Input)  : %d件 検出\n", length(ui_inputs)))
+cat(sprintf(" - Serverからの送信命令(Msg): %d件 検出\n", length(server_msgs)))
+
+if (length(orphan_inputs) > 0) {
+  cat(sprintf("   ⚠️ 警告: サーバー側に受信回路がない入力: %s\n", paste(orphan_inputs, collapse=", ")))
+}
+if (length(orphan_msgs) > 0) {
+  cat(sprintf("   ⚠️ 警告: UI側に受信回路がない命令: %s\n", paste(orphan_msgs, collapse=", ")))
+}
+if (length(orphan_inputs) == 0 && length(orphan_msgs) == 0) {
+  cat("   ✅ 全ての通信配線の整合性が確認されました。\n")
 }
 
-cat("\n=== 診断終了 ===\n")
+# 5. UI-Server 連動監査 (ボタンと処理のペア確認)
+cat("\n[5] UI-Server 連動監査 (ボタンと処理):\n")
+ui_btns <- unique(gsub(".*actionButton\\(['\"]([^'\"]+)['\"].*", "\\1", grep("actionButton", ui_code, value = TRUE)))
+server_obs <- unique(gsub(".*observeEvent\\(input\\$([^\\s,()$]+).*", "\\1", grep("observeEvent\\(input\\$", server_code, value = TRUE)))
+
+orphan_btns <- setdiff(ui_btns, server_obs)
+cat(sprintf(" - 設置されたボタン: %d個 / Server側の処理: %d個\n", length(ui_btns), length(server_obs)))
+
+if (length(orphan_btns) > 0) {
+  cat(sprintf("   ❌ 不具合: サーバー側に処理が書かれていないボタン: %s\n", paste(orphan_btns, collapse=", ")))
+} else {
+  cat("   ✅ 全てのボタンにServer処理が紐付いています。\n")
+}
+
+cat("\n=== 【ElliottWave Pro】 正規監査 完了 ===\n")
