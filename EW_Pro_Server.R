@@ -68,23 +68,27 @@ normalize_data <- function(df) {
 }
 
 server <- function(input, output, session) {
+  # --- 🛡️ [データ供給ライン稼働監査 (Session Start)] ---
+  # [SOP] 起動の瞬間にコンソールへ強制出力し、生存を証明する
+  cat("\n🚀 [SERVER ACTIVE] サーバー関数が正常に呼び出されました。\n")
+  
+  # 共通ログ関数
+  log_info <- function(msg) { cat(paste0("📢 [実況] ", msg, "\n")) }
   
   # --- 🛡️ [データ供給ライン診断レポート (見える化)] ---
-  cat("\n--- 🛡️ [データ供給ライン診断レポート] --- \n")
-  # [SOP] 変数存在チェックを強化し、不整合なディレクトリ指定を自動補正
-  src_dir_def <- file.path(getwd(), "tests", "test-data")
-  src_dir <- if(exists("CSV_SOURCE")) CSV_SOURCE else src_dir_def
-  if(!dir.exists(src_dir)) src_dir <- src_dir_def
+  cat("--- 🛡️ [データ供給ライン診断レポート] --- \n")
+  # [SOP] 絶対パスの正規化を徹底
+  root <- if(exists("PROJECT_ROOT")) PROJECT_ROOT else getwd()
+  src_dir <- normalizePath(file.path(root, "tests", "test-data"), winslash = "/", mustWork = FALSE)
   
   if (dir.exists(src_dir)) {
     csv_files <- list.files(src_dir, pattern = "\\.csv$")
     cat(sprintf(" ✅ CSV供給源: 正常検出 (%d ファイル) -> %s\n", length(csv_files), src_dir))
   } else {
-    cat(sprintf(" ❌ CSV供給源: フォルダ不在 -> %s\n", src_dir))
-    cat("      >> 【不具合】: チャートデータが見当たりません。\n")
-    cat("      >> 【解決策】: tests/test-data フォルダにCSVを配置してください。\n")
+    cat(sprintf(" ❌ CSV供給源: 不在 -> %s\n", src_dir))
   }
   cat("----------------------------------------------\n\n")
+
 
   # --- 1. データ読み込み関数 ---
   準備チャートの読み込み <- function(file_name) {
