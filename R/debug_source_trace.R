@@ -94,13 +94,39 @@ if(file.exists("global.R")) {
   }
 }
 
-# --- 手順 5/5: リアルタイム追跡（これ以降の動きを監視） ---
-report_both("\n【手順 5/5】 🌲 システム稼働ツリー監視を開始...")
+# --- 手順 5/5: 階層構造（ツリー）の可視化 & 稼働監視 ---
+report_both("\n【手順 5/5】 🌲 システム階層構造（ツリー）を可視化中...")
 report_both("  --------------------------------------------------")
-report_both("  📂 ElliottWave_Pro_System/ (Root)")
 
+# プロジェクトの静的な階層構造を表示する関数
+print_project_tree <- function(path, prefix = "") {
+  files <- list.files(path, full.names = FALSE)
+  # 重要なフォルダとファイルのみに絞り込み
+  important <- files[!grepl("^\\.|^data_cache|^old_scripts|^logs", files)]
+  
+  for (i in seq_along(important)) {
+    is_last <- (i == length(important))
+    f <- important[i]
+    full_f <- file.path(path, f)
+    is_dir <- dir.exists(full_f)
+    
+    char <- if (is_last) "└── " else "├── "
+    icon <- if (is_dir) "📂 " else "📄 "
+    report_both(paste0(prefix, char, icon, f))
+    
+    if (is_dir && f %in% c("R", "tests", "modules", "system_core")) {
+      new_prefix <- if (is_last) paste0(prefix, "    ") else paste0(prefix, "│   ")
+      print_project_tree(full_f, new_prefix)
+    }
+  }
+}
+
+report_both("📂 ElliottWave_Pro_System/ (Root)")
+print_project_tree(".")
+report_both("  --------------------------------------------------")
+
+# source() の追跡（Live Trace）設定
 try(base::untrace(base::source), silent = TRUE)
-
 trace(base::source, tracer = quote({
   log_file <- if (exists("trace_log", envir = .GlobalEnv)) get("trace_log", envir = .GlobalEnv) else tempfile()
   args <- as.list(match.call())
@@ -115,15 +141,13 @@ trace(base::source, tracer = quote({
   
   prefix <- if(depth > 1) paste0(rep("  │  ", depth-1), collapse="") else "  │"
   msg <- paste0(prefix, "── ", icon, " [", format(Sys.time(), "%H:%M:%S"), "] ", clean_name)
-  
-  # 追跡ログは「静かに」ファイルへ溜めていきます（コンソールを汚さないため）
   try({ cat(paste0(msg, "\n"), file = log_file, append = TRUE) }, silent = TRUE)
 }), print = FALSE)
 
-report_both("  │")
-report_both(">>> [READY] アプリの実行履歴（ファイル呼び出し順）を logs/source_trace.log にリアルタイムで記録します。")
-report_both("具体的には、以下の3つのことを実行します：")
-report_both("  1. 実行ファイルの追跡 (Live Trace): どのファイルがどの順で動いたかを記録します。")
-report_both("  2. 階層構造（ツリー）の可視化: プログラムの呼び出し関係を階層形式で整理します。")
-report_both("  3. 不具合の「足跡」の特定: 停止やエラーが発生した直前の動作箇所を特定します。")
+report_both("\n>>> [READY] システム稼働監視エンジン、全ての準備が整いました。")
+report_both("具体的には、以下の3つの機能を正常に稼働させています：")
+report_both("  1. ✅ 実行ファイルの追跡 (Live Trace): 有効。source() 呼び出しをリアルタイム記録します。")
+report_both("  2. ✅ 階層構造（ツリー）の可視化: 有効。上記の通りプロジェクト構造を整理出力しました。")
+report_both("  3. ✅ 不具合の「足跡」の特定: 有効。logs/source_trace.log に詳細な足跡を残します。")
+
 
