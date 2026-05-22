@@ -34,12 +34,12 @@ library(shinyjs)
 library(shinydashboard)
 
 # --- 4. アプリ本体ファイルの読み込み ---
-# [プロ仕様] ファイル名を固有名称（EW_Pro_...）に変更し、他システムとの混線を物理的に遮断
+# [プロ仕様] local=TRUE を外し、グローバル環境へ確実にロード (断線を防止)
 message(">>> 本体システムのロードを開始します...")
 
-if (file.exists("global.R")) source("global.R", local = TRUE)
-if (file.exists("EW_Pro_UI.R"))     source("EW_Pro_UI.R", local = TRUE)
-if (file.exists("EW_Pro_Server.R")) source("EW_Pro_Server.R", local = TRUE)
+if (file.exists("global.R")) source("global.R")
+if (file.exists("EW_Pro_UI.R"))     source("EW_Pro_UI.R")
+if (file.exists("EW_Pro_Server.R")) source("EW_Pro_Server.R")
 
 
 # --- 5. アプリケーションの起動 ---

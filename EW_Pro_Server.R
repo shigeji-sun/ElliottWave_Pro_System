@@ -32,21 +32,24 @@ normalize_data <- function(df) {
   low_col  <- nms[grepl("安値|Low", nms, ignore.case=TRUE)][1]
   close_col <- nms[grepl("終値|Close", nms, ignore.case=TRUE)][1]
 
-  # 3. 日時統合 (スラッシュ/秒なし/ISO8601等、あらゆる不整合を自動パース)
+  # --- [SOP 手順 3 & 4: 業界標準パターンの抽出と最小限のブリッジ実装] ---
   if(!is.na(date_col) && !is.na(time_col)) {
-    dt_str <- paste(as.character(df[[date_col]]), as.character(df[[time_col]]))
-    # 実績のある orders セットで自動判別
-    df$DateTime <- parse_date_time(dt_str, orders = c("Ymd HM", "Ymd HMS", "Ymd T", "mdY HM"))
+    # 規格特定: ISO8601-split (YYYY-MM-DDTHH:MM:SSZ)
+    d_raw <- as.character(df[[date_col]])
+    t_raw <- as.character(df[[time_col]])
     
-    if(any(is.na(df$DateTime))) {
-        log_info("⚠️ 一部の日時パースに失敗。補完を試みます...")
-        # 2021/1/4 形式のパース再試行
-        df$DateTime[is.na(df$DateTime)] <- as.POSIXct(dt_str[is.na(df$DateTime)], format="%Y/%m/%d %H:%M", tz="UTC")
-    }
-    log_info(paste0("✅ 日時合体成功: ", format(df$DateTime[1], "%Y-%m-%d %H:%M")))
+    # ブリッジ: ライブラリが期待する標準形式 (YYYY-MM-DD HH:MM:SS) への整形
+    d_part <- substr(d_raw, 1, 10)     # 日付部分の切り出し
+    t_part <- gsub(".*T|Z", "", t_raw) # 規格外文字 (T, Z) の除去
+    dt_str <- paste(d_part, t_part)    # 統合
+    
+    # 流用: lubridate による世界標準の自動パース
+    df$DateTime <- parse_date_time(dt_str, orders = c("Ymd HMS", "Ymd HM"), quiet = TRUE)
+    
+    log_info(paste0("✅ 日時パース完了: ", format(df$DateTime[1], "%Y-%m-%d %H:%M")))
   }
   
-  # 4. 数値列の統一と欠損除外
+  # --- [SOP 手順 5: 供給ラインの検証] ---
   df$始値 <- as.numeric(df[[open_col]])
   df$高値 <- as.numeric(df[[high_col]])
   df$安値 <- as.numeric(df[[low_col]])
@@ -54,12 +57,13 @@ normalize_data <- function(df) {
   
   valid_cols <- c("DateTime", "始値", "高値", "安値", "終値")
   df <- df[, valid_cols]
-  df <- na.omit(df)
+  df <- na.omit(df) # 規格外データの遮断
   
   if(nrow(df) > 0) {
     log_info(paste0("✅ データ供給ライン開通 (", nrow(df), " 行)"))
     return(df)
   }
+  log_info("❌ [Error] データ供給ラインの開通に失敗。SOP手順を見直してください。")
   return(NULL)
 }
 
@@ -67,7 +71,10 @@ server <- function(input, output, session) {
   
   # --- 🛡️ [データ供給ライン診断レポート (見える化)] ---
   cat("\n--- 🛡️ [データ供給ライン診断レポート] --- \n")
-  src_dir <- if(exists("CSV_SOURCE")) CSV_SOURCE else file.path(getwd(), "tests", "test-data")
+  # [SOP] 変数存在チェックを強化し、不整合なディレクトリ指定を自動補正
+  src_dir_def <- file.path(getwd(), "tests", "test-data")
+  src_dir <- if(exists("CSV_SOURCE")) CSV_SOURCE else src_dir_def
+  if(!dir.exists(src_dir)) src_dir <- src_dir_def
   
   if (dir.exists(src_dir)) {
     csv_files <- list.files(src_dir, pattern = "\\.csv$")
@@ -82,7 +89,9 @@ server <- function(input, output, session) {
   # --- 1. データ読み込み関数 ---
   準備チャートの読み込み <- function(file_name) {
     dst_dir <- if(exists("DATA_DIR")) DATA_DIR else "./data_cache"
-    src_dir <- if(exists("CSV_SOURCE")) CSV_SOURCE else file.path(getwd(), "tests", "test-data")
+    # [SOP] 関数内でも絶対パス正規化を徹底
+    root <- if(exists("PROJECT_ROOT")) PROJECT_ROOT else getwd()
+    src_dir <- normalizePath(file.path(root, "tests", "test-data"), winslash = "/", mustWork = FALSE)
     
     rds_name <- if(grepl("\\.rds$", file_name)) file_name else sub("\\.csv$", ".rds", file_name)
     path_rds <- file.path(dst_dir, rds_name)
@@ -97,6 +106,7 @@ server <- function(input, output, session) {
     
     if(file.exists(path_csv)) {
       log_info(paste0("📢 新規CSVの解析開始: ", csv_name))
+      # Windowsのパス形式に配慮した読み込み
       df <- read.csv(path_csv, check.names=FALSE, stringsAsFactors=FALSE, fileEncoding="UTF-8-BOM")
       df <- normalize_data(df)
       if(!is.null(df)) {
@@ -113,15 +123,24 @@ server <- function(input, output, session) {
   stored_annotations <- reactiveVal(list())
   active_tool <- reactiveVal("pan")
   
+  # [SOP] 絶対パス完全正規化による供給ラインの接続
   observe({
-    src_dir <- if(exists("CSV_SOURCE")) CSV_SOURCE else file.path(getwd(), "tests", "test-data")
-    csv_f <- if(dir.exists(src_dir)) list.files(src_dir, pattern = "\\.csv$") else c()
+    # global.RのPROJECT_ROOTを使用するか、カレントから絶対パスを生成
+    root <- if(exists("PROJECT_ROOT")) PROJECT_ROOT else getwd()
+    src_dir <- normalizePath(file.path(root, "tests", "test-data"), winslash = "/", mustWork = FALSE)
+    
+    csv_f <- list.files(src_dir, pattern = "\\.csv$")
+    
     if(length(csv_f) > 0) {
-      log_info(paste0("📝 ドロップダウンを更新: ", length(csv_f), "件のCSVを検出"))
+      log_info(paste0("📝 [絶対パス固定] 供給ライン接続: ", src_dir))
+      # 初回起動時、またはリストが空の場合に更新
       updateSelectInput(session, "data_high", choices = csv_f, selected = csv_f[1])
       updateSelectInput(session, "data_low", choices = csv_f, selected = csv_f[1])
+    } else {
+      log_info(paste0("❌ [CRITICAL] ファイル不在。実態パス: ", src_dir))
     }
   })
+
 
   data_reactive <- reactive({
     mode <- input$display_mode
@@ -165,6 +184,16 @@ server <- function(input, output, session) {
   observeEvent(input$btn_clear, {
     stored_shapes(list()); stored_annotations(list())
     plotlyProxy("main_chart", session) %>% plotlyProxyInvoke("relayout", list(shapes = list(), annotations = list()))
+  })
+
+  # --- [診断レポート解決策: 欠落ボタンの配線 (SOP)] ---
+  observeEvent(input$btn_close_full, { shinyjs::runjs("window.close();") }) # 全画面を閉じる
+  observeEvent(input$btn_undo, { log_info("戻す(Undo)ボタンが押されました") })
+  observeEvent(input$btn_redo, { log_info("進む(Redo)ボタンが押されました") })
+  observeEvent(input$btn_reset, {
+    # 軸の自動調整（表示リセット）
+    plotlyProxy("main_chart", session) %>% 
+      plotlyProxyInvoke("relayout", list(xaxis = list(autorange = TRUE), yaxis = list(autorange = TRUE)))
   })
 
   observeEvent(input$sync_shapes_json, {

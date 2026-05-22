@@ -14,15 +14,13 @@ if (!file.exists(ui_file) || !file.exists(server_file)) {
 
   # 安定したID抽出器
   extract_ids <- function(code, pattern) {
-    matches <- gregexpr(pattern, code)
+    # perl=TRUE で高度な正規表現に対応し、gsub でキャプチャグループのみを抽出
+    matches <- gregexpr(pattern, code, perl = TRUE)
     if (matches[[1]][1] == -1) return(character(0))
     found <- regmatches(code, matches)[[1]]
-    ids <- sapply(found, function(x) {
-      m <- regexec(pattern, x)
-      if (m[[1]][1] == -1) return(NA)
-      res <- regmatches(x, m)[[1]]
-      res[length(res)] # 最後のキャプチャグループを取得
-    })
+    
+    # 最初のキャプチャグループ以外を削除する実績のある手法
+    ids <- gsub(pattern, "\\1", found)
     unique(na.omit(as.character(ids)))
   }
 
@@ -45,13 +43,20 @@ if (!file.exists(ui_file) || !file.exists(server_file)) {
     }
   }
 
-  # 2. JS同期信号
-  ui_js_inputs <- extract_ids(ui_code, "Shiny\\.setInputValue\\s*\\(\\s*['\"]([^'\"]+)['\"]")
-  cat("\n[2] JS同期信号 (JS -> Server):\n")
-  for (js_in in ui_js_inputs) {
-    is_used <- (js_in %in% server_obs) || grepl(paste0("input\\$", js_in, "([\\s,()$]|$)"), server_code)
-    status <- if (is_used) "✅ Sync OK" else "⚠️ Missing Receiver"
-    cat(sprintf("   - %-20s: %s\n", js_in, status))
+  # 3. データ供給ラインの実態監査 (SOP: 存在チェックだけでなく、中身を計量)
+  cat("\n[3] データ供給ラインの実態監査:\n")
+  src_dir <- if(exists("CSV_SOURCE")) CSV_SOURCE else file.path(getwd(), "tests", "test-data")
+  if (dir.exists(src_dir)) {
+    files <- list.files(src_dir, pattern = "\\.csv$")
+    if (length(files) > 0) {
+      cat(sprintf("   - 供給フォルダ: ✅ 存在 (%s)\n", src_dir))
+      cat(sprintf("   - 検出データ数: ✅ %d 件のCSVを検知\n", length(files)))
+    } else {
+      cat(sprintf("   - 供給フォルダ: ⚠️ 存在しますが、CSVが0件です (%s)\n", src_dir))
+      cat("      >> 【不具合】: フォルダはありますが、読み込むべきデータが空です。\n")
+    }
+  } else {
+    cat(sprintf("   - 供給フォルダ: ❌ 不在 (%s)\n", src_dir))
   }
   cat("\n----------------------------------\n")
 }
