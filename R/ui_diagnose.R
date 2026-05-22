@@ -43,6 +43,21 @@ if (!file.exists(ui_file) || !file.exists(server_file)) {
     }
   }
 
+  # 2. 出力連動 (Outputs) - [New: 精度向上アップデート]
+  ui_outputs <- extract_ids(ui_code, "(?:plotlyOutput|uiOutput|dataTableOutput|plotOutput|textOutput)\\s*\\(\\s*['\"]([^'\"]+)['\"]")
+  server_outputs <- extract_ids(server_code, "output\\$([^\\s,()$<-]+)\\s*<-")
+
+  cat("\n[2] チャート・出力連動 (Outputs):\n")
+  for (out in ui_outputs) {
+    status <- if (out %in% server_outputs) "✅ Link OK" else "❌ Orphan Output (サーバー未実装)"
+    cat(sprintf("   - %-20s: %s\n", out, status))
+    
+    if (!(out %in% server_outputs)) {
+      cat(paste0("      >> 【不具合箇所】: 出力 ID '", out, "' がサーバーで定義されていません。\n"))
+      cat(paste0("      >> 【解決策】    : Server側に output$", out, " <- render...({ ... }) を追記してください。\n"))
+    }
+  }
+
   # 3. データ供給ラインの実態監査 (SOP: 存在チェックだけでなく、中身を計量)
   cat("\n[3] データ供給ラインの実態監査:\n")
   src_dir <- if(exists("CSV_SOURCE")) CSV_SOURCE else file.path(getwd(), "tests", "test-data")

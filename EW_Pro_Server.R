@@ -32,21 +32,30 @@ normalize_data <- function(df) {
   low_col  <- nms[grepl("安値|Low", nms, ignore.case=TRUE)][1]
   close_col <- nms[grepl("終値|Close", nms, ignore.case=TRUE)][1]
 
-  # --- [SOP 手順 3 & 4: 業界標準パターンの抽出と最小限のブリッジ実装] ---
+  # --- [SOP: 世界標準の多重パース流用 (独自加工を廃止)] ---
   if(!is.na(date_col) && !is.na(time_col)) {
-    # 規格特定: ISO8601-split (YYYY-MM-DDTHH:MM:SSZ)
-    d_raw <- as.character(df[[date_col]])
-    t_raw <- as.character(df[[time_col]])
+    # [流用] そのまま結合。
+    dt_str <- paste(as.character(df[[date_col]]), as.character(df[[time_col]]))
+    log_info(paste0("🧪 パース前サンプル: ", dt_str[1]))
     
-    # ブリッジ: ライブラリが期待する標準形式 (YYYY-MM-DD HH:MM:SS) への整形
-    d_part <- substr(d_raw, 1, 10)     # 日付部分の切り出し
-    t_part <- gsub(".*T|Z", "", t_raw) # 規格外文字 (T, Z) の除去
-    dt_str <- paste(d_part, t_part)    # 統合
+    # [流用] 金融データで実績のある orders セット (Slash, ISO8601, US/UK 形式を網羅)
+    # ymd はスラッシュ形式 2021/1/4 を自動認識します
+    df$DateTime <- parse_date_time(dt_str, 
+                                 orders = c("Ymd HMS", "Ymd HM", "Ymd T", "mdY HM", "dmY HM", "YmdHMS", "ymd HM"), 
+                                 quiet = TRUE)
     
-    # 流用: lubridate による世界標準の自動パース
-    df$DateTime <- parse_date_time(dt_str, orders = c("Ymd HMS", "Ymd HM"), quiet = TRUE)
+    if(any(is.na(df$DateTime))) {
+        log_info("⚠️ 一部の日時パースに失敗。補完処理を実行します...")
+        # 失敗した場合のみ、日付部分だけを抽出してパース試行 (救済措置)
+        d_only <- gsub(" .*", "", dt_str)
+        df$DateTime[is.na(df$DateTime)] <- parse_date_time(d_only[is.na(df$DateTime)], orders = "Ymd", quiet = TRUE)
+    }
     
-    log_info(paste0("✅ 日時パース完了: ", format(df$DateTime[1], "%Y-%m-%d %H:%M")))
+    if(!any(is.na(df$DateTime))) {
+      log_info(paste0("✅ 日時パース完了: ", format(df$DateTime[1], "%Y-%m-%d %H:%M")))
+    } else {
+      log_info(paste0("❌ [Error] 日時パースに失敗しました。サンプル: ", dt_str[1]))
+    }
   }
   
   # --- [SOP 手順 5: 供給ラインの検証] ---
@@ -68,9 +77,11 @@ normalize_data <- function(df) {
 }
 
 server <- function(input, output, session) {
-  # --- 🛡️ [データ供給ライン稼働監査 (Session Start)] ---
-  # [SOP] 起動の瞬間にコンソールへ強制出力し、生存を証明する
-  cat("\n🚀 [SERVER ACTIVE] サーバー関数が正常に呼び出されました。\n")
+  # --- 🛡️ [サーバー稼働開始信号] ---
+  # これがコンソールに出れば、配線は正常です。
+  cat("\n----------------------------------------------\n")
+  cat("🚀 [SYSTEM ACTIVE] サーバー関数が稼働を開始しました。\n")
+  cat("----------------------------------------------\n")
   
   # 共通ログ関数
   log_info <- function(msg) { cat(paste0("📢 [実況] ", msg, "\n")) }
