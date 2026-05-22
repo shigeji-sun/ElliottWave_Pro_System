@@ -6,10 +6,13 @@ library(DT)
 library(dplyr)
 library(htmlwidgets)
 
-# --- パス設定 ---
-PROJECT_ROOT <- "C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System"
-DATA_DIR     <- "C:/Users/user/Desktop/test8/debugTool8/data_cache"
+# --- 🛡️ パス設定 (getwd()ベースで固定) ---
+PROJECT_ROOT <- getwd()
+DATA_DIR     <- file.path(PROJECT_ROOT, "data_cache")
 DRAW_DIR     <- file.path(PROJECT_ROOT, "drawings")
+# 過去の成功事例に基づき、CSVの供給源を明示的に定義
+CSV_SOURCE   <- file.path(PROJECT_ROOT, "tests", "test-data")
+
 
 # ディレクトリの自動作成
 if (!dir.exists(DATA_DIR)) dir.create(DATA_DIR, recursive = TRUE)

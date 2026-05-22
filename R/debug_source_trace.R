@@ -1,4 +1,7 @@
 #【先行改修】コンソール・ログ同時出力型エンジン全文 (R/debug_source_trace.R)
+if (!exists(".AUDIT_DONE")) {
+  assign(".AUDIT_DONE", TRUE, envir = .GlobalEnv)
+
 
 # C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/R/debug_source_trace.R
 # ==============================================================================
@@ -151,3 +154,5 @@ report_both("  2. ✅ 階層構造（ツリー）の可視化: 有効。上記�
 report_both("  3. ✅ 不具合の「足跡」の特定: 有効。logs/source_trace.log に詳細な足跡を残します。")
 
 
+
+} # End of .AUDIT_DONE guard

@@ -1,9 +1,10 @@
 # C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/EW_Pro_Server.R
-# 【最終版】監査パス整合・データ供給自動化・高速キャッシュ・デバッグ診断搭載
+# 【成功事例流用版】日時整合性エンジン・データ供給自動化・高速キャッシュ搭載
 library(shiny)
 library(plotly)
 library(htmlwidgets)
 library(shinyjs)
+library(lubridate)
 
 force_list <- function(x) {
   if (is.null(x)) return(list())
@@ -13,152 +14,177 @@ force_list <- function(x) {
 
 log_info <- function(msg) { cat(paste0("📢 [実況] ", msg, "\n")) }
 
-# [重要] 日時合体エンジン
+# [重要] 日時整合性エンジン (実績のある手法: lubridate を採用)
 normalize_data <- function(df) {
-  if(is.null(df)) return(NULL)
+  if(is.null(df) || nrow(df) == 0) return(NULL)
+  
+  # 1. カラム名の標準化 (BOMクリーニング)
+  names(df) <- gsub('^[^[:alnum:]\u4e00-\u9faf]+', '', names(df))
+  names(df) <- gsub('["\']', '', names(df))
   nms <- names(df)
-  if("日付" %in% nms && "時間" %in% nms) {
-    d_part <- substr(as.character(df$日付), 1, 10)
-    t_part <- substr(as.character(df$時間), 12, 19)
-    df$DateTime <- as.POSIXct(paste(d_part, t_part), format="%Y-%m-%d %H:%M:%S", tz="UTC")
+  log_info(paste0("📊 カラム解析: ", paste(nms, collapse=", ")))
+  
+  # 2. カラムマッピング (load_data_old.R の成功例を継承)
+  date_col <- nms[grepl("日付|Date", nms, ignore.case=TRUE)][1]
+  time_col <- nms[grepl("時間|Time", nms, ignore.case=TRUE)][1]
+  open_col <- nms[grepl("始値|Open", nms, ignore.case=TRUE)][1]
+  high_col <- nms[grepl("高値|High", nms, ignore.case=TRUE)][1]
+  low_col  <- nms[grepl("安値|Low", nms, ignore.case=TRUE)][1]
+  close_col <- nms[grepl("終値|Close", nms, ignore.case=TRUE)][1]
+
+  # 3. 日時統合 (スラッシュ/秒なし/ISO8601等、あらゆる不整合を自動パース)
+  if(!is.na(date_col) && !is.na(time_col)) {
+    dt_str <- paste(as.character(df[[date_col]]), as.character(df[[time_col]]))
+    # 実績のある orders セットで自動判別
+    df$DateTime <- parse_date_time(dt_str, orders = c("Ymd HM", "Ymd HMS", "Ymd T", "mdY HM"))
+    
+    if(any(is.na(df$DateTime))) {
+        log_info("⚠️ 一部の日時パースに失敗。補完を試みます...")
+        # 2021/1/4 形式のパース再試行
+        df$DateTime[is.na(df$DateTime)] <- as.POSIXct(dt_str[is.na(df$DateTime)], format="%Y/%m/%d %H:%M", tz="UTC")
+    }
+    log_info(paste0("✅ 日時合体成功: ", format(df$DateTime[1], "%Y-%m-%d %H:%M")))
   }
-  if("Open" %in% nms) names(df)[nms == "Open"] <- "始値"
-  if("High" %in% nms) names(df)[nms == "High"] <- "高値"
-  if("Low" %in% nms) names(df)[nms == "Low"] <- "安値"
-  if("Close" %in% nms) names(df)[nms == "Close"] <- "終値"
-  df <- df[, names(df) %in% c("DateTime", "始値", "高値", "安値", "終値", "出来高")]
-  return(df)
+  
+  # 4. 数値列の統一と欠損除外
+  df$始値 <- as.numeric(df[[open_col]])
+  df$高値 <- as.numeric(df[[high_col]])
+  df$安値 <- as.numeric(df[[low_col]])
+  df$終値 <- as.numeric(df[[close_col]])
+  
+  valid_cols <- c("DateTime", "始値", "高値", "安値", "終値")
+  df <- df[, valid_cols]
+  df <- na.omit(df)
+  
+  if(nrow(df) > 0) {
+    log_info(paste0("✅ データ供給ライン開通 (", nrow(df), " 行)"))
+    return(df)
+  }
+  return(NULL)
 }
 
 server <- function(input, output, session) {
   
-  # --- 1. デバッグ実行結果内への「不具合原因」表示 ---
+  # --- 🛡️ [データ供給ライン診断レポート (見える化)] ---
   cat("\n--- 🛡️ [データ供給ライン診断レポート] --- \n")
-  # global.R の定義をチェック
-  csv_src <- if(exists("PROJECT_ROOT")) file.path(PROJECT_ROOT, "tests", "test-data") else "./tests/test-data"
-  cache_dst <- if(exists("DATA_DIR")) DATA_DIR else "./data_cache"
+  src_dir <- if(exists("CSV_SOURCE")) CSV_SOURCE else file.path(getwd(), "tests", "test-data")
   
-  # A. CSVフォルダの診断
-  if (dir.exists(csv_src)) {
-    csv_count <- length(list.files(csv_src, pattern = "\\.csv$"))
-    cat(sprintf(" ✅ CSV Source: 正常検出 (%d ファイル存在) -> %s\n", csv_count, csv_src))
+  if (dir.exists(src_dir)) {
+    csv_files <- list.files(src_dir, pattern = "\\.csv$")
+    cat(sprintf(" ✅ CSV供給源: 正常検出 (%d ファイル) -> %s\n", length(csv_files), src_dir))
   } else {
-    cat(sprintf(" ❌ CSV Source: フォルダ不在! (不具合の原因: global.Rのパスが実態とズレています) -> %s\n", csv_src))
+    cat(sprintf(" ❌ CSV供給源: フォルダ不在 -> %s\n", src_dir))
+    cat("      >> 【不具合】: チャートデータが見当たりません。\n")
+    cat("      >> 【解決策】: tests/test-data フォルダにCSVを配置してください。\n")
   }
-  
-  # B. キャッシュフォルダの診断
-  if (dir.exists(cache_dst)) {
-    cat(sprintf(" ✅ Cache Dest: 正常検出 (メモリ節約用) -> %s\n", cache_dst))
-  } else {
-    cat(sprintf(" ⚠️ Cache Dest: フォルダ不在。初回実行時に自動作成します。 -> %s\n", cache_dst))
-  }
-  cat("----------------------------------------\n\n")
-  
-  # --- 2. データ読み込み (1回目変換保存・2回目以降RDS利用) ---
+  cat("----------------------------------------------\n\n")
+
+  # --- 1. データ読み込み関数 ---
   準備チャートの読み込み <- function(file_name) {
     dst_dir <- if(exists("DATA_DIR")) DATA_DIR else "./data_cache"
-    src_dir <- if(exists("PROJECT_ROOT")) file.path(PROJECT_ROOT, "tests", "test-data") else "./tests/test-data"
+    src_dir <- if(exists("CSV_SOURCE")) CSV_SOURCE else file.path(getwd(), "tests", "test-data")
     
     rds_name <- if(grepl("\\.rds$", file_name)) file_name else sub("\\.csv$", ".rds", file_name)
     path_rds <- file.path(dst_dir, rds_name)
     
-    # [節約] 2回目以降はRDSからロード
     if(file.exists(path_rds)) {
-      log_info(paste0("最適化済みデータを高速ロード(メモリ節約): ", rds_name))
+      log_info(paste0("キャッシュ(RDS)を高速ロード: ", rds_name))
       return(readRDS(path_rds))
     }
     
-    # [変換] 1回目はCSVから
     csv_name <- if(grepl("\\.csv$", file_name)) file_name else sub("\\.rds$", ".csv", file_name)
     path_csv <- file.path(src_dir, csv_name)
     
     if(file.exists(path_csv)) {
-      log_info(paste0("📢 初回読み込み・最適化保存を開始: ", csv_name))
-      m_before <- sum(gc()[,2])
+      log_info(paste0("📢 新規CSVの解析開始: ", csv_name))
       df <- read.csv(path_csv, check.names=FALSE, stringsAsFactors=FALSE, fileEncoding="UTF-8-BOM")
       df <- normalize_data(df)
-      invisible(gc())
-      m_after <- sum(gc()[,2]); m_freed <- max(0, m_before - m_after)
-      log_info(sprintf("📢 [メモリ管理] 変換完了。%.2f MB を解放しました。", m_freed))
-      
-      if(!dir.exists(dst_dir)) dir.create(dst_dir, recursive=TRUE)
-      saveRDS(df, path_rds) # 次回のために保存
+      if(!is.null(df)) {
+        if(!dir.exists(dst_dir)) dir.create(dst_dir, recursive=TRUE)
+        saveRDS(df, path_rds)
+      }
       return(df)
     }
     return(NULL)
   }
-  
+
+  # --- 2. リアクティブ値と自動更新 ---
   stored_shapes <- reactiveVal(list())
   stored_annotations <- reactiveVal(list())
   active_tool <- reactiveVal("pan")
-  ignore_next_sync <- reactiveVal(FALSE)
-  
-  # 監査エンジン連動
-  observeEvent(input$sync_shapes_json, {
-    if (ignore_next_sync()) { ignore_next_sync(FALSE); return() }
-    req(input$sync_shapes_json)
-    stored_shapes(force_list(jsonlite::fromJSON(input$sync_shapes_json, simplifyVector = FALSE)))
-  }, ignoreNULL = FALSE)
-  
-  observeEvent(input$sync_annotations_json, {
-    req(input$sync_annotations_json)
-    stored_annotations(force_list(jsonlite::fromJSON(input$sync_annotations_json, simplifyVector = FALSE)))
-  }, ignoreNULL = FALSE)
-  
-  # 全ボタン受皿
-  observeEvent(input$btn_pan, { active_tool("pan") })
-  observeEvent(input$btn_line, { active_tool("line") })
-  observeEvent(input$btn_hline, { active_tool("hline") })
-  observeEvent(input$btn_vline, { active_tool("vline") })
-  observeEvent(input$btn_rect, { active_tool("rect") })
-  observeEvent(input$btn_circle, { active_tool("circle") })
-  observeEvent(input$btn_tri, { active_tool("tri") })
-  observeEvent(input$btn_text, { active_tool("text") })
-  observeEvent(input$btn_channel, { active_tool("channel") })
-  observeEvent(input$btn_undo, { log_info("Undo") })
-  observeEvent(input$btn_redo, { log_info("Redo") })
-  observeEvent(input$btn_clear, { stored_shapes(list()); stored_annotations(list()) })
-  observeEvent(input$btn_close_full, { log_info("Close") })
-  observeEvent(input$btn_reset, { log_info("Reset") })
-  
-  output$main_chart <- renderPlotly({
-    df <- data_reactive(); req(df)
-    plot_ly(df, x = ~DateTime, type = "candlestick",
-            open = ~始値, high = ~高値, low = ~安値, close = ~終値,
-            increasing = list(line = list(color = "black"), fillcolor = "black"),
-            decreasing = list(line = list(color = "black"), fillcolor = "black")) %>% 
-      layout(xaxis = list(type = "date", rangeslider = list(visible = FALSE)),
-             yaxis = list(title = "価格"), dragmode = "pan")
-  })
   
   observe({
-    dst_dir <- if(exists("DATA_DIR")) DATA_DIR else "./data_cache"
-    src_dir <- if(exists("PROJECT_ROOT")) file.path(PROJECT_ROOT, "tests", "test-data") else "./tests/test-data"
-    rds_f <- if(dir.exists(dst_dir)) list.files(dst_dir, pattern = "\\.rds$") else c()
+    src_dir <- if(exists("CSV_SOURCE")) CSV_SOURCE else file.path(getwd(), "tests", "test-data")
     csv_f <- if(dir.exists(src_dir)) list.files(src_dir, pattern = "\\.csv$") else c()
-    all_f <- unique(c(rds_f, csv_f))
-    if(length(all_f) > 0) {
-      updateSelectInput(session, "data_high", choices = all_f, selected = all_f[1])
-      updateSelectInput(session, "data_low", choices = all_f, selected = all_f[1])
+    if(length(csv_f) > 0) {
+      log_info(paste0("📝 ドロップダウンを更新: ", length(csv_f), "件のCSVを検出"))
+      updateSelectInput(session, "data_high", choices = csv_f, selected = csv_f[1])
+      updateSelectInput(session, "data_low", choices = csv_f, selected = csv_f[1])
     }
   })
-  
+
   data_reactive <- reactive({
     mode <- input$display_mode
     name <- if(mode == "上位") input$data_high else input$data_low
     req(name)
     準備チャートの読み込み(name)
   })
+
+  # --- 3. チャート描画 (実績のある Plotly 設定) ---
+  output$main_chart <- renderPlotly({
+    df <- data_reactive()
+    req(df)
+    
+    plot_ly(df, x = ~DateTime, type = "candlestick",
+            open = ~始値, high = ~高値, low = ~安値, close = ~終値,
+            increasing = list(line = list(color = "#d9534f"), fillcolor = "#d9534f"),
+            decreasing = list(line = list(color = "#5cb85c"), fillcolor = "#5cb85c")) %>% 
+      layout(
+        xaxis = list(type = "date", rangeslider = list(visible = FALSE)),
+        yaxis = list(title = "Price"),
+        dragmode = "pan",
+        shapes = stored_shapes(),
+        annotations = stored_annotations()
+      )
+  })
+
+  # --- 4. ツール/ボタン処理 (実績のある配線) ---
+  observeEvent(input$btn_pan, { active_tool("pan") })
+  observeEvent(input$btn_line, { active_tool("line") })
+  observeEvent(input$btn_hline, { active_tool("hline") })
+  observeEvent(input$btn_vline, { active_tool("vline") })
+  observeEvent(input$btn_rect, { active_tool("rect") })
+  observeEvent(input$btn_circle, { active_tool("circle") })
+  observeEvent(input$btn_tri, { 
+    active_tool("tri")
+    session$sendCustomMessage("js_add_triangle", list(color=input$style_color, width=as.numeric(input$style_width)))
+  })
+  observeEvent(input$btn_text, { active_tool("text") })
+  observeEvent(input$btn_channel, { active_tool("channel") })
   
+  observeEvent(input$btn_clear, {
+    stored_shapes(list()); stored_annotations(list())
+    plotlyProxy("main_chart", session) %>% plotlyProxyInvoke("relayout", list(shapes = list(), annotations = list()))
+  })
+
+  observeEvent(input$sync_shapes_json, {
+    req(input$sync_shapes_json)
+    stored_shapes(force_list(jsonlite::fromJSON(input$sync_shapes_json, simplifyVector = FALSE)))
+  }, ignoreNULL = FALSE)
+
+  observeEvent(input$sync_annotations_json, {
+    req(input$sync_annotations_json)
+    stored_annotations(force_list(jsonlite::fromJSON(input$sync_annotations_json, simplifyVector = FALSE)))
+  }, ignoreNULL = FALSE)
+
   observe({
     tool <- active_tool()
-    target_mode <- switch(tool, "line"="drawline", "hline"="drawline", "vline"="drawline", "channel"="drawline", "rect"="drawrect", "circle"="drawcircle", "pan")
     session$sendCustomMessage("set_js_tool", tool)
-    newshape_cfg <- list(line = list(color=input$style_color, width=as.numeric(input$style_width)))
-    plotlyProxy("main_chart", session) %>% plotlyProxyInvoke("relayout", list(dragmode = target_mode, newshape = newshape_cfg))
+    target_mode <- switch(tool, "pan"="pan", "line"="drawline", "hline"="drawline", "vline"="drawline", "channel"="drawline", "rect"="drawrect", "circle"="drawcircle", "pan")
+    plotlyProxy("main_chart", session) %>% plotlyProxyInvoke("relayout", list(dragmode = target_mode))
   })
-  
+
   output$status_ui <- renderUI({
-    div(class = "status-box", paste0("状況：【", active_tool(), "モード】 診断完了"))
+    div(class = "status-box", paste0("状況：【", active_tool(), "モード】 データ供給中"))
   })
 }
