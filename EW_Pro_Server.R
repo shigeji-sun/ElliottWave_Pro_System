@@ -18,7 +18,6 @@ normalize_data <- function(df) {
   if(is.null(df)) return(NULL)
   nms <- names(df)
   if("日付" %in% nms && "時間" %in% nms) {
-    # 2021-01-04T00:00:00Z と 1899-12-31T16:30:00Z を合成
     d_part <- substr(as.character(df$日付), 1, 10)
     t_part <- substr(as.character(df$時間), 12, 19)
     df$DateTime <- as.POSIXct(paste(d_part, t_part), format="%Y-%m-%d %H:%M:%S", tz="UTC")
@@ -54,7 +53,7 @@ server <- function(input, output, session) {
     cat(sprintf(" ⚠️ Cache Dest: フォルダ不在。初回実行時に自動作成します。 -> %s\n", cache_dst))
   }
   cat("----------------------------------------\n\n")
-
+  
   # --- 2. データ読み込み (1回目変換保存・2回目以降RDS利用) ---
   準備チャートの読み込み <- function(file_name) {
     dst_dir <- if(exists("DATA_DIR")) DATA_DIR else "./data_cache"
@@ -88,7 +87,7 @@ server <- function(input, output, session) {
     }
     return(NULL)
   }
-
+  
   stored_shapes <- reactiveVal(list())
   stored_annotations <- reactiveVal(list())
   active_tool <- reactiveVal("pan")
@@ -100,12 +99,12 @@ server <- function(input, output, session) {
     req(input$sync_shapes_json)
     stored_shapes(force_list(jsonlite::fromJSON(input$sync_shapes_json, simplifyVector = FALSE)))
   }, ignoreNULL = FALSE)
-
+  
   observeEvent(input$sync_annotations_json, {
     req(input$sync_annotations_json)
     stored_annotations(force_list(jsonlite::fromJSON(input$sync_annotations_json, simplifyVector = FALSE)))
   }, ignoreNULL = FALSE)
-
+  
   # 全ボタン受皿
   observeEvent(input$btn_pan, { active_tool("pan") })
   observeEvent(input$btn_line, { active_tool("line") })
@@ -121,8 +120,7 @@ server <- function(input, output, session) {
   observeEvent(input$btn_clear, { stored_shapes(list()); stored_annotations(list()) })
   observeEvent(input$btn_close_full, { log_info("Close") })
   observeEvent(input$btn_reset, { log_info("Reset") })
-
-  # --- 5. チャート描画部 ---
+  
   output$main_chart <- renderPlotly({
     df <- data_reactive(); req(df)
     plot_ly(df, x = ~DateTime, type = "candlestick",
@@ -132,7 +130,7 @@ server <- function(input, output, session) {
       layout(xaxis = list(type = "date", rangeslider = list(visible = FALSE)),
              yaxis = list(title = "価格"), dragmode = "pan")
   })
-
+  
   observe({
     dst_dir <- if(exists("DATA_DIR")) DATA_DIR else "./data_cache"
     src_dir <- if(exists("PROJECT_ROOT")) file.path(PROJECT_ROOT, "tests", "test-data") else "./tests/test-data"
@@ -144,14 +142,14 @@ server <- function(input, output, session) {
       updateSelectInput(session, "data_low", choices = all_f, selected = all_f[1])
     }
   })
-
+  
   data_reactive <- reactive({
     mode <- input$display_mode
     name <- if(mode == "上位") input$data_high else input$data_low
     req(name)
     準備チャートの読み込み(name)
   })
-
+  
   observe({
     tool <- active_tool()
     target_mode <- switch(tool, "line"="drawline", "hline"="drawline", "vline"="drawline", "channel"="drawline", "rect"="drawrect", "circle"="drawcircle", "pan")
@@ -159,7 +157,7 @@ server <- function(input, output, session) {
     newshape_cfg <- list(line = list(color=input$style_color, width=as.numeric(input$style_width)))
     plotlyProxy("main_chart", session) %>% plotlyProxyInvoke("relayout", list(dragmode = target_mode, newshape = newshape_cfg))
   })
-
+  
   output$status_ui <- renderUI({
     div(class = "status-box", paste0("状況：【", active_tool(), "モード】 診断完了"))
   })
