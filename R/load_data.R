@@ -1,39 +1,17 @@
-# R/load_data.R
 library(dplyr)
 library(lubridate)
-
 load_data <- function(file_path, round_unit = NULL) {
-  if (!file.exists(file_path)) stop("File not found: ", file_path)
-  
-  df <- read.csv(file_path, stringsAsFactors = FALSE)
-  
-  col_map <- c(
-    "日付"="Date","時間"="Time",
-    "始値"="Open","高値"="High","安値"="Low","終値"="Close","出来高"="Volume"
-  )
+  df <- tryCatch({ read.csv(file_path, stringsAsFactors=F, check.names=F, fileEncoding="CP932") }, 
+                 error=function(e){ read.csv(file_path, stringsAsFactors=F, check.names=F, fileEncoding="UTF-8") })
+  col_map <- c("日付"="Date", "時間"="Time", "始値"="Open", "高値"="High", "安値"="Low", "終値"="Close", "出来高"="Volume")
   names(df) <- ifelse(names(df) %in% names(col_map), col_map[names(df)], names(df))
-  
-  if (all(c("Date","Time") %in% names(df))) {
-    df$datetime <- ymd_hms(paste(df$Date, df$Time))
-  } else if ("datetime" %in% names(df)) {
-    df$datetime <- ymd_hms(df$datetime)
-  } else stop("No datetime columns found")
-  
-  num_cols <- c("Open","High","Low","Close","Volume")
-  for (col in num_cols) if (col %in% names(df)) df[[col]] <- as.numeric(df[[col]])
-  
-  if (!is.null(round_unit) && round_unit != "なし") {
-    df <- df %>%
-      mutate(datetime = floor_date(datetime, unit = round_unit)) %>%
-      group_by(datetime) %>%
-      summarise(
-        Open = first(Open),
-        High = max(High, na.rm=TRUE),
-        Low = min(Low, na.rm=TRUE),
-        Close = last(Close),
-        Volume = sum(Volume, na.rm=TRUE),
-        .groups = "drop"
-      )
+  dt_str <- if(all(c("Date","Time") %in% names(df))) paste(df$Date, df$Time) else df$Date
+  df$datetime <- parse_date_time(dt_str, orders = c("Ymd HMS", "Ymd HM", "Y/m/d H:M", "Y/m/d H:M:S"))
+  if(all(is.na(df$datetime))) stop("日付解析失敗")
+  for(col in c("Open","High","Low","Close")) df[[col]] <- as.numeric(gsub("[^0-9.]","",as.character(df[[col]])))
+  if(!is.null(round_unit) && round_unit != "なし"){
+    df <- df %>% mutate(datetime=floor_date(datetime, unit=round_unit)) %>% group_by(datetime) %>% 
+      summarise(Open=first(Open), High=max(High, na.rm=T), Low=min(Low, na.rm=T), Close=last(Close), .groups="drop")
   }
-  return(df)
+  return(as.data.frame(df))
 }

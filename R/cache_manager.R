@@ -1,37 +1,32 @@
-# C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/R/cache_manager.R
+# R/cache_manager.R
 # ==========================================================
-# ElliottWave Pro: 高速キャッシュ管理部門 (Cache Manager)
+# 分割実行・永続化マネージャー
 # ==========================================================
 
-CACHE_DIR <- file.path(getwd(), "data_cache")
+CACHE_DIR <- "data_cache"
 if (!dir.exists(CACHE_DIR)) dir.create(CACHE_DIR, recursive = TRUE)
 
-# データとパラメータから一意の鍵を生成
-generate_cache_key <- function(df, params) {
-  if (is.null(df) || nrow(df) == 0) return("empty")
-  # 行数、開始/終了時間、パラメータを組み合わせてハッシュ化
-  content_info <- paste(
-    nrow(df), 
-    as.numeric(df$DateTime[1]), 
-    as.numeric(df$DateTime[nrow(df)]), 
-    paste(params, collapse = "_"),
-    sep = "_"
-  )
-  return(digest::digest(content_info, algo = "md5"))
+# --- 汎用保存関数 ---
+save_to_cache <- function(data, label, filename) {
+  base_name <- tools::file_path_sans_ext(basename(filename))
+  target_path <- file.path(CACHE_DIR, paste0(base_name, "_", label, ".rds"))
+  saveRDS(data, target_path)
+  cat(paste0("📂 [SAVED] ", label, " -> ", target_path, "\n"))
+  return(target_path)
 }
 
-# キャッシュの取得
-get_cached_result <- function(key, prefix = "zigzag") {
-  file_path <- file.path(CACHE_DIR, paste0(prefix, "_", key, ".rds"))
-  if (file.exists(file_path)) {
-    return(readRDS(file_path))
+# --- 汎用読み込み・計算実行関数 (再計算防止の核心) ---
+get_or_calculate <- function(label, filename, calc_func) {
+  base_name <- tools::file_path_sans_ext(basename(filename))
+  target_path <- file.path(CACHE_DIR, paste0(base_name, "_", label, ".rds"))
+  
+  if (file.exists(target_path)) {
+    cat(paste0("🚀 [EXTRACT] キャッシュを利用 (再計算なし): ", target_path, "\n"))
+    return(readRDS(target_path))
+  } else {
+    cat(paste0("⚙️ [CALC] 計算を実行し、保存します...\n"))
+    result <- calc_func()
+    saveRDS(result, target_path)
+    return(result)
   }
-  return(NULL)
-}
-
-# キャッシュの保存
-save_to_cache <- function(data, key, prefix = "zigzag") {
-  file_path <- file.path(CACHE_DIR, paste0(prefix, "_", key, ".rds"))
-  saveRDS(data, file_path)
-  # 古いキャッシュの整理（将来実装：ディスク容量節約のため）
 }
