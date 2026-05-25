@@ -50,7 +50,7 @@ if(requireNamespace("lintr", quietly = TRUE)) {
   
   # --- 【ガード注入】自爆防止回路 (名前の不一致やファイル欠落を許容) ---
   l_res <- tryCatch({
-    target <- if(file.exists("EW_Pro_Server.R")) "EW_Pro_Server.R" else "server.R"
+    target <- if(file.exists("EW_Pro_app.R")) "EW_Pro_app.R" else "app.R"
     if(file.exists(target)) {
       lintr::lint(target)
     } else {
