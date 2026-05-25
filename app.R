@@ -1,7 +1,12 @@
-# app.R (診断レポート適合モデル)
+# app.R (掃除済み・一貫性強化モデル)
 # ==========================================================
-# DebugTool8: 診断ツールのエラー指摘をすべて解消する「最終配線版」
+# 掃除後の世界: 唯一の司令塔として、絶対パスで各部品を確実に繋ぐ
 # ==========================================================
+
+# 1. 基準となるディレクトリを確定 (一貫性の土台)
+base_dir <- getwd()
+
+# 共通設定
 options(shiny.maxRequestSize = 100 * 1024^2)
 
 library(shiny)
@@ -10,18 +15,18 @@ library(dplyr)
 library(lubridate)
 library(TTR)
 
-# 診断ツールがチェックしている主要モジュールをロード
-source("R/cache_manager.R")
-source("R/load_data.R")
-source("R/plotting.R")
-source("modules/fileInput_module.R")
-source("modules/plot_module.R")
-source("modules/oscillator_module.R")
-source("modules/debug_module.R")
+# 2. 部品の読み込み (すべて base_dir を起点とした絶対パスに統一)
+source(file.path(base_dir, "R", "cache_manager.R"))
+source(file.path(base_dir, "R", "load_data.R"))
+source(file.path(base_dir, "R", "plotting.R"))
+source(file.path(base_dir, "modules", "fileInput_module.R"))
+source(file.path(base_dir, "modules", "plot_module.R"))
+source(file.path(base_dir, "modules", "oscillator_module.R"))
+source(file.path(base_dir, "modules", "debug_module.R"))
 
-# --- UI定義 (診断ツールが期待する ID: main_chart, status_ui を採用) ---
+# --- UI定義 ---
 ui <- fluidPage(
-  titlePanel("DebugTool8 完全配線版"),
+  titlePanel("ElliottWave Pro - Clean System v1.0"),
   sidebarLayout(
     sidebarPanel(
       fileInputUI("file_module"),
@@ -32,12 +37,11 @@ ui <- fluidPage(
                          choices=c("RSI","MACD","Stochastic","CCI","Williams %R"), 
                          selected=c("RSI")),
       hr(),
-      uiOutput("status_ui"), # ❌ Orphan Output 'status_ui' を解消するためのUI
+      uiOutput("status_ui"),
       actionButton("run_analysis", "🚀 解析実行", 
                    class = "btn-primary", style = "width: 100%;")
     ),
     mainPanel(
-      # ❌ Orphan Output 'main_chart' を解消するため、IDを plot_output から変更
       plotlyOutput("main_chart"), 
       plotlyOutput("osc_output"),
       tableOutput("debug_output")
@@ -45,40 +49,40 @@ ui <- fluidPage(
   )
 )
 
-# --- Server定義 (診断ツールとの不整合を解消) ---
+# --- Server定義 ---
 server <- function(input, output, session) {
   
-  # [解決策1] status_ui の実装 (診断レポートの指摘に対応)
-  output$status_ui <- renderUI({
-    if (is.null(input[["file_module-file"]])) {
+  # ステータス表示 (IDアクセスを統一規格に固定)
+  output[["status_ui"]] <- renderUI({
+    target_file <- input[["file_module-file"]]
+    if (is.null(target_file)) {
       span("📄 ファイルを待機中...", style="color: gray;")
     } else {
       span("✅ ファイル準備完了", style="color: green; font-weight: bold;")
     }
   })
   
-  # [解決策2] データ供給ラインの構築
-  # ボタンが押されたときのみ、データを生成
+  # データ供給ライン (一貫性のある reactive 形式)
   df_reactive <- fileInputServer("file_module", reactive({
-    req(input$run_analysis > 0)
-    input$run_analysis
-    isolate(input$round_unit)
+    req(input[["run_analysis"]] > 0)
+    input[["run_analysis"]]
+    isolate(input[["round_unit"]])
   }))
   
-  # [解決策3] main_chart の実装 (診断レポートの指摘に対応)
-  # plotModuleServer 内の出力IDを main_chart に向けるための配線
-  output$main_chart <- renderPlotly({
+  # チャート出力
+  output[["main_chart"]] <- renderPlotly({
     df <- df_reactive()
     req(df)
-    plot_ohlc(df) # R/plotting.R の関数を直接使用
+    plot_ohlc(df)
   })
   
-  # その他のモジュール (最新の moduleServer 形式で呼び出し)
+  # オシレータ
   oscillatorModuleServer("osc_output", df_reactive, reactive({
-    input$run_analysis
-    isolate(input$oscillator)
+    input[["run_analysis"]]
+    isolate(input[["oscillator"]])
   }))
   
+  # デバッグ情報
   debugModuleServer("debug_output", df_reactive)
 }
 
