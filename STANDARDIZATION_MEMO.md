@@ -1,3 +1,7 @@
+#C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/STANDARDIZATION_MEMO.md
+# 【最重要・誓約】開発者の倫理規定
+「目先の失敗（エラー表示）を消すための姑息な手段は決して２度としない。汎用性のある対応（誠意）で対処する。」
+
 # ElliottWave Pro システム統一規格に関する覚書 (2026-05-25)
 
 ## 1. 配置と名前の絶対ルール
