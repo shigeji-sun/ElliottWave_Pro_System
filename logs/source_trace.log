@@ -8380,3 +8380,1457 @@ Root: C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System
   │  ── ⚙️  [14:24:17] R/plotting.R
   │── 📄 [14:24:17] file.path(base_dir, modules, oscillator_module.R)
   │── 📄 [14:24:17] file.path(base_dir, modules, debug_module.R)
+
+
+==================================================
+📊 【ElliottWave Pro】 システム品質・健全性レポート (2026-05-25 14:37:19.644152)
+==================================================
+
+【手順 1/5】 パソコンの起動設定を確認しています...
+  📢 設定ファイルが見つかりました: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+  ✅ クリーンな状態で正常です。
+
+【手順 2/5】 アプリ用の『道具（パッケージ）』を点検しています...
+  ✅ shiny (画面表示): 準備完了 (v1.12.1)
+  ✅ plotly (チャート): 準備完了 (v4.12.0)
+  ✅ shinyjs (操作補助): 準備完了 (v2.1.1)
+  ✅ dplyr (データ計算): 準備完了 (v1.2.0)
+
+【手順 3/5】 プロフェッショナル品質管理ツールを点検しています...
+  ✅ devtools (パッケージ管理): 利用可能です
+  ✅ testthat (自動テスト): 利用可能です
+    -> 📁 tests フォルダも検知。自動テストの準備が整っています。
+  ✅ lintr (コード異常検知): 利用可能です
+  ✅ styler (コード整形): 利用可能です
+
+【手順 4/5】 アプリの心臓部（global.R）を点検しています...
+  ✅ global.R は正常な場所にあります。
+
+【手順 5/5】 最後に、これから動くプログラムの監視を開始します...
+  ✅ 監視スタート。不具合があればここに自動記録されます。
+
+--- 監査レポート 終了 ---
+  ⏳ [実行中] file.path(base_dir, "R", "cache_manager.R") を読み込みました
+  ⏳ [実行中] file.path(base_dir, "R", "load_data.R") を読み込みました
+  ⏳ [実行中] file.path(base_dir, "R", "plotting.R") を読み込みました
+  ⏳ [実行中] file.path(base_dir, "modules", "fileInput_module.R") を読み込みました
+  ⏳ [実行中] file.path(base_dir, "modules", "plot_module.R") を読み込みました
+  ⏳ [実行中] "R/plotting.R" を読み込みました
+  ⏳ [実行中] file.path(base_dir, "modules", "oscillator_module.R") を読み込みました
+  ⏳ [実行中] file.path(base_dir, "modules", "debug_module.R") を読み込みました
+
+
+==================================================
+📊 【ElliottWave Pro】 システム品質・健全性レポート (2026-05-25 14:52:34.564063)
+==================================================
+
+【手順 1/5】 パソコンの起動設定を確認しています...
+  📢 設定ファイルが見つかりました: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+  ✅ クリーンな状態で正常です。
+
+【手順 2/5】 アプリ用の『道具（パッケージ）』を点検しています...
+  ✅ shiny (画面表示): 準備完了 (v1.12.1)
+  ✅ plotly (チャート): 準備完了 (v4.12.0)
+  ✅ shinyjs (操作補助): 準備完了 (v2.1.1)
+  ✅ dplyr (データ計算): 準備完了 (v1.2.0)
+
+【手順 3/5】 プロフェッショナル品質管理ツールを点検しています...
+  ✅ devtools (パッケージ管理): 利用可能です
+  ✅ testthat (自動テスト): 利用可能です
+    -> 📁 tests フォルダも検知。自動テストの準備が整っています。
+  ✅ lintr (コード異常検知): 利用可能です
+  ✅ styler (コード整形): 利用可能です
+
+【手順 4/5】 アプリの心臓部（global.R）を点検しています...
+  ✅ global.R は正常な場所にあります。
+
+【手順 5/5】 最後に、これから動くプログラムの監視を開始します...
+  ✅ 監視スタート。不具合があればここに自動記録されます。
+
+--- 監査レポート 終了 ---
+  ⏳ [実行中] file.path(base_dir, "R", "cache_manager.R") を読み込みました
+  ⏳ [実行中] file.path(base_dir, "R", "load_data.R") を読み込みました
+  ⏳ [実行中] file.path(base_dir, "R", "plotting.R") を読み込みました
+  ⏳ [実行中] file.path(base_dir, "modules", "fileInput_module.R") を読み込みました
+  ⏳ [実行中] file.path(base_dir, "modules", "plot_module.R") を読み込みました
+  ⏳ [実行中] "R/plotting.R" を読み込みました
+  ⏳ [実行中] file.path(base_dir, "modules", "EW_Pro_OscModule_v2.R") を読み込みました
+  ⏳ [実行中] file.path(base_dir, "modules", "debug_module.R") を読み込みました
+
+
+==================================================
+📊 【ElliottWave Pro】 システム品質・健全性レポート (2026-05-25 15:04:41.690488)
+==================================================
+
+【手順 1/5】 パソコンの起動設定を確認しています...
+  📢 設定ファイルが見つかりました: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+  ✅ クリーンな状態で正常です。
+
+【手順 2/5】 アプリ用の『道具（パッケージ）』を点検しています...
+  ✅ shiny (画面表示): 準備完了 (v1.12.1)
+  ✅ plotly (チャート): 準備完了 (v4.12.0)
+  ✅ shinyjs (操作補助): 準備完了 (v2.1.1)
+  ✅ dplyr (データ計算): 準備完了 (v1.2.0)
+
+【手順 3/5】 プロフェッショナル品質管理ツールを点検しています...
+  ✅ devtools (パッケージ管理): 利用可能です
+  ✅ testthat (自動テスト): 利用可能です
+    -> 📁 tests フォルダも検知。自動テストの準備が整っています。
+  ✅ lintr (コード異常検知): 利用可能です
+  ✅ styler (コード整形): 利用可能です
+
+【手順 4/5】 アプリの心臓部（global.R）を点検しています...
+  ✅ global.R は正常な場所にあります。
+
+【手順 5/5】 最後に、これから動くプログラムの監視を開始します...
+  ✅ 監視スタート。不具合があればここに自動記録されます。
+
+--- 監査レポート 終了 ---
+
+
+##################################################
+🚀 【ElliottWave Pro】 ビジュアル監査レポート (2026-05-25 15:04:43)
+##################################################
+
+【手順 1/5】 💻 パソコンの土台を確認中...
+  📁 検出: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+    ✅ クリーンな状態で正常です。
+
+【手順 2/5】 🛠️  アプリの道具箱を点検中...
+  💎 shiny (画面表示): v1.12.1 [OK]
+  💎 plotly (チャート): v4.12.0 [OK]
+  💎 shinyjs (操作補助): v2.1.1 [OK]
+  💎 dplyr (計算): v1.2.0 [OK]
+
+【手順 3/5】 🔍 品質管理ツールによる自動監査を実行中...
+  🕵️ lintr: コードの整合性をスキャン中...
+    ⚠️  通知: [server.R] が不在のためスキャンをスキップします。
+    ✅ 合格: 重大な構文の乱れは見つかりませんでした。
+  🧪 testthat: 自動テストを走らせています...
+    ✅ 合格: 全てのテスト項目をパスしました。
+
+【手順 4/5】 ❤️  システムの心臓部を監査中...
+  🏠 global.R を確認しました。
+  ❗ 【警告】 高速化設定が見当たりません。
+
+【手順 5/5】 🌲 システム階層構造（ツリー）を可視化中...
+  --------------------------------------------------
+📂 ElliottWave_Pro_System/ (Root)
+├── 📂 _archives_legacy
+├── 📂 agent-core
+├── 📄 app.R
+├── 📂 assets
+├── 📂 config
+├── 📄 CONVERSATION_HISTORY.md
+├── 📂 data
+├── 📄 DESCRIPTION
+├── 📂 drawings
+├── 📄 ElliottWave_Pro_System.Rproj
+├── 📄 ElliottWave_Pro_System.Rproj.lnk
+├── 📄 global.R
+├── 📂 inst
+├── 📄 launch_Pro.R
+├── 📂 modules
+│   ├── 📄 cache_module.R
+│   ├── 📄 debug_module.R
+│   ├── 📄 EW_Pro_DebugModule_v2.R
+│   ├── 📄 EW_Pro_OscModule_v2.R
+│   ├── 📄 EW_Pro_PlotModule_v2.R
+│   ├── 📄 fileInput_module.R
+│   ├── 📄 oscillator_module.R
+│   └── 📄 plot_module.R
+├── 📄 Project_History.md
+├── 📂 R
+│   ├── 📄 cache_manager.R
+│   ├── 📄 ConditionMap.R
+│   ├── 📄 debug_functions.R
+│   ├── 📄 debug_source_trace.R
+│   ├── 📄 DebugTool_Class.R
+│   ├── 📂 debugTool8
+│   ├── 📄 drawing_tools.R
+│   ├── 📄 EW_Pro_DrawEngine.R
+│   ├── 📄 load_data.R
+│   ├── 📄 module_auto.R
+│   ├── 📄 module_check.R
+│   ├── 📄 module_gitview.R
+│   ├── 📄 module_lint.R
+│   ├── 📄 module_search.R
+│   ├── 📄 module_style.R
+│   ├── 📄 module_test.R
+│   ├── 📄 plot_candlestick.R
+│   ├── 📄 plotting.R
+│   ├── 📄 preprocess_data.R
+│   ├── 📄 stats.R
+│   ├── 📄 ui_diagnose.R
+│   ├── 📄 utils.R
+│   ├── 📄 Wave_count_included.R
+│   ├── 📄 wave_detect.R
+│   ├── 📄 wave_detect_multi.R
+│   ├── 📄 wave_logic.R
+│   ├── 📄 wave_predict.R
+│   └── 📄 wave_ratio.R
+├── 📄 STATUS.md
+├── 📂 system_core
+│   ├── 📄 debug_helpers.R
+│   ├── 📄 debug_results_snapshot.csv
+│   └── 📄 debugTool7_VersionPolicy.R
+├── 📄 test_parsing.R
+├── 📂 tests
+│   ├── 📂 test-data
+│   ├── 📂 testthat
+│   └── 📄 testthat.R
+└── 📂 www
+  --------------------------------------------------
+
+>>> [READY] システム稼働監視エンジン、全ての準備が整いました。
+具体的には、以下の3つの機能を正常に稼働させています：
+  1. ✅ 実行ファイルの追跡 (Live Trace): 有効。source() 呼び出しをリアルタイム記録します。
+  2. ✅ 階層構造（ツリー）の可視化: 有効。上記の通りプロジェクト構造を整理出力しました。
+  3. ✅ 不具合の「足跡」の特定: 有効。logs/source_trace.log に詳細な足跡を残します。
+  │── 📄 [15:04:43] file.path(base_dir, R, cache_manager.R)
+  │── 📄 [15:04:43] file.path(base_dir, R, load_data.R)
+  │── 📄 [15:04:43] file.path(base_dir, R, plotting.R)
+  │── 📄 [15:04:43] file.path(base_dir, modules, fileInput_module.R)
+  │── 📄 [15:04:43] file.path(base_dir, modules, EW_Pro_PlotModule_v2.R)
+  │── 📄 [15:04:43] file.path(base_dir, modules, EW_Pro_OscModule_v2.R)
+  │── 📄 [15:04:43] file.path(base_dir, modules, EW_Pro_DebugModule_v2.R)
+
+
+==================================================
+📊 【ElliottWave Pro】 システム品質・健全性レポート (2026-05-25 15:25:30.872137)
+==================================================
+
+【手順 1/5】 パソコンの起動設定を確認しています...
+  📢 設定ファイルが見つかりました: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+  ✅ クリーンな状態で正常です。
+
+【手順 2/5】 アプリ用の『道具（パッケージ）』を点検しています...
+  ✅ shiny (画面表示): 準備完了 (v1.12.1)
+  ✅ plotly (チャート): 準備完了 (v4.12.0)
+  ✅ shinyjs (操作補助): 準備完了 (v2.1.1)
+  ✅ dplyr (データ計算): 準備完了 (v1.2.0)
+
+【手順 3/5】 プロフェッショナル品質管理ツールを点検しています...
+  ✅ devtools (パッケージ管理): 利用可能です
+  ✅ testthat (自動テスト): 利用可能です
+    -> 📁 tests フォルダも検知。自動テストの準備が整っています。
+  ✅ lintr (コード異常検知): 利用可能です
+  ✅ styler (コード整形): 利用可能です
+
+【手順 4/5】 アプリの心臓部（global.R）を点検しています...
+  ✅ global.R は正常な場所にあります。
+
+【手順 5/5】 最後に、これから動くプログラムの監視を開始します...
+  ✅ 監視スタート。不具合があればここに自動記録されます。
+
+--- 監査レポート 終了 ---
+
+
+##################################################
+🚀 【ElliottWave Pro】 ビジュアル監査レポート (2026-05-25 15:25:32)
+##################################################
+
+【手順 1/5】 💻 パソコンの土台を確認中...
+  📁 検出: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+    ✅ クリーンな状態で正常です。
+
+【手順 2/5】 🛠️  アプリの道具箱を点検中...
+  💎 shiny (画面表示): v1.12.1 [OK]
+  💎 plotly (チャート): v4.12.0 [OK]
+  💎 shinyjs (操作補助): v2.1.1 [OK]
+  💎 dplyr (計算): v1.2.0 [OK]
+
+【手順 3/5】 🔍 品質管理ツールによる自動監査を実行中...
+  🕵️ lintr: コードの整合性をスキャン中...
+    ⚠️  通知: [server.R] が不在のためスキャンをスキップします。
+    ✅ 合格: 重大な構文の乱れは見つかりませんでした。
+  🧪 testthat: 自動テストを走らせています...
+    ✅ 合格: 全てのテスト項目をパスしました。
+
+【手順 4/5】 ❤️  システムの心臓部を監査中...
+  🏠 global.R を確認しました。
+  ❗ 【警告】 高速化設定が見当たりません。
+
+【手順 5/5】 🌲 システム階層構造（ツリー）を可視化中...
+  --------------------------------------------------
+📂 ElliottWave_Pro_System/ (Root)
+├── 📂 _archives_legacy
+├── 📂 agent-core
+├── 📄 app.R
+├── 📂 assets
+├── 📂 config
+├── 📄 CONVERSATION_HISTORY.md
+├── 📂 data
+├── 📄 DESCRIPTION
+├── 📂 drawings
+├── 📄 ElliottWave_Pro_System.Rproj
+├── 📄 ElliottWave_Pro_System.Rproj.lnk
+├── 📄 global.R
+├── 📂 inst
+├── 📄 launch_Pro.R
+├── 📂 modules
+│   ├── 📄 cache_module.R
+│   ├── 📄 debug_module.R
+│   ├── 📄 EW_Pro_DebugModule_v2.R
+│   ├── 📄 EW_Pro_OscModule_v2.R
+│   ├── 📄 EW_Pro_PlotModule_v2.R
+│   ├── 📄 fileInput_module.R
+│   ├── 📄 oscillator_module.R
+│   └── 📄 plot_module.R
+├── 📄 Project_History.md
+├── 📂 R
+│   ├── 📄 cache_manager.R
+│   ├── 📄 ConditionMap.R
+│   ├── 📄 debug_functions.R
+│   ├── 📄 debug_source_trace.R
+│   ├── 📄 DebugTool_Class.R
+│   ├── 📂 debugTool8
+│   ├── 📄 drawing_tools.R
+│   ├── 📄 EW_Pro_DrawEngine.R
+│   ├── 📄 load_data.R
+│   ├── 📄 module_auto.R
+│   ├── 📄 module_check.R
+│   ├── 📄 module_gitview.R
+│   ├── 📄 module_lint.R
+│   ├── 📄 module_search.R
+│   ├── 📄 module_style.R
+│   ├── 📄 module_test.R
+│   ├── 📄 plot_candlestick.R
+│   ├── 📄 plotting.R
+│   ├── 📄 preprocess_data.R
+│   ├── 📄 stats.R
+│   ├── 📄 ui_diagnose.R
+│   ├── 📄 utils.R
+│   ├── 📄 Wave_count_included.R
+│   ├── 📄 wave_detect.R
+│   ├── 📄 wave_detect_multi.R
+│   ├── 📄 wave_logic.R
+│   ├── 📄 wave_predict.R
+│   └── 📄 wave_ratio.R
+├── 📄 STATUS.md
+├── 📂 system_core
+│   ├── 📄 debug_helpers.R
+│   ├── 📄 debug_results_snapshot.csv
+│   └── 📄 debugTool7_VersionPolicy.R
+├── 📄 test_parsing.R
+├── 📂 tests
+│   ├── 📂 test-data
+│   ├── 📂 testthat
+│   └── 📄 testthat.R
+└── 📂 www
+  --------------------------------------------------
+
+>>> [READY] システム稼働監視エンジン、全ての準備が整いました。
+具体的には、以下の3つの機能を正常に稼働させています：
+  1. ✅ 実行ファイルの追跡 (Live Trace): 有効。source() 呼び出しをリアルタイム記録します。
+  2. ✅ 階層構造（ツリー）の可視化: 有効。上記の通りプロジェクト構造を整理出力しました。
+  3. ✅ 不具合の「足跡」の特定: 有効。logs/source_trace.log に詳細な足跡を残します。
+  │── 📄 [15:25:32] file.path(base_dir, R, cache_manager.R)
+  │── 📄 [15:25:33] file.path(base_dir, R, load_data.R)
+  │── 📄 [15:25:33] file.path(base_dir, R, plotting.R)
+  │── 📄 [15:25:33] file.path(base_dir, modules, fileInput_module.R)
+  │── 📄 [15:25:33] file.path(base_dir, modules, EW_Pro_PlotModule_v2.R)
+  │── 📄 [15:25:33] file.path(base_dir, modules, EW_Pro_OscModule_v2.R)
+  │── 📄 [15:25:33] file.path(base_dir, modules, EW_Pro_DebugModule_v2.R)
+
+
+==================================================
+📊 【ElliottWave Pro】 システム品質・健全性レポート (2026-05-25 15:41:11.06476)
+==================================================
+
+【手順 1/5】 パソコンの起動設定を確認しています...
+  📢 設定ファイルが見つかりました: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+  ✅ クリーンな状態で正常です。
+
+【手順 2/5】 アプリ用の『道具（パッケージ）』を点検しています...
+  ✅ shiny (画面表示): 準備完了 (v1.12.1)
+  ✅ plotly (チャート): 準備完了 (v4.12.0)
+  ✅ shinyjs (操作補助): 準備完了 (v2.1.1)
+  ✅ dplyr (データ計算): 準備完了 (v1.2.0)
+
+【手順 3/5】 プロフェッショナル品質管理ツールを点検しています...
+  ✅ devtools (パッケージ管理): 利用可能です
+  ✅ testthat (自動テスト): 利用可能です
+    -> 📁 tests フォルダも検知。自動テストの準備が整っています。
+  ✅ lintr (コード異常検知): 利用可能です
+  ✅ styler (コード整形): 利用可能です
+
+【手順 4/5】 アプリの心臓部（global.R）を点検しています...
+  ✅ global.R は正常な場所にあります。
+
+【手順 5/5】 最後に、これから動くプログラムの監視を開始します...
+  ✅ 監視スタート。不具合があればここに自動記録されます。
+
+--- 監査レポート 終了 ---
+
+
+##################################################
+🚀 【ElliottWave Pro】 ビジュアル監査レポート (2026-05-25 15:41:12)
+##################################################
+
+【手順 1/5】 💻 パソコンの土台を確認中...
+  📁 検出: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+    ✅ クリーンな状態で正常です。
+
+【手順 2/5】 🛠️  アプリの道具箱を点検中...
+  💎 shiny (画面表示): v1.12.1 [OK]
+  💎 plotly (チャート): v4.12.0 [OK]
+  💎 shinyjs (操作補助): v2.1.1 [OK]
+  💎 dplyr (計算): v1.2.0 [OK]
+
+【手順 3/5】 🔍 品質管理ツールによる自動監査を実行中...
+  🕵️ lintr: コードの整合性をスキャン中...
+    ⚠️  通知: [server.R] が不在のためスキャンをスキップします。
+    ✅ 合格: 重大な構文の乱れは見つかりませんでした。
+  🧪 testthat: 自動テストを走らせています...
+    ✅ 合格: 全てのテスト項目をパスしました。
+
+【手順 4/5】 ❤️  システムの心臓部を監査中...
+  🏠 global.R を確認しました。
+  ❗ 【警告】 高速化設定が見当たりません。
+
+【手順 5/5】 🌲 システム階層構造（ツリー）を可視化中...
+  --------------------------------------------------
+📂 ElliottWave_Pro_System/ (Root)
+├── 📂 _archives_legacy
+├── 📂 agent-core
+├── 📄 app.R
+├── 📂 assets
+├── 📂 config
+├── 📄 CONVERSATION_HISTORY.md
+├── 📂 data
+├── 📄 DESCRIPTION
+├── 📂 drawings
+├── 📄 ElliottWave_Pro_System.Rproj
+├── 📄 ElliottWave_Pro_System.Rproj.lnk
+├── 📄 global.R
+├── 📂 inst
+├── 📄 launch_Pro.R
+├── 📂 modules
+│   ├── 📄 cache_module.R
+│   ├── 📄 debug_module.R
+│   ├── 📄 EW_Pro_DebugModule_v2.R
+│   ├── 📄 EW_Pro_OscModule_v2.R
+│   ├── 📄 EW_Pro_PlotModule_v2.R
+│   ├── 📄 fileInput_module.R
+│   ├── 📄 oscillator_module.R
+│   └── 📄 plot_module.R
+├── 📄 Project_History.md
+├── 📂 R
+│   ├── 📄 cache_manager.R
+│   ├── 📄 ConditionMap.R
+│   ├── 📄 debug_functions.R
+│   ├── 📄 debug_source_trace.R
+│   ├── 📄 DebugTool_Class.R
+│   ├── 📂 debugTool8
+│   ├── 📄 drawing_tools.R
+│   ├── 📄 EW_Pro_DrawEngine.R
+│   ├── 📄 load_data.R
+│   ├── 📄 module_auto.R
+│   ├── 📄 module_check.R
+│   ├── 📄 module_gitview.R
+│   ├── 📄 module_lint.R
+│   ├── 📄 module_search.R
+│   ├── 📄 module_style.R
+│   ├── 📄 module_test.R
+│   ├── 📄 plot_candlestick.R
+│   ├── 📄 plotting.R
+│   ├── 📄 preprocess_data.R
+│   ├── 📄 stats.R
+│   ├── 📄 ui_diagnose.R
+│   ├── 📄 utils.R
+│   ├── 📄 Wave_count_included.R
+│   ├── 📄 wave_detect.R
+│   ├── 📄 wave_detect_multi.R
+│   ├── 📄 wave_logic.R
+│   ├── 📄 wave_predict.R
+│   └── 📄 wave_ratio.R
+├── 📄 STATUS.md
+├── 📂 system_core
+│   ├── 📄 debug_helpers.R
+│   ├── 📄 debug_results_snapshot.csv
+│   └── 📄 debugTool7_VersionPolicy.R
+├── 📄 test_parsing.R
+├── 📂 tests
+│   ├── 📂 test-data
+│   ├── 📂 testthat
+│   └── 📄 testthat.R
+└── 📂 www
+  --------------------------------------------------
+
+>>> [READY] システム稼働監視エンジン、全ての準備が整いました。
+具体的には、以下の3つの機能を正常に稼働させています：
+  1. ✅ 実行ファイルの追跡 (Live Trace): 有効。source() 呼び出しをリアルタイム記録します。
+  2. ✅ 階層構造（ツリー）の可視化: 有効。上記の通りプロジェクト構造を整理出力しました。
+  3. ✅ 不具合の「足跡」の特定: 有効。logs/source_trace.log に詳細な足跡を残します。
+  │── 📄 [15:41:13] file.path(base_dir, R, load_data.R)
+  │── 📄 [15:41:13] file.path(base_dir, R, plotting.R)
+  │── 📄 [15:41:13] file.path(base_dir, R, module_search.R)
+  │── 📄 [15:41:13] file.path(base_dir, R, module_check.R)
+  │── 📄 [15:41:13] file.path(base_dir, R, debug_functions.R)
+
+
+==================================================
+📊 【ElliottWave Pro】 システム品質・健全性レポート (2026-05-25 15:41:13.215928)
+==================================================
+
+【手順 1/5】 パソコンの起動設定を確認しています...
+  📢 設定ファイルが見つかりました: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+  ✅ クリーンな状態で正常です。
+
+【手順 2/5】 アプリ用の『道具（パッケージ）』を点検しています...
+  ✅ shiny (画面表示): 準備完了 (v1.12.1)
+  ✅ plotly (チャート): 準備完了 (v4.12.0)
+  ✅ shinyjs (操作補助): 準備完了 (v2.1.1)
+  ✅ dplyr (データ計算): 準備完了 (v1.2.0)
+
+【手順 3/5】 プロフェッショナル品質管理ツールを点検しています...
+  ✅ devtools (パッケージ管理): 利用可能です
+  ✅ testthat (自動テスト): 利用可能です
+    -> 📁 tests フォルダも検知。自動テストの準備が整っています。
+  ✅ lintr (コード異常検知): 利用可能です
+  ✅ styler (コード整形): 利用可能です
+
+【手順 4/5】 アプリの心臓部（global.R）を点検しています...
+  ✅ global.R は正常な場所にあります。
+
+【手順 5/5】 最後に、これから動くプログラムの監視を開始します...
+  ✅ 監視スタート。不具合があればここに自動記録されます。
+
+--- 監査レポート 終了 ---
+
+
+==================================================
+📊 【ElliottWave Pro】 システム品質・健全性レポート (2026-05-25 16:03:16.264278)
+==================================================
+
+【手順 1/5】 パソコンの起動設定を確認しています...
+  📢 設定ファイルが見つかりました: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+  ✅ クリーンな状態で正常です。
+
+【手順 2/5】 アプリ用の『道具（パッケージ）』を点検しています...
+  ✅ shiny (画面表示): 準備完了 (v1.12.1)
+  ✅ plotly (チャート): 準備完了 (v4.12.0)
+  ✅ shinyjs (操作補助): 準備完了 (v2.1.1)
+  ✅ dplyr (データ計算): 準備完了 (v1.2.0)
+
+【手順 3/5】 プロフェッショナル品質管理ツールを点検しています...
+  ✅ devtools (パッケージ管理): 利用可能です
+  ✅ testthat (自動テスト): 利用可能です
+    -> 📁 tests フォルダも検知。自動テストの準備が整っています。
+  ✅ lintr (コード異常検知): 利用可能です
+  ✅ styler (コード整形): 利用可能です
+
+【手順 4/5】 アプリの心臓部（global.R）を点検しています...
+  ✅ global.R は正常な場所にあります。
+
+【手順 5/5】 最後に、これから動くプログラムの監視を開始します...
+  ✅ 監視スタート。不具合があればここに自動記録されます。
+
+--- 監査レポート 終了 ---
+
+
+##################################################
+🚀 【ElliottWave Pro】 ビジュアル監査レポート (2026-05-25 16:03:18)
+##################################################
+
+【手順 1/5】 💻 パソコンの土台を確認中...
+  📁 検出: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+    ✅ クリーンな状態で正常です。
+
+【手順 2/5】 🛠️  アプリの道具箱を点検中...
+  💎 shiny (画面表示): v1.12.1 [OK]
+  💎 plotly (チャート): v4.12.0 [OK]
+  💎 shinyjs (操作補助): v2.1.1 [OK]
+  💎 dplyr (計算): v1.2.0 [OK]
+
+【手順 3/5】 🔍 品質管理ツールによる自動監査を実行中...
+  🕵️ lintr: コードの整合性をスキャン中...
+    ⚠️  通知: [server.R] が不在のためスキャンをスキップします。
+    ✅ 合格: 重大な構文の乱れは見つかりませんでした。
+  🧪 testthat: 自動テストを走らせています...
+    ✅ 合格: 全てのテスト項目をパスしました。
+
+【手順 4/5】 ❤️  システムの心臓部を監査中...
+  🏠 global.R を確認しました。
+  ❗ 【警告】 高速化設定が見当たりません。
+
+【手順 5/5】 🌲 システム階層構造（ツリー）を可視化中...
+  --------------------------------------------------
+📂 ElliottWave_Pro_System/ (Root)
+├── 📂 _archives_legacy
+├── 📂 agent-core
+├── 📄 app.R
+├── 📂 assets
+├── 📂 config
+├── 📄 CONVERSATION_HISTORY.md
+├── 📂 data
+├── 📄 DESCRIPTION
+├── 📂 drawings
+├── 📄 ElliottWave_Pro_System.Rproj
+├── 📄 ElliottWave_Pro_System.Rproj.lnk
+├── 📄 global.R
+├── 📂 inst
+├── 📄 launch_Pro.R
+├── 📂 modules
+│   ├── 📄 cache_module.R
+│   ├── 📄 debug_module.R
+│   ├── 📄 EW_Pro_DebugModule_v2.R
+│   ├── 📄 EW_Pro_OscModule_v2.R
+│   ├── 📄 EW_Pro_PlotModule_v2.R
+│   ├── 📄 fileInput_module.R
+│   ├── 📄 oscillator_module.R
+│   └── 📄 plot_module.R
+├── 📄 Project_History.md
+├── 📂 R
+│   ├── 📄 cache_manager.R
+│   ├── 📄 ConditionMap.R
+│   ├── 📄 debug_functions.R
+│   ├── 📄 debug_source_trace.R
+│   ├── 📄 DebugTool_Class.R
+│   ├── 📂 debugTool8
+│   ├── 📄 drawing_tools.R
+│   ├── 📄 EW_Pro_DrawEngine.R
+│   ├── 📄 load_data.R
+│   ├── 📄 module_auto.R
+│   ├── 📄 module_check.R
+│   ├── 📄 module_gitview.R
+│   ├── 📄 module_lint.R
+│   ├── 📄 module_search.R
+│   ├── 📄 module_style.R
+│   ├── 📄 module_test.R
+│   ├── 📄 plot_candlestick.R
+│   ├── 📄 plotting.R
+│   ├── 📄 preprocess_data.R
+│   ├── 📄 stats.R
+│   ├── 📄 ui_diagnose.R
+│   ├── 📄 utils.R
+│   ├── 📄 Wave_count_included.R
+│   ├── 📄 wave_detect.R
+│   ├── 📄 wave_detect_multi.R
+│   ├── 📄 wave_logic.R
+│   ├── 📄 wave_predict.R
+│   └── 📄 wave_ratio.R
+├── 📄 STANDARDIZATION_MEMO.md
+├── 📄 STATUS.md
+├── 📂 system_core
+│   ├── 📄 debug_helpers.R
+│   ├── 📄 debug_results_snapshot.csv
+│   └── 📄 debugTool7_VersionPolicy.R
+├── 📄 test_parsing.R
+├── 📂 tests
+│   ├── 📂 test-data
+│   ├── 📂 testthat
+│   └── 📄 testthat.R
+└── 📂 www
+  --------------------------------------------------
+
+>>> [READY] システム稼働監視エンジン、全ての準備が整いました。
+具体的には、以下の3つの機能を正常に稼働させています：
+  1. ✅ 実行ファイルの追跡 (Live Trace): 有効。source() 呼び出しをリアルタイム記録します。
+  2. ✅ 階層構造（ツリー）の可視化: 有効。上記の通りプロジェクト構造を整理出力しました。
+  3. ✅ 不具合の「足跡」の特定: 有効。logs/source_trace.log に詳細な足跡を残します。
+  │── 📄 [16:03:19] file.path(base_dir, R, load_data.R)
+  │── 📄 [16:03:19] file.path(base_dir, R, plotting.R)
+  │── 📄 [16:03:19] file.path(base_dir, R, module_search.R)
+  │── 📄 [16:03:19] file.path(base_dir, R, module_check.R)
+  │── 📄 [16:03:19] file.path(base_dir, R, debug_functions.R)
+
+
+==================================================
+📊 【ElliottWave Pro】 システム品質・健全性レポート (2026-05-25 16:03:19.989861)
+==================================================
+
+【手順 1/5】 パソコンの起動設定を確認しています...
+  📢 設定ファイルが見つかりました: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+  ✅ クリーンな状態で正常です。
+
+【手順 2/5】 アプリ用の『道具（パッケージ）』を点検しています...
+  ✅ shiny (画面表示): 準備完了 (v1.12.1)
+  ✅ plotly (チャート): 準備完了 (v4.12.0)
+  ✅ shinyjs (操作補助): 準備完了 (v2.1.1)
+  ✅ dplyr (データ計算): 準備完了 (v1.2.0)
+
+【手順 3/5】 プロフェッショナル品質管理ツールを点検しています...
+  ✅ devtools (パッケージ管理): 利用可能です
+  ✅ testthat (自動テスト): 利用可能です
+    -> 📁 tests フォルダも検知。自動テストの準備が整っています。
+  ✅ lintr (コード異常検知): 利用可能です
+  ✅ styler (コード整形): 利用可能です
+
+【手順 4/5】 アプリの心臓部（global.R）を点検しています...
+  ✅ global.R は正常な場所にあります。
+
+【手順 5/5】 最後に、これから動くプログラムの監視を開始します...
+  ✅ 監視スタート。不具合があればここに自動記録されます。
+
+--- 監査レポート 終了 ---
+
+
+==================================================
+📊 【ElliottWave Pro】 システム品質・健全性レポート (2026-05-25 16:25:01.91438)
+==================================================
+
+【手順 1/5】 パソコンの起動設定を確認しています...
+  📢 設定ファイルが見つかりました: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+  ✅ クリーンな状態で正常です。
+
+【手順 2/5】 アプリ用の『道具（パッケージ）』を点検しています...
+  ✅ shiny (画面表示): 準備完了 (v1.12.1)
+  ✅ plotly (チャート): 準備完了 (v4.12.0)
+  ✅ shinyjs (操作補助): 準備完了 (v2.1.1)
+  ✅ dplyr (データ計算): 準備完了 (v1.2.0)
+
+【手順 3/5】 プロフェッショナル品質管理ツールを点検しています...
+  ✅ devtools (パッケージ管理): 利用可能です
+  ✅ testthat (自動テスト): 利用可能です
+    -> 📁 tests フォルダも検知。自動テストの準備が整っています。
+  ✅ lintr (コード異常検知): 利用可能です
+  ✅ styler (コード整形): 利用可能です
+
+【手順 4/5】 アプリの心臓部（global.R）を点検しています...
+  ✅ global.R は正常な場所にあります。
+
+【手順 5/5】 最後に、これから動くプログラムの監視を開始します...
+  ✅ 監視スタート。不具合があればここに自動記録されます。
+
+--- 監査レポート 終了 ---
+  ⏳ [実行中] file.path(base_dir, "R", "load_data.R") を読み込みました
+  ⏳ [実行中] file.path(base_dir, "R", "plotting.R") を読み込みました
+  ⏳ [実行中] file.path(base_dir, "R", "module_search.R") を読み込みました
+
+
+==================================================
+📊 【ElliottWave Pro】 システム品質・健全性レポート (2026-05-25 16:28:38.626036)
+==================================================
+
+【手順 1/5】 パソコンの起動設定を確認しています...
+  📢 設定ファイルが見つかりました: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+  ✅ クリーンな状態で正常です。
+
+【手順 2/5】 アプリ用の『道具（パッケージ）』を点検しています...
+  ✅ shiny (画面表示): 準備完了 (v1.12.1)
+  ✅ plotly (チャート): 準備完了 (v4.12.0)
+  ✅ shinyjs (操作補助): 準備完了 (v2.1.1)
+  ✅ dplyr (データ計算): 準備完了 (v1.2.0)
+
+【手順 3/5】 プロフェッショナル品質管理ツールを点検しています...
+  ✅ devtools (パッケージ管理): 利用可能です
+  ✅ testthat (自動テスト): 利用可能です
+    -> 📁 tests フォルダも検知。自動テストの準備が整っています。
+  ✅ lintr (コード異常検知): 利用可能です
+  ✅ styler (コード整形): 利用可能です
+
+【手順 4/5】 アプリの心臓部（global.R）を点検しています...
+  ✅ global.R は正常な場所にあります。
+
+【手順 5/5】 最後に、これから動くプログラムの監視を開始します...
+  ✅ 監視スタート。不具合があればここに自動記録されます。
+
+--- 監査レポート 終了 ---
+  ⏳ [実行中] file.path(base_dir, "R", "load_data.R") を読み込みました
+  ⏳ [実行中] file.path(base_dir, "R", "plotting.R") を読み込みました
+  ⏳ [実行中] file.path(base_dir, "R", "module_search.R") を読み込みました
+
+
+==================================================
+📊 【ElliottWave Pro】 システム品質・健全性レポート (2026-05-25 16:31:12.00177)
+==================================================
+
+【手順 1/5】 パソコンの起動設定を確認しています...
+  📢 設定ファイルが見つかりました: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+  ✅ クリーンな状態で正常です。
+
+【手順 2/5】 アプリ用の『道具（パッケージ）』を点検しています...
+  ✅ shiny (画面表示): 準備完了 (v1.12.1)
+  ✅ plotly (チャート): 準備完了 (v4.12.0)
+  ✅ shinyjs (操作補助): 準備完了 (v2.1.1)
+  ✅ dplyr (データ計算): 準備完了 (v1.2.0)
+
+【手順 3/5】 プロフェッショナル品質管理ツールを点検しています...
+  ✅ devtools (パッケージ管理): 利用可能です
+  ✅ testthat (自動テスト): 利用可能です
+    -> 📁 tests フォルダも検知。自動テストの準備が整っています。
+  ✅ lintr (コード異常検知): 利用可能です
+  ✅ styler (コード整形): 利用可能です
+
+【手順 4/5】 アプリの心臓部（global.R）を点検しています...
+  ✅ global.R は正常な場所にあります。
+
+【手順 5/5】 最後に、これから動くプログラムの監視を開始します...
+  ✅ 監視スタート。不具合があればここに自動記録されます。
+
+--- 監査レポート 終了 ---
+  ⏳ [実行中] file.path(base_dir, "R", "load_data.R") を読み込みました
+  ⏳ [実行中] file.path(base_dir, "R", "plotting.R") を読み込みました
+  ⏳ [実行中] file.path(base_dir, "R", "module_search.R") を読み込みました
+
+
+==================================================
+📊 【ElliottWave Pro】 システム品質・健全性レポート (2026-05-25 16:33:53.1178)
+==================================================
+
+【手順 1/5】 パソコンの起動設定を確認しています...
+  📢 設定ファイルが見つかりました: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+  ✅ クリーンな状態で正常です。
+
+【手順 2/5】 アプリ用の『道具（パッケージ）』を点検しています...
+  ✅ shiny (画面表示): 準備完了 (v1.12.1)
+  ✅ plotly (チャート): 準備完了 (v4.12.0)
+  ✅ shinyjs (操作補助): 準備完了 (v2.1.1)
+  ✅ dplyr (データ計算): 準備完了 (v1.2.0)
+
+【手順 3/5】 プロフェッショナル品質管理ツールを点検しています...
+  ✅ devtools (パッケージ管理): 利用可能です
+  ✅ testthat (自動テスト): 利用可能です
+    -> 📁 tests フォルダも検知。自動テストの準備が整っています。
+  ✅ lintr (コード異常検知): 利用可能です
+  ✅ styler (コード整形): 利用可能です
+
+【手順 4/5】 アプリの心臓部（global.R）を点検しています...
+  ✅ global.R は正常な場所にあります。
+
+【手順 5/5】 最後に、これから動くプログラムの監視を開始します...
+  ✅ 監視スタート。不具合があればここに自動記録されます。
+
+--- 監査レポート 終了 ---
+  ⏳ [実行中] file.path(base_dir, "R", "load_data.R") を読み込みました
+
+
+==================================================
+📊 【ElliottWave Pro】 システム品質・健全性レポート (2026-05-25 16:39:37.116037)
+==================================================
+
+【手順 1/5】 パソコンの起動設定を確認しています...
+  📢 設定ファイルが見つかりました: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+  ✅ クリーンな状態で正常です。
+
+【手順 2/5】 アプリ用の『道具（パッケージ）』を点検しています...
+  ✅ shiny (画面表示): 準備完了 (v1.12.1)
+  ✅ plotly (チャート): 準備完了 (v4.12.0)
+  ✅ shinyjs (操作補助): 準備完了 (v2.1.1)
+  ✅ dplyr (データ計算): 準備完了 (v1.2.0)
+
+【手順 3/5】 プロフェッショナル品質管理ツールを点検しています...
+  ✅ devtools (パッケージ管理): 利用可能です
+  ✅ testthat (自動テスト): 利用可能です
+    -> 📁 tests フォルダも検知。自動テストの準備が整っています。
+  ✅ lintr (コード異常検知): 利用可能です
+  ✅ styler (コード整形): 利用可能です
+
+【手順 4/5】 アプリの心臓部（global.R）を点検しています...
+  ✅ global.R は正常な場所にあります。
+
+【手順 5/5】 最後に、これから動くプログラムの監視を開始します...
+  ✅ 監視スタート。不具合があればここに自動記録されます。
+
+--- 監査レポート 終了 ---
+  ⏳ [実行中] file.path(base_dir, "R", "load_data.R") を読み込みました
+
+
+==================================================
+📊 【ElliottWave Pro】 システム品質・健全性レポート (2026-05-25 16:48:38.632714)
+==================================================
+
+【手順 1/5】 パソコンの起動設定を確認しています...
+  📢 設定ファイルが見つかりました: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+  ✅ クリーンな状態で正常です。
+
+【手順 2/5】 アプリ用の『道具（パッケージ）』を点検しています...
+  ✅ shiny (画面表示): 準備完了 (v1.12.1)
+  ✅ plotly (チャート): 準備完了 (v4.12.0)
+  ✅ shinyjs (操作補助): 準備完了 (v2.1.1)
+  ✅ dplyr (データ計算): 準備完了 (v1.2.0)
+
+【手順 3/5】 プロフェッショナル品質管理ツールを点検しています...
+  ✅ devtools (パッケージ管理): 利用可能です
+  ✅ testthat (自動テスト): 利用可能です
+    -> 📁 tests フォルダも検知。自動テストの準備が整っています。
+  ✅ lintr (コード異常検知): 利用可能です
+  ✅ styler (コード整形): 利用可能です
+
+【手順 4/5】 アプリの心臓部（global.R）を点検しています...
+  ✅ global.R は正常な場所にあります。
+
+【手順 5/5】 最後に、これから動くプログラムの監視を開始します...
+  ✅ 監視スタート。不具合があればここに自動記録されます。
+
+--- 監査レポート 終了 ---
+  ⏳ [実行中] file.path(base_dir, "R", "load_data.R") を読み込みました
+  ⏳ [実行中] file.path(base_dir, "R", "module_search.R") を読み込みました
+  ⏳ [実行中] file.path(base_dir, "modules", "EW_Pro_DebugModule_v2.R") を読み込みました
+  ⏳ [実行中] file.path(base_dir, "modules", "EW_Pro_OscModule_v2.R") を読み込みました
+
+
+==================================================
+📊 【ElliottWave Pro】 システム品質・健全性レポート (2026-05-25 16:51:55.522449)
+==================================================
+
+【手順 1/5】 パソコンの起動設定を確認しています...
+  📢 設定ファイルが見つかりました: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+  ✅ クリーンな状態で正常です。
+
+【手順 2/5】 アプリ用の『道具（パッケージ）』を点検しています...
+  ✅ shiny (画面表示): 準備完了 (v1.12.1)
+  ✅ plotly (チャート): 準備完了 (v4.12.0)
+  ✅ shinyjs (操作補助): 準備完了 (v2.1.1)
+  ✅ dplyr (データ計算): 準備完了 (v1.2.0)
+
+【手順 3/5】 プロフェッショナル品質管理ツールを点検しています...
+  ✅ devtools (パッケージ管理): 利用可能です
+  ✅ testthat (自動テスト): 利用可能です
+    -> 📁 tests フォルダも検知。自動テストの準備が整っています。
+  ✅ lintr (コード異常検知): 利用可能です
+  ✅ styler (コード整形): 利用可能です
+
+【手順 4/5】 アプリの心臓部（global.R）を点検しています...
+  ✅ global.R は正常な場所にあります。
+
+【手順 5/5】 最後に、これから動くプログラムの監視を開始します...
+  ✅ 監視スタート。不具合があればここに自動記録されます。
+
+--- 監査レポート 終了 ---
+
+
+##################################################
+🚀 【ElliottWave Pro】 ビジュアル監査レポート (2026-05-25 16:51:56)
+##################################################
+
+【手順 1/5】 💻 パソコンの土台を確認中...
+  📁 検出: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+    ✅ クリーンな状態で正常です。
+
+【手順 2/5】 🛠️  アプリの道具箱を点検中...
+  💎 shiny (画面表示): v1.12.1 [OK]
+  💎 plotly (チャート): v4.12.0 [OK]
+  💎 shinyjs (操作補助): v2.1.1 [OK]
+  💎 dplyr (計算): v1.2.0 [OK]
+
+【手順 3/5】 🔍 品質管理ツールによる自動監査を実行中...
+  🕵️ lintr: コードの整合性をスキャン中...
+    ⚠️  通知: [server.R] が不在のためスキャンをスキップします。
+    ✅ 合格: 重大な構文の乱れは見つかりませんでした。
+  🧪 testthat: 自動テストを走らせています...
+    ✅ 合格: 全てのテスト項目をパスしました。
+
+【手順 4/5】 ❤️  システムの心臓部を監査中...
+  🏠 global.R を確認しました。
+  ❗ 【警告】 高速化設定が見当たりません。
+
+【手順 5/5】 🌲 システム階層構造（ツリー）を可視化中...
+  --------------------------------------------------
+📂 ElliottWave_Pro_System/ (Root)
+├── 📂 _archives_legacy
+├── 📂 agent-core
+├── 📄 app.R
+├── 📂 assets
+├── 📂 config
+├── 📄 CONVERSATION_HISTORY.md
+├── 📂 data
+├── 📄 DESCRIPTION
+├── 📂 drawings
+├── 📄 ElliottWave_Pro_System.Rproj
+├── 📄 ElliottWave_Pro_System.Rproj.lnk
+├── 📄 global.R
+├── 📂 inst
+├── 📄 launch_Pro.R
+├── 📂 modules
+│   ├── 📄 cache_module.R
+│   ├── 📄 debug_module.R
+│   ├── 📄 EW_Pro_DebugModule_v2.R
+│   ├── 📄 EW_Pro_OscModule_v2.R
+│   ├── 📄 EW_Pro_PlotModule_v2.R
+│   ├── 📄 fileInput_module.R
+│   ├── 📄 oscillator_module.R
+│   └── 📄 plot_module.R
+├── 📄 Project_History.md
+├── 📂 R
+│   ├── 📄 cache_manager.R
+│   ├── 📄 ConditionMap.R
+│   ├── 📄 debug_functions.R
+│   ├── 📄 debug_source_trace.R
+│   ├── 📄 DebugTool_Class.R
+│   ├── 📂 debugTool8
+│   ├── 📄 drawing_tools.R
+│   ├── 📄 EW_Pro_DrawEngine.R
+│   ├── 📄 load_data.R
+│   ├── 📄 module_auto.R
+│   ├── 📄 module_check.R
+│   ├── 📄 module_gitview.R
+│   ├── 📄 module_lint.R
+│   ├── 📄 module_search.R
+│   ├── 📄 module_style.R
+│   ├── 📄 module_test.R
+│   ├── 📄 plot_candlestick.R
+│   ├── 📄 plotting.R
+│   ├── 📄 preprocess_data.R
+│   ├── 📄 stats.R
+│   ├── 📄 ui_diagnose.R
+│   ├── 📄 utils.R
+│   ├── 📄 Wave_count_included.R
+│   ├── 📄 wave_detect.R
+│   ├── 📄 wave_detect_multi.R
+│   ├── 📄 wave_logic.R
+│   ├── 📄 wave_predict.R
+│   └── 📄 wave_ratio.R
+├── 📄 STANDARDIZATION_MEMO.md
+├── 📄 STATUS.md
+├── 📂 system_core
+│   ├── 📄 debug_helpers.R
+│   ├── 📄 debug_results_snapshot.csv
+│   └── 📄 debugTool7_VersionPolicy.R
+├── 📄 test_parsing.R
+├── 📂 tests
+│   ├── 📂 test-data
+│   ├── 📂 testthat
+│   └── 📄 testthat.R
+└── 📂 www
+  --------------------------------------------------
+
+>>> [READY] システム稼働監視エンジン、全ての準備が整いました。
+具体的には、以下の3つの機能を正常に稼働させています：
+  1. ✅ 実行ファイルの追跡 (Live Trace): 有効。source() 呼び出しをリアルタイム記録します。
+  2. ✅ 階層構造（ツリー）の可視化: 有効。上記の通りプロジェクト構造を整理出力しました。
+  3. ✅ 不具合の「足跡」の特定: 有効。logs/source_trace.log に詳細な足跡を残します。
+  │── 📄 [16:51:58] file.path(base_dir, R, load_data.R)
+  │── 📄 [16:51:58] file.path(base_dir, R, module_search.R)
+  │── 📄 [16:51:58] file.path(base_dir, modules, EW_Pro_DebugModule_v2.R)
+  │── 📄 [16:51:58] file.path(base_dir, modules, EW_Pro_OscModule_v2.R)
+
+
+==================================================
+📊 【ElliottWave Pro】 システム品質・健全性レポート (2026-05-25 16:54:42.457066)
+==================================================
+
+【手順 1/5】 パソコンの起動設定を確認しています...
+  📢 設定ファイルが見つかりました: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+  ✅ クリーンな状態で正常です。
+
+【手順 2/5】 アプリ用の『道具（パッケージ）』を点検しています...
+  ✅ shiny (画面表示): 準備完了 (v1.12.1)
+  ✅ plotly (チャート): 準備完了 (v4.12.0)
+  ✅ shinyjs (操作補助): 準備完了 (v2.1.1)
+  ✅ dplyr (データ計算): 準備完了 (v1.2.0)
+
+【手順 3/5】 プロフェッショナル品質管理ツールを点検しています...
+  ✅ devtools (パッケージ管理): 利用可能です
+  ✅ testthat (自動テスト): 利用可能です
+    -> 📁 tests フォルダも検知。自動テストの準備が整っています。
+  ✅ lintr (コード異常検知): 利用可能です
+  ✅ styler (コード整形): 利用可能です
+
+【手順 4/5】 アプリの心臓部（global.R）を点検しています...
+  ✅ global.R は正常な場所にあります。
+
+【手順 5/5】 最後に、これから動くプログラムの監視を開始します...
+  ✅ 監視スタート。不具合があればここに自動記録されます。
+
+--- 監査レポート 終了 ---
+
+
+##################################################
+🚀 【ElliottWave Pro】 ビジュアル監査レポート (2026-05-25 16:54:43)
+##################################################
+
+【手順 1/5】 💻 パソコンの土台を確認中...
+  📁 検出: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+    ✅ クリーンな状態で正常です。
+
+【手順 2/5】 🛠️  アプリの道具箱を点検中...
+  💎 shiny (画面表示): v1.12.1 [OK]
+  💎 plotly (チャート): v4.12.0 [OK]
+  💎 shinyjs (操作補助): v2.1.1 [OK]
+  💎 dplyr (計算): v1.2.0 [OK]
+
+【手順 3/5】 🔍 品質管理ツールによる自動監査を実行中...
+  🕵️ lintr: コードの整合性をスキャン中...
+    ⚠️  通知: [server.R] が不在のためスキャンをスキップします。
+    ✅ 合格: 重大な構文の乱れは見つかりませんでした。
+  🧪 testthat: 自動テストを走らせています...
+    ✅ 合格: 全てのテスト項目をパスしました。
+
+【手順 4/5】 ❤️  システムの心臓部を監査中...
+  🏠 global.R を確認しました。
+  ❗ 【警告】 高速化設定が見当たりません。
+
+【手順 5/5】 🌲 システム階層構造（ツリー）を可視化中...
+  --------------------------------------------------
+📂 ElliottWave_Pro_System/ (Root)
+├── 📂 _archives_legacy
+├── 📂 agent-core
+├── 📄 app.R
+├── 📂 assets
+├── 📂 config
+├── 📄 CONVERSATION_HISTORY.md
+├── 📂 data
+├── 📄 DESCRIPTION
+├── 📂 drawings
+├── 📄 ElliottWave_Pro_System.Rproj
+├── 📄 ElliottWave_Pro_System.Rproj.lnk
+├── 📄 global.R
+├── 📂 inst
+├── 📄 launch_Pro.R
+├── 📂 modules
+│   ├── 📄 cache_module.R
+│   ├── 📄 debug_module.R
+│   ├── 📄 EW_Pro_DebugModule_v2.R
+│   ├── 📄 EW_Pro_OscModule_v2.R
+│   ├── 📄 EW_Pro_PlotModule_v2.R
+│   ├── 📄 fileInput_module.R
+│   ├── 📄 oscillator_module.R
+│   └── 📄 plot_module.R
+├── 📄 Project_History.md
+├── 📂 R
+│   ├── 📄 cache_manager.R
+│   ├── 📄 ConditionMap.R
+│   ├── 📄 debug_functions.R
+│   ├── 📄 debug_source_trace.R
+│   ├── 📄 DebugTool_Class.R
+│   ├── 📂 debugTool8
+│   ├── 📄 drawing_tools.R
+│   ├── 📄 EW_Pro_DrawEngine.R
+│   ├── 📄 load_data.R
+│   ├── 📄 module_auto.R
+│   ├── 📄 module_check.R
+│   ├── 📄 module_gitview.R
+│   ├── 📄 module_lint.R
+│   ├── 📄 module_search.R
+│   ├── 📄 module_style.R
+│   ├── 📄 module_test.R
+│   ├── 📄 plot_candlestick.R
+│   ├── 📄 plotting.R
+│   ├── 📄 preprocess_data.R
+│   ├── 📄 stats.R
+│   ├── 📄 ui_diagnose.R
+│   ├── 📄 utils.R
+│   ├── 📄 Wave_count_included.R
+│   ├── 📄 wave_detect.R
+│   ├── 📄 wave_detect_multi.R
+│   ├── 📄 wave_logic.R
+│   ├── 📄 wave_predict.R
+│   └── 📄 wave_ratio.R
+├── 📄 STANDARDIZATION_MEMO.md
+├── 📄 STATUS.md
+├── 📂 system_core
+│   ├── 📄 debug_helpers.R
+│   ├── 📄 debug_results_snapshot.csv
+│   └── 📄 debugTool7_VersionPolicy.R
+├── 📄 test_parsing.R
+├── 📂 tests
+│   ├── 📂 test-data
+│   ├── 📂 testthat
+│   └── 📄 testthat.R
+└── 📂 www
+  --------------------------------------------------
+
+>>> [READY] システム稼働監視エンジン、全ての準備が整いました。
+具体的には、以下の3つの機能を正常に稼働させています：
+  1. ✅ 実行ファイルの追跡 (Live Trace): 有効。source() 呼び出しをリアルタイム記録します。
+  2. ✅ 階層構造（ツリー）の可視化: 有効。上記の通りプロジェクト構造を整理出力しました。
+  3. ✅ 不具合の「足跡」の特定: 有効。logs/source_trace.log に詳細な足跡を残します。
+  │── 📄 [16:54:44] file.path(base_dir, R, load_data.R)
+  │── 📄 [16:54:44] file.path(base_dir, R, module_search.R)
+  │── 📄 [16:54:44] file.path(base_dir, modules, EW_Pro_DebugModule_v2.R)
+  │── 📄 [16:54:44] file.path(base_dir, modules, EW_Pro_OscModule_v2.R)
+
+
+==================================================
+📊 【ElliottWave Pro】 システム品質・健全性レポート (2026-05-25 17:02:41.029791)
+==================================================
+
+【手順 1/5】 パソコンの起動設定を確認しています...
+  📢 設定ファイルが見つかりました: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+  ✅ クリーンな状態で正常です。
+
+【手順 2/5】 アプリ用の『道具（パッケージ）』を点検しています...
+  ✅ shiny (画面表示): 準備完了 (v1.12.1)
+  ✅ plotly (チャート): 準備完了 (v4.12.0)
+  ✅ shinyjs (操作補助): 準備完了 (v2.1.1)
+  ✅ dplyr (データ計算): 準備完了 (v1.2.0)
+
+【手順 3/5】 プロフェッショナル品質管理ツールを点検しています...
+  ✅ devtools (パッケージ管理): 利用可能です
+  ✅ testthat (自動テスト): 利用可能です
+    -> 📁 tests フォルダも検知。自動テストの準備が整っています。
+  ✅ lintr (コード異常検知): 利用可能です
+  ✅ styler (コード整形): 利用可能です
+
+【手順 4/5】 アプリの心臓部（global.R）を点検しています...
+  ✅ global.R は正常な場所にあります。
+
+【手順 5/5】 最後に、これから動くプログラムの監視を開始します...
+  ✅ 監視スタート。不具合があればここに自動記録されます。
+
+--- 監査レポート 終了 ---
+
+
+##################################################
+🚀 【ElliottWave Pro】 ビジュアル監査レポート (2026-05-25 17:02:42)
+##################################################
+
+【手順 1/5】 💻 パソコンの土台を確認中...
+  📁 検出: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+    ✅ クリーンな状態で正常です。
+
+【手順 2/5】 🛠️  アプリの道具箱を点検中...
+  💎 shiny (画面表示): v1.12.1 [OK]
+  💎 plotly (チャート): v4.12.0 [OK]
+  💎 shinyjs (操作補助): v2.1.1 [OK]
+  💎 dplyr (計算): v1.2.0 [OK]
+
+【手順 3/5】 🔍 品質管理ツールによる自動監査を実行中...
+  🕵️ lintr: コードの整合性をスキャン中...
+    ⚠️  通知: [server.R] が不在のためスキャンをスキップします。
+    ✅ 合格: 重大な構文の乱れは見つかりませんでした。
+  🧪 testthat: 自動テストを走らせています...
+    ✅ 合格: 全てのテスト項目をパスしました。
+
+【手順 4/5】 ❤️  システムの心臓部を監査中...
+  🏠 global.R を確認しました。
+  ❗ 【警告】 高速化設定が見当たりません。
+
+【手順 5/5】 🌲 システム階層構造（ツリー）を可視化中...
+  --------------------------------------------------
+📂 ElliottWave_Pro_System/ (Root)
+├── 📂 _archives_legacy
+├── 📂 agent-core
+├── 📄 app.R
+├── 📂 assets
+├── 📂 config
+├── 📄 CONVERSATION_HISTORY.md
+├── 📂 data
+├── 📄 DESCRIPTION
+├── 📂 drawings
+├── 📄 ElliottWave_Pro_System.Rproj
+├── 📄 ElliottWave_Pro_System.Rproj.lnk
+├── 📄 global.R
+├── 📂 inst
+├── 📄 launch_Pro.R
+├── 📂 modules
+│   ├── 📄 cache_module.R
+│   ├── 📄 debug_module.R
+│   ├── 📄 EW_Pro_DebugModule_v2.R
+│   ├── 📄 EW_Pro_OscModule_v2.R
+│   ├── 📄 EW_Pro_PlotModule_v2.R
+│   ├── 📄 fileInput_module.R
+│   ├── 📄 oscillator_module.R
+│   └── 📄 plot_module.R
+├── 📄 Project_History.md
+├── 📂 R
+│   ├── 📄 cache_manager.R
+│   ├── 📄 ConditionMap.R
+│   ├── 📄 debug_functions.R
+│   ├── 📄 debug_source_trace.R
+│   ├── 📄 DebugTool_Class.R
+│   ├── 📂 debugTool8
+│   ├── 📄 drawing_tools.R
+│   ├── 📄 EW_Pro_DrawEngine.R
+│   ├── 📄 load_data.R
+│   ├── 📄 module_auto.R
+│   ├── 📄 module_check.R
+│   ├── 📄 module_gitview.R
+│   ├── 📄 module_lint.R
+│   ├── 📄 module_search.R
+│   ├── 📄 module_style.R
+│   ├── 📄 module_test.R
+│   ├── 📄 plot_candlestick.R
+│   ├── 📄 plotting.R
+│   ├── 📄 preprocess_data.R
+│   ├── 📄 stats.R
+│   ├── 📄 ui_diagnose.R
+│   ├── 📄 utils.R
+│   ├── 📄 Wave_count_included.R
+│   ├── 📄 wave_detect.R
+│   ├── 📄 wave_detect_multi.R
+│   ├── 📄 wave_logic.R
+│   ├── 📄 wave_predict.R
+│   └── 📄 wave_ratio.R
+├── 📄 STANDARDIZATION_MEMO.md
+├── 📄 STATUS.md
+├── 📂 system_core
+│   ├── 📄 debug_helpers.R
+│   ├── 📄 debug_results_snapshot.csv
+│   └── 📄 debugTool7_VersionPolicy.R
+├── 📄 test_parsing.R
+├── 📂 tests
+│   ├── 📂 test-data
+│   ├── 📂 testthat
+│   └── 📄 testthat.R
+└── 📂 www
+  --------------------------------------------------
+
+>>> [READY] システム稼働監視エンジン、全ての準備が整いました。
+具体的には、以下の3つの機能を正常に稼働させています：
+  1. ✅ 実行ファイルの追跡 (Live Trace): 有効。source() 呼び出しをリアルタイム記録します。
+  2. ✅ 階層構造（ツリー）の可視化: 有効。上記の通りプロジェクト構造を整理出力しました。
+  3. ✅ 不具合の「足跡」の特定: 有効。logs/source_trace.log に詳細な足跡を残します。
+  │── 📄 [17:02:43] file.path(base_dir, R, load_data.R)
+  │── 📄 [17:02:43] file.path(base_dir, R, module_search.R)
+  │── 📄 [17:02:43] file.path(base_dir, modules, EW_Pro_DebugModule_v2.R)
+  │── 📄 [17:02:43] file.path(base_dir, modules, EW_Pro_OscModule_v2.R)
+
+
+==================================================
+📊 【ElliottWave Pro】 システム品質・健全性レポート (2026-05-25 17:42:17.017407)
+==================================================
+
+【手順 1/5】 パソコンの起動設定を確認しています...
+  📢 設定ファイルが見つかりました: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+  ✅ クリーンな状態で正常です。
+
+【手順 2/5】 アプリ用の『道具（パッケージ）』を点検しています...
+  ✅ shiny (画面表示): 準備完了 (v1.12.1)
+  ✅ plotly (チャート): 準備完了 (v4.12.0)
+  ✅ shinyjs (操作補助): 準備完了 (v2.1.1)
+  ✅ dplyr (データ計算): 準備完了 (v1.2.0)
+
+【手順 3/5】 プロフェッショナル品質管理ツールを点検しています...
+  ✅ devtools (パッケージ管理): 利用可能です
+  ✅ testthat (自動テスト): 利用可能です
+    -> 📁 tests フォルダも検知。自動テストの準備が整っています。
+  ✅ lintr (コード異常検知): 利用可能です
+  ✅ styler (コード整形): 利用可能です
+
+【手順 4/5】 アプリの心臓部（global.R）を点検しています...
+  ✅ global.R は正常な場所にあります。
+
+【手順 5/5】 最後に、これから動くプログラムの監視を開始します...
+  ✅ 監視スタート。不具合があればここに自動記録されます。
+
+--- 監査レポート 終了 ---
+
+
+##################################################
+🚀 【ElliottWave Pro】 ビジュアル監査レポート (2026-05-25 17:42:18)
+##################################################
+
+【手順 1/5】 💻 パソコンの土台を確認中...
+  📁 検出: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+    ✅ クリーンな状態で正常です。
+
+【手順 2/5】 🛠️  アプリの道具箱を点検中...
+  💎 shiny (画面表示): v1.12.1 [OK]
+  💎 plotly (チャート): v4.12.0 [OK]
+  💎 shinyjs (操作補助): v2.1.1 [OK]
+  💎 dplyr (計算): v1.2.0 [OK]
+
+【手順 3/5】 🔍 品質管理ツールによる自動監査を実行中...
+  🕵️ lintr: コードの整合性をスキャン中...
+    ⚠️  通知: [server.R] が不在のためスキャンをスキップします。
+    ✅ 合格: 重大な構文の乱れは見つかりませんでした。
+  🧪 testthat: 自動テストを走らせています...
+    ✅ 合格: 全てのテスト項目をパスしました。
+
+【手順 4/5】 ❤️  システムの心臓部を監査中...
+  🏠 global.R を確認しました。
+  ❗ 【警告】 高速化設定が見当たりません。
+
+【手順 5/5】 🌲 システム階層構造（ツリー）を可視化中...
+  --------------------------------------------------
+📂 ElliottWave_Pro_System/ (Root)
+├── 📂 _archives_legacy
+├── 📂 agent-core
+├── 📄 app.R
+├── 📂 assets
+├── 📂 config
+├── 📄 CONVERSATION_HISTORY.md
+├── 📂 data
+├── 📄 DESCRIPTION
+├── 📂 drawings
+├── 📄 ElliottWave_Pro_System.Rproj
+├── 📄 ElliottWave_Pro_System.Rproj.lnk
+├── 📄 global.R
+├── 📂 inst
+├── 📄 launch_Pro.R
+├── 📂 modules
+│   ├── 📄 cache_module.R
+│   ├── 📄 debug_module.R
+│   ├── 📄 EW_Pro_DebugModule_v2.R
+│   ├── 📄 EW_Pro_OscModule_v2.R
+│   ├── 📄 EW_Pro_PlotModule_v2.R
+│   ├── 📄 fileInput_module.R
+│   ├── 📄 oscillator_module.R
+│   └── 📄 plot_module.R
+├── 📄 Project_History.md
+├── 📂 R
+│   ├── 📄 cache_manager.R
+│   ├── 📄 ConditionMap.R
+│   ├── 📄 debug_functions.R
+│   ├── 📄 debug_source_trace.R
+│   ├── 📄 DebugTool_Class.R
+│   ├── 📂 debugTool8
+│   ├── 📄 drawing_tools.R
+│   ├── 📄 EW_Pro_DrawEngine.R
+│   ├── 📄 load_data.R
+│   ├── 📄 module_auto.R
+│   ├── 📄 module_check.R
+│   ├── 📄 module_gitview.R
+│   ├── 📄 module_lint.R
+│   ├── 📄 module_search.R
+│   ├── 📄 module_style.R
+│   ├── 📄 module_test.R
+│   ├── 📄 plot_candlestick.R
+│   ├── 📄 plotting.R
+│   ├── 📄 preprocess_data.R
+│   ├── 📄 stats.R
+│   ├── 📄 ui_diagnose.R
+│   ├── 📄 utils.R
+│   ├── 📄 Wave_count_included.R
+│   ├── 📄 wave_detect.R
+│   ├── 📄 wave_detect_multi.R
+│   ├── 📄 wave_logic.R
+│   ├── 📄 wave_predict.R
+│   └── 📄 wave_ratio.R
+├── 📄 STANDARDIZATION_MEMO.md
+├── 📄 STATUS.md
+├── 📂 system_core
+│   ├── 📄 debug_helpers.R
+│   ├── 📄 debug_results_snapshot.csv
+│   └── 📄 debugTool7_VersionPolicy.R
+├── 📄 test_parsing.R
+├── 📂 tests
+│   ├── 📂 test-data
+│   ├── 📂 testthat
+│   └── 📄 testthat.R
+└── 📂 www
+  --------------------------------------------------
+
+>>> [READY] システム稼働監視エンジン、全ての準備が整いました。
+具体的には、以下の3つの機能を正常に稼働させています：
+  1. ✅ 実行ファイルの追跡 (Live Trace): 有効。source() 呼び出しをリアルタイム記録します。
+  2. ✅ 階層構造（ツリー）の可視化: 有効。上記の通りプロジェクト構造を整理出力しました。
+  3. ✅ 不具合の「足跡」の特定: 有効。logs/source_trace.log に詳細な足跡を残します。
+  │── 📄 [17:42:18] file.path(base_dir, R, load_data.R)
+  │── 📄 [17:42:19] file.path(base_dir, modules, EW_Pro_DebugModule_v2.R)
+
+
+==================================================
+📊 【ElliottWave Pro】 システム品質・健全性レポート (2026-05-25 17:49:28.251114)
+==================================================
+
+【手順 1/5】 パソコンの起動設定を確認しています...
+  📢 設定ファイルが見つかりました: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+  ✅ クリーンな状態で正常です。
+
+【手順 2/5】 アプリ用の『道具（パッケージ）』を点検しています...
+  ✅ shiny (画面表示): 準備完了 (v1.12.1)
+  ✅ plotly (チャート): 準備完了 (v4.12.0)
+  ✅ shinyjs (操作補助): 準備完了 (v2.1.1)
+  ✅ dplyr (データ計算): 準備完了 (v1.2.0)
+
+【手順 3/5】 プロフェッショナル品質管理ツールを点検しています...
+  ✅ devtools (パッケージ管理): 利用可能です
+  ✅ testthat (自動テスト): 利用可能です
+    -> 📁 tests フォルダも検知。自動テストの準備が整っています。
+  ✅ lintr (コード異常検知): 利用可能です
+  ✅ styler (コード整形): 利用可能です
+
+【手順 4/5】 アプリの心臓部（global.R）を点検しています...
+  ✅ global.R は正常な場所にあります。
+
+【手順 5/5】 最後に、これから動くプログラムの監視を開始します...
+  ✅ 監視スタート。不具合があればここに自動記録されます。
+
+--- 監査レポート 終了 ---
+  ⏳ [実行中] file.path(base_dir, "R", "load_data.R") を読み込みました
+  ⏳ [実行中] file.path(base_dir, "modules", "EW_Pro_DebugModule_v2.R") を読み込みました

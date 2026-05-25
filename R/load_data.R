@@ -1,24 +1,49 @@
+# R/load_data.R (高速キャッシュ・直結モデル)
+# ==========================================================
+# [鉄則1] 上位足への計算は一切行わない (読み込みのみ)
+# [鉄則2] 二回目以降は .rds から瞬時に引き出す
+# ==========================================================
 library(dplyr)
 library(lubridate)
-load_data <- function(file_path, round_unit = NULL) {
-  # 警告を抑制しつつ、確実に日本語(CP932)で読み込む
-  df <- suppressWarnings({
-    tryCatch({
-      read.csv(file_path, stringsAsFactors=F, check.names=F, fileEncoding="CP932")
-    }, error = function(e) {
-      read.csv(file_path, stringsAsFactors=F, check.names=F, fileEncoding="UTF-8")
-    })
-  })
 
-  col_map <- c("日付"="Date", "時間"="Time", "始値"="Open", "高値"="High", "安値"="Low", "終値"="Close", "出来高"="Volume")
-  names(df) <- ifelse(names(df) %in% names(col_map), col_map[names(df)], names(df))
-  dt_str <- if(all(c("Date","Time") %in% names(df))) paste(df$Date, df$Time) else df$Date
-  df$datetime <- parse_date_time(dt_str, orders = c("Ymd HMS", "Ymd HM", "Y/m/d H:M", "Y/m/d H:M:S"))
-  if(all(is.na(df$datetime))) stop("日付解析失敗")
-  for(col in c("Open","High","Low","Close")) df[[col]] <- as.numeric(gsub("[^0-9.]","",as.character(df[[col]])))
-  if(!is.null(round_unit) && round_unit != "なし"){
-    df <- df %>% mutate(datetime=floor_date(datetime, unit=round_unit)) %>% group_by(datetime) %>% 
-      summarise(Open=first(Open), High=max(High, na.rm=T), Low=min(Low, na.rm=T), Close=last(Close), .groups="drop")
+load_data <- function(file_path) {
+  start_time <- Sys.time()
+  cache_hit <- FALSE
+  
+  # 1. パスの正規化
+  safe_path <- gsub("\\\\", "/", file_path)
+  
+  # 2. キャッシュの検索
+  # フォルダの指定なしで、同じ場所に .rds を作成して管理
+  cache_file <- paste0(safe_path, ".rds")
+  
+  if(file.exists(cache_file)) {
+    # 🚀 キャッシュがあれば、計算せず瞬時に引き出す
+    df <- readRDS(cache_file)
+    cache_hit <- TRUE
+  } else {
+    # ⚠️ 初回のみ CSV から読み込み (ISO8601対応)
+    df <- tryCatch({
+      read.csv(safe_path, stringsAsFactors=F, check.names=F, fileEncoding="UTF-8")
+    }, error = function(e) {
+      read.csv(safe_path, stringsAsFactors=F, check.names=F, fileEncoding="CP932")
+    })
+    
+    # 最小限の整理 (日時合体と数値化のみ、集計はしない)
+    pure_date <- sub("T.*", "", as.character(df[[1]]))
+    pure_time <- sub(".*T", "", as.character(df[[2]]))
+    pure_time <- sub("Z", "", pure_time)
+    df$datetime <- as.POSIXct(paste(pure_date, pure_time), format="%Y-%m-%d %H:%M:%S", tz="UTC")
+    
+    for(col in 3:6) df[[col]] <- as.numeric(gsub("[^0-9.]", "", as.character(df[[col]])))
+    names(df)[3:6] <- c("Open", "High", "Low", "Close")
+    
+    # 💾 変換したデータを RDS として保存 (次からはこれを使う)
+    saveRDS(df, cache_file)
   }
+  
+  # 監査用データの付与
+  attr(df, "cache_hit") <- cache_hit
+  attr(df, "proc_time") <- round(as.numeric(difftime(Sys.time(), start_time, units="secs")), 3)
   return(as.data.frame(df))
 }
