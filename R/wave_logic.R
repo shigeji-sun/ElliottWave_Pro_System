@@ -1,42 +1,30 @@
-# C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/R/wave_logic.R
-# ==========================================================
-# ElliottWave Pro: 波動解析・ロジック細分化部門 (Wave Logic)
-# ==========================================================
+# R/wave_logic.R (波動計算・MTF線形同期版)
+# ElliottWave Pro - 波動計算モジュール (数学的に正しいMTF同期)
 
-# ZigZag解析を実行し、Plotly用の形状リストを返す
-calculate_zigzag_shapes <- function(df, threshold = 0.01) {
-  # 倉庫番（キャッシュ）に問い合わせ
-  params <- list(threshold = threshold, type = "zigzag")
-  key <- generate_cache_key(df, params)
+get_mtf_zigzag <- function(df_htf, df_main, zz_pct) {
+  if (is.null(df_htf) || nrow(df_htf) < 2) return(NULL)
   
-  cached_zz <- get_cached_result(key)
-  if (!is.null(cached_zz)) {
-    # message(">>> [CACHE HIT] 倉庫から解析結果を抽出しました")
-    return(create_plotly_lines(cached_zz))
-  }
+  # 1. 上位足(HTF)でZigZagを計算
+  zz_htf <- TTR::ZigZag(df_htf[,c("High","Low")], change = zz_pct, percent = TRUE)
   
-  # 倉庫になければ計算実行
-  zz <- detect_zigzag(df, threshold = threshold)
+  # 2. 有効なデータ点（NA以外）を特定
+  valid_idx <- !is.na(zz_htf)
+  if(sum(valid_idx) < 2) return(NULL)
   
-  if (!is.null(zz) && nrow(zz) >= 2) {
-    save_to_cache(zz, key) # 次回のために倉庫へ保存
-    return(create_plotly_lines(zz))
-  }
-  return(list())
-}
-
-# 解析結果を Plotly の線データ形式に変換
-create_plotly_lines <- function(zz) {
-  if (is.null(zz) || nrow(zz) < 2) return(list())
+  # 3. 【数学的同期】上位足のZigZagライン（直線）をメイン足の時間軸に補間
+  # これにより、頂点が画面外にあっても、画面内を通る「正しい傾斜」のラインが描画されます
+  zz_interp <- approx(
+    x = as.numeric(df_htf$datetime_posix[valid_idx]), 
+    y = zz_htf[valid_idx], 
+    xout = as.numeric(df_main$datetime_posix),
+    rule = 2
+  )$y
   
-  lapply(1:(nrow(zz)-1), function(i) {
-    list(
-      type = "line", 
-      x0 = zz$DateTime[i], y0 = zz$Price[i],
-      x1 = zz$DateTime[i+1], y1 = zz$Price[i+1],
-      line = list(color = "rgba(255, 0, 0, 0.4)", width = 2, dash = "dot"),
-      editable = FALSE, 
-      is_zigzag = TRUE
-    )
-  })
+  # 4. 描画用データ作成
+  df_plot <- data.frame(
+    x_label = df_main$x_label,
+    price = zz_interp
+  )
+  
+  return(df_plot)
 }
