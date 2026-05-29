@@ -1,15 +1,20 @@
-# global.R - ElliottWave Pro System Optimized
+# C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/global.R
+library(shiny)
+library(plotly)
+library(dplyr)
+library(lubridate)
+library(TTR)
+library(DT) # 監査テーブル用
 
-# 1. 監査エンジンが要求する高速化キャッシュ管理の実装
-if(file.exists("R/cache_manager.R")) {
-  source("R/cache_manager.R")
-  message("⚡ [ACTIVE] キャッシュ管理エンジンが稼働しました")
-}
+# 作業ディレクトリの固定と正規化
+base_dir <- "C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System"
+setwd(base_dir)
 
-# 2. メモリと描画の最適化設定
+# 各専門モジュールの読み込み (分割構造の徹底)
+source(file.path(base_dir, "R", "load_data.R"))    # データ読込・UTC同期
+source(file.path(base_dir, "R", "wave_logic.R"))   # 波動計算・MTF数学同期
+source(file.path(base_dir, "R", "audit.R"))        # 独立検証エンジン (devtoolsFull仕様)
+
+# パフォーマンス設定
 options(shiny.maxRequestSize = 500 * 1024^2)
-options(plotly.max_render = 2000)
-gc(verbose = FALSE)
-
-# 3. システム稼働状況のログ出力
-message("🚀 [READY] システム全体の最適化設定をロード完了")
+message("🚀 [READY] ElliottWave Pro 統制室が覚書に従い正常起動しました")
