@@ -14521,3 +14521,137 @@ Root: C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System
   │  ── ⚙️  [19:29:45] R/load_data.R
   │  ── ⚙️  [19:29:45] R/audit.R
   │  ── ⚙️  [19:29:45] R/drawing_tools.R
+
+
+==================================================
+📊 【ElliottWave Pro】 システム品質・健全性レポート (2026-06-02 11:17:11.573419)
+==================================================
+
+【手順 1/5】 パソコンの起動設定を確認しています...
+  📢 設定ファイルが見つかりました: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+  ✅ クリーンな状態で正常です。
+
+【手順 2/5】 アプリ用の『道具（パッケージ）』を点検しています...
+  ✅ shiny (画面表示): 準備完了 (v1.12.1)
+  ✅ plotly (チャート): 準備完了 (v4.12.0)
+  ✅ shinyjs (操作補助): 準備完了 (v2.1.1)
+  ✅ dplyr (データ計算): 準備完了 (v1.2.0)
+
+【手順 3/5】 プロフェッショナル品質管理ツールを点検しています...
+  ✅ devtools (パッケージ管理): 利用可能です
+  ✅ testthat (自動テスト): 利用可能です
+    -> 📁 tests フォルダも検知。自動テストの準備が整っています。
+  ✅ lintr (コード異常検知): 利用可能です
+  ✅ styler (コード整形): 利用可能です
+
+【手順 4/5】 アプリの心臓部（global.R）を点検しています...
+  ✅ global.R は正常な場所にあります。
+
+【手順 5/5】 最後に、これから動くプログラムの監視を開始します...
+  ✅ 監視スタート。不具合があればここに自動記録されます。
+
+--- 監査レポート 終了 ---
+
+
+##################################################
+🚀 【ElliottWave Pro】 ビジュアル監査レポート (2026-06-02 11:17:12)
+##################################################
+
+【手順 1/5】 💻 パソコンの土台を確認中...
+  📁 検出: C:/PROGRA~1/R/R-4.5.1/etc/Rprofile.site
+    ✅ クリーンな状態で正常です。
+
+【手順 2/5】 🛠️  アプリの道具箱を点検中...
+  💎 shiny (画面表示): v1.12.1 [OK]
+  💎 plotly (チャート): v4.12.0 [OK]
+  💎 shinyjs (操作補助): v2.1.1 [OK]
+  💎 dplyr (計算): v1.2.0 [OK]
+
+【手順 3/5】 🔍 品質管理ツールによる自動監査を実行中...
+  🕵️ lintr: コードの整合性をスキャン中...
+    ⚠️  報告: 73 件の改善推奨ポイントがあります。
+  🧪 testthat: 自動テストを走らせています...
+    ✅ 合格: 全てのテスト項目をパスしました。
+
+【手順 4/5】 ❤️  システムの心臓部を監査中...
+  🏠 global.R を確認しました。
+  ❗ 【警告】 高速化設定が見当たりません。
+
+【手順 5/5】 🌲 システム階層構造（ツリー）を可視化中...
+  --------------------------------------------------
+📂 ElliottWave_Pro_System/ (Root)
+├── 📂 -p
+├── 📂 _archives_legacy
+├── 📂 agent-core
+├── 📄 app.R
+├── 📂 assets
+├── 📂 config
+├── 📄 CONVERSATION_HISTORY.md
+├── 📂 data
+├── 📄 DESCRIPTION
+├── 📂 drawings
+├── 📄 ElliottWave_Pro_System.Rproj
+├── 📄 ElliottWave_Pro_System.Rproj.lnk
+├── 📄 EW_Pro_Server.R
+├── 📄 EW_Pro_UI.R
+├── 📄 global.R
+├── 📂 inst
+├── 📄 launch_Pro.R
+├── 📂 modules
+│   ├── 📄 cache_module.R
+│   ├── 📄 debug_module.R
+│   ├── 📄 EW_Pro_DebugModule_v2.R
+│   ├── 📄 EW_Pro_OscModule_v2.R
+│   ├── 📄 EW_Pro_PlotModule_v2.R
+│   ├── 📄 fileInput_module.R
+│   ├── 📄 oscillator_module.R
+│   └── 📄 plot_module.R
+├── 📄 Project_History.md
+├── 📂 R
+│   ├── 📄 audit.R
+│   ├── 📄 cache_manager.R
+│   ├── 📄 ConditionMap.R
+│   ├── 📄 debug_functions.R
+│   ├── 📄 debug_source_trace.R
+│   ├── 📄 DebugTool_Class.R
+│   ├── 📄 drawing_tools.R
+│   ├── 📄 EW_Pro_DrawEngine.R
+│   ├── 📄 load_data.R
+│   ├── 📄 module_auto.R
+│   ├── 📄 module_check.R
+│   ├── 📄 module_gitview.R
+│   ├── 📄 module_lint.R
+│   ├── 📄 module_search.R
+│   ├── 📄 module_style.R
+│   ├── 📄 module_test.R
+│   ├── 📄 plot_candlestick.R
+│   ├── 📄 plotting.R
+│   ├── 📄 preprocess_data.R
+│   ├── 📄 stats.R
+│   ├── 📄 ui_diagnose.R
+│   ├── 📄 utils.R
+│   ├── 📄 Wave_count_included.R
+│   ├── 📄 wave_detect.R
+│   ├── 📄 wave_detect_multi.R
+│   ├── 📄 wave_logic.R
+│   ├── 📄 wave_predict.R
+│   └── 📄 wave_ratio.R
+├── 📄 STANDARDIZATION_MEMO.md
+├── 📄 STATUS.md
+├── 📂 system_core
+│   ├── 📄 debug_helpers.R
+│   ├── 📄 debug_results_snapshot.csv
+│   └── 📄 debugTool7_VersionPolicy.R
+├── 📄 test_parsing.R
+├── 📂 tests
+│   ├── 📂 test-data
+│   ├── 📂 testthat
+│   └── 📄 testthat.R
+└── 📂 www
+  --------------------------------------------------
+
+>>> [READY] システム稼働監視エンジン、全ての準備が整いました。
+具体的には、以下の3つの機能を正常に稼働させています：
+  1. ✅ 実行ファイルの追跡 (Live Trace): 有効。source() 呼び出しをリアルタイム記録します。
+  2. ✅ 階層構造（ツリー）の可視化: 有効。上記の通りプロジェクト構造を整理出力しました。
+  3. ✅ 不具合の「足跡」の特定: 有効。logs/source_trace.log に詳細な足跡を残します。
