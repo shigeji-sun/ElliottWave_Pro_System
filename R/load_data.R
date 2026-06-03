@@ -1,47 +1,40 @@
 # C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/R/load_data.R
+# ==============================================================================
+# データ読み込みエンジン: 日本語列名・BOM・1899年異常値の完全修復版
+# ==============================================================================
+library(dplyr)
+library(lubridate)
 
 load_data <- function(file_path) {
-  safe_path <- gsub("\\\\", "/", file_path)
+  # BOM（見えない文字）を考慮して読み込み
+  df <- read.csv(file_path, stringsAsFactors = FALSE, check.names = FALSE, fileEncoding = "UTF-8-BOM")
+  if (ncol(df) < 2) df <- read.csv(file_path, stringsAsFactors = FALSE, check.names = FALSE)
   
-  # 【重要】フォルダ（ディレクトリ）を指定された場合はエラーにせず中断する
-  if (dir.exists(safe_path)) {
-    message("⚠️ これはファイルではなくフォルダです: ", safe_path)
-    return(NULL)
-  }
+  # 【列名の物理変換】 日本語名をシステム用の英語名に強制置換
+  # 全てのパターン（日本語・英語・BOM付き）を網羅します
+  names(df) <- gsub("日付|Date|.*日付.*", "date", names(df))
+  names(df) <- gsub("時間|Time|.*時間.*", "time", names(df))
+  names(df) <- gsub("始値|Open|.*始値.*", "Open", names(df))
+  names(df) <- gsub("高値|High|.*高値.*", "High", names(df))
+  names(df) <- gsub("安値|Low|.*安値.*", "Low", names(df))
+  names(df) <- gsub("終値|Close|.*終値.*", "Close", names(df))
   
-  if (!file.exists(safe_path)) return(NULL)
+  # 【物理修復】1899年などの異常値をカットし、日付と時間を正しく再合成
+  # .data$ を使うことで、関数名（date）との衝突を完全に回避します
+  df <- df %>%
+    mutate(
+      clean_date = gsub("T.*", "", .data$date),
+      clean_time = ifelse(grepl("T", .data$time), gsub(".*T|Z", "", .data$time), .data$time),
+      datetime_str = paste(clean_date, clean_time),
+      datetime_posix = as.POSIXct(datetime_str, format="%Y-%m-%d %H:%M:%S", tz="Asia/Tokyo")
+    )
   
-  start_time <- Sys.time()
-  cache_file <- paste0(safe_path, "_v9_utc_final.rds")
+  # 数値への強制変換（ここで「0列ですが...」エラーを根絶します）
+  df$Open <- as.numeric(df$Open)
+  df$High <- as.numeric(df$High)
+  df$Low <- as.numeric(df$Low)
+  df$Close <- as.numeric(df$Close)
   
-  if(file.exists(cache_file)) {
-    df <- tryCatch({ readRDS(cache_file) }, error = function(e) { NULL })
-    if(!is.null(df)) return(df)
-  }
-  
-  df <- tryCatch({
-    read.csv(safe_path, stringsAsFactors=F, check.names=F, fileEncoding="CP932")
-  }, error = function(e) {
-    read.csv(safe_path, stringsAsFactors=F, check.names=F, fileEncoding="UTF-8")
-  })
-  
-  # 列数チェック
-  if (is.null(df) || ncol(df) < 2) return(NULL)
-  
-  # 日時変換
-  tryCatch({
-    pure_date <- sub("T.*", "", as.character(df[[1]]))
-    pure_time <- sub(".*T", "", as.character(df[[2]]))
-    df$datetime_posix <- as.POSIXct(paste(pure_date, pure_time), format="%Y-%m-%d %H:%M:%S", tz="UTC")
-    df$datetime <- format(df$datetime_posix, "%Y-%m-%d %H:%M:%S")
-  }, error = function(e) { return(NULL) })
-  
-  # OHLC数値化
-  for(col in 3:min(6, ncol(df))) df[[col]] <- as.numeric(gsub("[^0-9.]", "", as.character(df[[col]])))
-  names(df)[3:min(6, ncol(df))] <- c("Open", "High", "Low", "Close")[1:(min(6, ncol(df))-2)]
-  
-  df <- df %>% filter(!is.na(datetime_posix)) %>% arrange(datetime_posix)
-  if(nrow(df) > 0) saveRDS(df, cache_file)
-  
-  return(df)
+  # 正常なデータのみを返す
+  return(df %>% filter(!is.na(datetime_posix)))
 }
