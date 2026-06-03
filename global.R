@@ -1,86 +1,48 @@
 # C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/global.R
+
+# 🛑 【第4層：事故記録】エラー発生時にTracebackを物理保存する保険
 options(error = function() {
-  # エラーの足跡（Traceback）を取得
-  calls <- sys.calls()
-  # テキストファイルとして保存
-  writeLines(as.character(calls), "ERROR_TRACEBACK.txt")
-  cat("\n🛑 エラーの証跡を ERROR_TRACEBACK.txt に物理保存しました。\n")
+  log_content <- c(
+    "【ElliottWave Pro 物理事故記録】",
+    paste("発生時刻:", format(Sys.time(), "%Y-%m-%d %H:%M:%S")),
+    "",
+    "【エラー内容】", geterrmessage(),
+    "",
+    "【足跡（Traceback）】", capture.output(traceback(6))
+  )
+  writeLines(log_content, "ERROR_TRACEBACK.txt")
 })
 
 suppressPackageStartupMessages({
-  library(shiny)
-  library(plotly)
-  library(dplyr)
-  library(lubridate)
-  library(future)
-  library(TTR)
-  library(DT)
-  library(shinycssloaders)
+  library(shiny); library(plotly); library(dplyr); library(lubridate); library(future); library(TTR)
 })
 
-# 🚀 【ElliottWave Pro】 物理監査レポート＆階層ツリー復旧
-cat("\n")
-cat("      .      \n")
-cat("     / \\     \n")
-cat("    /   \\    \n")
-cat("   /     \\   \n")
-cat("  | [PRO] |  \n")
-cat("  |  [V8] |  \n")
-cat("  |_______|  \n")
-cat("   |     |   \n")
-cat("   |     |   \n")
-cat("  /#######\\  \n")
-cat(" ########### \n")
-cat("##################################################\n")
-cat(sprintf("🚀 【ElliottWave Pro】 物理監査レポート ( %s )\n", format(Sys.time(), "%H:%M:%S")))
+# 🚀 【第1層：基盤監査】Rocketレポート
+cat("\n##################################################\n")
+cat(sprintf("🚀 【ElliottWave Pro】 物理基盤監査レポート ( %s )\n", format(Sys.time(), "%H:%M:%S")))
 cat("##################################################\n\n")
 
-cat("【手順 1/6】 💻 物理環境確認...\n")
-cat(sprintf("  📁 基準ディレクトリ: %s\n", getwd()))
-cat(sprintf("  💎 R 実装版        : %s\n", R.version.string))
-
-cat("\n【手順 2/6】 🌲 システム階層構造（物理ツリー）...\n")
+# 物理ツリーの表示（階層の透明化）
 draw_tree <- function(path, prefix = "") {
   files <- list.files(path, full.names = FALSE)
-  # 不要なフォルダを除外して透明性を高める
   files <- files[!grepl("^(_archives_legacy|agent-core|logs|\\.git|\\.Rproj)", files)]
   for (i in seq_along(files)) {
-    is_last <- (i == length(files))
-    char <- if (is_last) "└── " else "├── "
+    char <- if (i == length(files)) "└── " else "├── "
     cat(prefix, char, files[i], "\n", sep = "")
-    full_path <- file.path(path, files[i])
-    if (dir.exists(full_path)) {
-      new_prefix <- if (is_last) paste0(prefix, "    ") else paste0(prefix, "│   ")
-      draw_tree(full_path, new_prefix)
-    }
+    if (dir.exists(file.path(path, files[i]))) draw_tree(file.path(path, files[i]), paste0(prefix, "    "))
   }
 }
+cat("【基盤 1/2】 システム階層ツリー...\n")
 draw_tree(".")
 
-cat("\n【手順 3/6】 🛠️  ライブラリ実働状況...\n")
-pkgs <- c("shiny", "plotly", "future", "TTR", "dplyr", "lubridate")
+# ライブラリとツールの実測
+cat("\n【基盤 2/2】 品質管理・並列ツール...\n")
+pkgs <- c("devtools", "testthat", "future")
 for(p in pkgs) {
-  cat(sprintf("  💎 %-10s : v%-10s ✅ 正常（物理ロード済）\n", p, packageVersion(p)))
+  status <- if(requireNamespace(p, quietly = TRUE)) paste0("✅ v", packageVersion(p)) else "❌ 未導入"
+  cat(sprintf("  💎 %-10s : %s\n", p, status))
 }
-
-cat("\n【手順 4/6】 🔍 品質管理・監査ツール...\n")
-q_tools <- c("devtools", "testthat", "lintr")
-for(t in q_tools) {
-  if(requireNamespace(t, quietly = TRUE)) {
-    cat(sprintf("  ✅ %-10s : 実働可能 (v%-10s)\n", t, packageVersion(t)))
-  } else {
-    cat(sprintf("  ❌ %-10s : 未検出（※開発工程の証跡管理に推奨）\n", t))
-  }
-}
-
-cat("\n【手順 5/6】 ❤️  並列計算エンジン...\n")
 plan(multisession)
-cat(sprintf("  ⚡ CPU論理コア数: %d\n", parallel::detectCores()))
-cat("  🚀 並列リソースの確保に成功\n")
 
-cat("\n【手順 6/6】 🌲 モジュール物理ロード...\n")
-source("R/load_data.R")
-source("R/wave_logic.R")
-source("R/audit.R")
-cat("  ✅ 全プログラムの結合完了\n\n")
-cat(">>> [SYSTEM ACTIVE] 正常にテイクオフします。\n\n")
+source("R/load_data.R"); source("R/wave_logic.R"); source("R/audit.R")
+cat("\n>>> 全基盤の健全性を確認。テイクオフします。\n\n")
