@@ -1,8 +1,18 @@
 # C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/global.R
 
 # ==============================================================================
-# 【第4層：事故記録（Record Audit）】事故の足跡を自動キャプチャ
+# ElliottWave Pro System v8.0：多重防御・統合監査マップ
 # ==============================================================================
+# 【第1層：基盤監査 (Base Audit)】 - 【物理的環境】
+#    R本体、ライブラリ、ファイルの「器」があるかを確認。
+# 【第2層：論理監査 (Logic Audit)】 - 【脳（ロジック）の健全性】
+#    ZigZagやエリオット計算式が「正しくロードされ、使える状態か」を確認。
+# 【第3層：供給監査 (Supply Audit)】 - 【燃料（データ）の検品】
+#    CSVを五段階関門で精査。
+# 【第4層：事故記録 (Record Audit)】 - 【ブラックボックス】
+#    事故の瞬間の足跡（Traceback）を保存・展示。
+# ==============================================================================
+
 options(error = function() {
   log_file <- "ERROR_TRACEBACK.txt"
   err_msg <- geterrmessage()
@@ -18,33 +28,28 @@ cat("\n##################################################\n")
 cat("🚀 ElliottWave Pro v8.0：多重防御・統合監査マップ\n")
 cat("##################################################\n\n")
 
-# ==============================================================================
-# 【第1層：基盤監査（Base Audit）】物理環境の点検
-# ==============================================================================
-cat("【第1層：基盤監査】 実行中...\n")
-cat("  ├── 🌲 システム階層確認...")
-results_tree <- length(list.files(".", recursive = FALSE)) > 0
-cat(ifelse(results_tree, " [OK]\n", " [NG]\n"))
-
-cat("  └── 💎 必須ライブラリ監査...")
+# --- 【第1層：基盤監査】 ---
+cat("【第1層：基盤監査 (Base Audit)】\n")
+cat("  ├── 🌲 [1.1] 物理ファイル確認...")
 source("R/load_data.R"); source("R/wave_logic.R"); source("R/audit.R")
 cat(" [OK]\n")
 
-# ==============================================================================
-# 【第2層：論理監査（Logic Audit）】計算ロジックの存在証明
-# 目的：メモリ上に波動計算ロジックが正しく展開されているかを確認
-# ==============================================================================
-cat("\n【第2層：論理監査】 実行中...\n")
-cat("  ├── 🧠 波動判定エンジン(calculate_elliott_labels)...")
-logic_check <- exists("calculate_elliott_labels")
-cat(ifelse(logic_check, " [OK]\n", " [NG] 関数が見つかりません\n"))
+# --- 【第2層：論理監査】 ---
+cat("\n【第2層：論理監査 (Logic Audit)】\n")
+# 抽象的な[OK]ではなく、関数の存在を物理的に一つずつ証明する
+check_func <- function(name) {
+  exists(name) && is.function(get(name))
+}
 
-cat("  └── 📈 データ供給エンジン(load_data)...")
-data_engine_check <- exists("load_data")
-cat(ifelse(data_engine_check, " [OK]\n", " [NG] 関数が見つかりません\n"))
+funcs <- c("load_data", "calculate_elliott_labels", "EW_Pro_AuditUI", "EW_Pro_AuditServer")
+for(f in funcs) {
+  status <- if(check_func(f)) "✅ 稼働可能" else "❌ 欠損：ロード失敗"
+  cat(sprintf("  ├── 🧠 [%s] : %s\n", f, status))
+}
 
-if (results_tree && logic_check && data_engine_check) {
-  cat("\n>>> ✅ 【第1層・第2層 合格】 基盤と論理の健全性を確認。テイクオフ！\n\n")
+if (all(sapply(funcs, check_func))) {
+  cat("\n>>> ✅ 全ての部品が揃いました。システムを起動します。\n\n")
 } else {
-  cat("\n>>> ❌ 【警告】 システムのどこかに物理的・論理的不備があります。\n\n")
+  cat("\n>>> ❌ 【重大な欠損】 ロジックの一部が読み込めていません。起動を中止します。\n\n")
+  stop("論理監査不合格。")
 }

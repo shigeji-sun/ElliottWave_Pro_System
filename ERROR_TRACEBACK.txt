@@ -1,25 +1,20 @@
-runApp()
-..stacktraceoff..(captureStackTraces({
-    while (!.globals$stopped) {
-        ..stacktracefloor..(serviceApp())
-    }
-}))
-captureStackTraces({
-    while (!.globals$stopped) {
-        ..stacktracefloor..(serviceApp())
-    }
-})
-promises::with_promise_domain(createStackTracePromiseDomain(), expr)
-domain$wrapSync(expr)
-withCallingHandlers(expr, error = doCaptureStack)
-..stacktracefloor..(serviceApp())
-serviceApp()
-service(timeout)
-run_now(timeoutMs/1000, all = FALSE)
-execCallbacks(timeoutSecs, all, loop$id)
-(function () 
-{
-    calls <- sys.calls()
-    writeLines(as.character(calls), "ERROR_TRACEBACK.txt")
-    cat("\n🛑 エラーの証跡を ERROR_TRACEBACK.txt に物理保存しました。\n")
-})()
+【第4層：事故記録】
+時刻: 2026-06-04 11:16:02.607701
+Error in df$x_label : 
+  'closure' 型のオブジェクトは部分代入可能ではありません
+
+6: withCallingHandlers(expr, error = doCaptureStack)
+5: domain$wrapSync(expr)
+4: promises::with_promise_domain(createStackTracePromiseDomain(), 
+       expr)
+3: captureStackTraces({
+       while (!.globals$stopped) {
+           ..stacktracefloor..(serviceApp())
+       }
+   })
+2: ..stacktraceoff..(captureStackTraces({
+       while (!.globals$stopped) {
+           ..stacktracefloor..(serviceApp())
+       }
+   }))
+1: shiny::runApp()
