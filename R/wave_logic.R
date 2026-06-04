@@ -1,52 +1,28 @@
 # C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/R/wave_logic.R
 
-calculate_elliott_labels <- function(df, zz) {
-  # 1. ZigZagの有効な頂点インデックスを取得
-  valid_idx <- which(!is.na(zz))
-  if (length(valid_idx) < 3) return(NULL)
+# ==============================================================================
+# 【第2層：論理監査（Logic Audit）】波動ロジック本体
+# ==============================================================================
+calculate_elliott_labels <- function(df, zz_vec) {
+  # --- 論理チェック関門 ---
+  if (is.null(zz_vec)) return(NULL)
   
-  # 2. 物理的な「角（頂点）」のみを抽出
-  # 直線の途中の点は排除し、方向が変わる点だけを残す
-  vertices <- c()
-  for (i in 2:(length(valid_idx) - 1)) {
-    curr <- valid_idx[i]
-    prev <- valid_idx[i-1]
-    next_ <- valid_idx[i+1]
-    
-    # 傾きが変わる（＝極値）を判定
-    if ((zz[curr] > zz[prev] && zz[curr] > zz[next_]) || 
-        (zz[curr] < zz[prev] && zz[curr] < zz[next_])) {
-      vertices <- c(vertices, curr)
-    }
-  }
+  idx <- which(!is.na(zz_vec))
+  if (length(idx) < 2) return(NULL)
   
-  # 始点と終点も頂点として扱う（MT4準拠）
-  vertices <- c(valid_idx[1], vertices, valid_idx[length(valid_idx)])
-  vertices <- unique(sort(vertices))
+  price <- zz_vec[idx]
   
-  if (length(vertices) < 2) return(NULL)
+  # 物理的な山・谷の判別ロジック
+  types <- sapply(2:(length(idx)-1), function(i) {
+    if (price[i] > price[i-1] && price[i] > price[i+1]) return("peak")
+    if (price[i] < price[i-1] && price[i] < price[i+1]) return("trough")
+    return("mid")
+  })
+  types <- c(ifelse(price[1] < price[2], "trough", "peak"), types, 
+             ifelse(price[length(idx)] > price[length(idx)-1], "peak", "trough"))
   
-  # 3. 山・谷の属性付与とエリオットカウント
-  labels <- data.frame(
-    idx = vertices,
-    price = zz[vertices],
-    label = paste0("(", (0:(length(vertices)-1) %% 5) + 1, ")"),
-    stringsAsFactors = FALSE
-  )
+  pattern <- c("(1)", "(2)", "(3)", "(4)", "(5)", "(A)", "(B)", "(C)")
+  labels <- rep(pattern, length.out = length(idx))
   
-  # 前後の値を見て「山(peak)」か「谷(valley)」かを物理判定
-  labels$type <- "peak" # デフォルト
-  for(i in 1:nrow(labels)) {
-    curr_p <- labels$price[i]
-    if (i == 1) {
-      labels$type[i] <- if(curr_p < labels$price[i+1]) "valley" else "peak"
-    } else if (i == nrow(labels)) {
-      labels$type[i] <- if(curr_p < labels$price[i-1]) "valley" else "peak"
-    } else {
-      # 両隣より高ければ山、低ければ谷
-      labels$type[i] <- if(curr_p > labels$price[i-1]) "peak" else "valley"
-    }
-  }
-  
-  return(labels)
+  return(data.frame(idx = idx, price = price, type = types, label = labels, stringsAsFactors = FALSE))
 }

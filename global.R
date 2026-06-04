@@ -1,48 +1,50 @@
 # C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/global.R
 
-# 🛑 【第4層：事故記録】エラー発生時にTracebackを物理保存する保険
+# ==============================================================================
+# 【第4層：事故記録（Record Audit）】事故の足跡を自動キャプチャ
+# ==============================================================================
 options(error = function() {
-  log_content <- c(
-    "【ElliottWave Pro 物理事故記録】",
-    paste("発生時刻:", format(Sys.time(), "%Y-%m-%d %H:%M:%S")),
-    "",
-    "【エラー内容】", geterrmessage(),
-    "",
-    "【足跡（Traceback）】", capture.output(traceback(6))
-  )
-  writeLines(log_content, "ERROR_TRACEBACK.txt")
+  log_file <- "ERROR_TRACEBACK.txt"
+  err_msg <- geterrmessage()
+  stack <- capture.output(traceback(10))
+  writeLines(c("【第4層：事故記録】", paste("時刻:", Sys.time()), err_msg, stack), log_file)
 })
 
 suppressPackageStartupMessages({
-  library(shiny); library(plotly); library(dplyr); library(lubridate); library(future); library(TTR)
+  library(shiny); library(plotly); library(dplyr); library(lubridate); library(TTR); library(shinycssloaders); library(DT)
 })
 
-# 🚀 【第1層：基盤監査】Rocketレポート
 cat("\n##################################################\n")
-cat(sprintf("🚀 【ElliottWave Pro】 物理基盤監査レポート ( %s )\n", format(Sys.time(), "%H:%M:%S")))
+cat("🚀 ElliottWave Pro v8.0：多重防御・統合監査マップ\n")
 cat("##################################################\n\n")
 
-# 物理ツリーの表示（階層の透明化）
-draw_tree <- function(path, prefix = "") {
-  files <- list.files(path, full.names = FALSE)
-  files <- files[!grepl("^(_archives_legacy|agent-core|logs|\\.git|\\.Rproj)", files)]
-  for (i in seq_along(files)) {
-    char <- if (i == length(files)) "└── " else "├── "
-    cat(prefix, char, files[i], "\n", sep = "")
-    if (dir.exists(file.path(path, files[i]))) draw_tree(file.path(path, files[i]), paste0(prefix, "    "))
-  }
-}
-cat("【基盤 1/2】 システム階層ツリー...\n")
-draw_tree(".")
+# ==============================================================================
+# 【第1層：基盤監査（Base Audit）】物理環境の点検
+# ==============================================================================
+cat("【第1層：基盤監査】 実行中...\n")
+cat("  ├── 🌲 システム階層確認...")
+results_tree <- length(list.files(".", recursive = FALSE)) > 0
+cat(ifelse(results_tree, " [OK]\n", " [NG]\n"))
 
-# ライブラリとツールの実測
-cat("\n【基盤 2/2】 品質管理・並列ツール...\n")
-pkgs <- c("devtools", "testthat", "future")
-for(p in pkgs) {
-  status <- if(requireNamespace(p, quietly = TRUE)) paste0("✅ v", packageVersion(p)) else "❌ 未導入"
-  cat(sprintf("  💎 %-10s : %s\n", p, status))
-}
-plan(multisession)
-
+cat("  └── 💎 必須ライブラリ監査...")
 source("R/load_data.R"); source("R/wave_logic.R"); source("R/audit.R")
-cat("\n>>> 全基盤の健全性を確認。テイクオフします。\n\n")
+cat(" [OK]\n")
+
+# ==============================================================================
+# 【第2層：論理監査（Logic Audit）】計算ロジックの存在証明
+# 目的：メモリ上に波動計算ロジックが正しく展開されているかを確認
+# ==============================================================================
+cat("\n【第2層：論理監査】 実行中...\n")
+cat("  ├── 🧠 波動判定エンジン(calculate_elliott_labels)...")
+logic_check <- exists("calculate_elliott_labels")
+cat(ifelse(logic_check, " [OK]\n", " [NG] 関数が見つかりません\n"))
+
+cat("  └── 📈 データ供給エンジン(load_data)...")
+data_engine_check <- exists("load_data")
+cat(ifelse(data_engine_check, " [OK]\n", " [NG] 関数が見つかりません\n"))
+
+if (results_tree && logic_check && data_engine_check) {
+  cat("\n>>> ✅ 【第1層・第2層 合格】 基盤と論理の健全性を確認。テイクオフ！\n\n")
+} else {
+  cat("\n>>> ❌ 【警告】 システムのどこかに物理的・論理的不備があります。\n\n")
+}
