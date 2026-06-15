@@ -1,7 +1,6 @@
 【第4層：事故記録】
-時刻: 2026-06-04 11:16:02.607701
-Error in df$x_label : 
-  'closure' 型のオブジェクトは部分代入可能ではありません
+時刻: 2026-06-04 19:33:41.225766
+Error : オブジェクト 'price' がありません
 
 6: withCallingHandlers(expr, error = doCaptureStack)
 5: domain$wrapSync(expr)
@@ -17,4 +16,4 @@ Error in df$x_label :
            ..stacktracefloor..(serviceApp())
        }
    }))
-1: shiny::runApp()
+1: runApp()

@@ -2,3 +2,19 @@
 .Rhistory
 .RData
 .Ruserdata
+# --- AIアシスタント内部フォルダの非公開化 ---
+agent-core/
+logs/
+*.log
+
+# --- 個人のデータおよび取引履歴の非公開化 ---
+data/
+data_cache/
+*.csv
+*.rds
+
+# --- RStudio 環境情報の非公開化 ---
+.Rproj.user/
+.Rhistory
+.RData
+.RDataTmp
