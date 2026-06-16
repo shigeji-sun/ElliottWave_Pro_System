@@ -1,12 +1,17 @@
 # C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/global.R
-# global.R (ElliottWave Pro System Optimized)
 options(shiny.maxRequestSize = 500 * 1024^2)
 options(plotly.max_render = 2000)
 
-# 高速化設定: 有効
-gc(verbose = FALSE)
+# 必要なライブラリの一括読み込み
+library(shiny)
+library(plotly)
+library(dplyr)
+library(lubridate)
+library(TTR)
+library(shinycssloaders) 
 
-# 必要なスクリプトの読込（必要に応じて追加してください）
-# source("R/load_data.R")
+# 物理資産の自動読み込み (R/ フォルダ内のすべての .R を読み込む)
+r_files <- list.files("R", pattern = "\\.R$", full.names = TRUE)
+lapply(r_files, source)
 
-message("🚀 [READY] 高速化・メモリ最適化設定を適用しました")
+message("🚀 [SYSTEM READY] インフラ・ハブが全物理資産をロードしました。")

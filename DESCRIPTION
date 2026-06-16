@@ -1,4 +1,4 @@
-#C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/DESCRIPTION
+#C: /Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/DESCRIPTION
 Package: ElliottWavePro
 Title: ElliottWave Pro Trading System
 Version: 2.9.2
@@ -7,3 +7,4 @@ Encoding: UTF-8
 LazyData: true
 URL: https://github.com/shigeji-sun/debugTool7
 BugReports: https://github.com/shigeji-sun/debugTool7/issues
+RoxygenNote: 7.3.3
