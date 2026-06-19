@@ -1,14 +1,23 @@
 # C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/app.R
+# global.R が読み込まれていることを前提に、物理的な実在を確認します
+
+# UI評価時に DATA_DIR が存在しないエラーを防ぐための最終防衛線
+if(!exists("DATA_DIR")) {
+  BASE_DIR <- "C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System"
+  DATA_DIR <- file.path(BASE_DIR, "tests/test-data")
+}
 
 ui <- fluidPage(
-  titlePanel("ElliottWave Pro System v8.0 [Major Reform]"),
+  titlePanel("ElliottWave Pro System v8.2 [Physical Integrity Edition]"),
   sidebarLayout(
     sidebarPanel(
       wellPanel(
         h4("📊 データ供給設定"),
-        selectInput("main_select", "データ選択", list.files("data", pattern="\\.csv$")),
+        # list.files 自体に絶対パスを渡し、環境依存を排除
+        selectInput("main_select", "データ選択", 
+                    choices = sort(list.files(DATA_DIR, pattern = "\\.csv$"))),
         uiOutput("date_picker_ui"),
-        numericInput("num_bars", "表示本数", 100, min = 50, max = 500)
+        numericInput("num_bars", "表示本数", 100, min = 50)
       )
     ),
     mainPanel(
@@ -21,48 +30,34 @@ ui <- fluidPage(
 )
 
 server <- function(input, output, session) {
+  # 事故記録への書き込み先も絶対パスで固定
+  CRASH_LOG <- "C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/logs/crash_trace.log"
   
-  # 【心臓部】データ供給ライン（UTC統一・監査付）
   raw_data <- reactive({
     req(input$main_select)
     df <- tryCatch({
-      load_data(file.path("data", input$main_select))
+      load_data(file.path(DATA_DIR, input$main_select))
     }, error = function(e) {
-      # 事故記録への自動書き込み
-      log_crash_trace(e, if(inherits(e, "audit_error")) e$gate else list(name="不明"))
+      write(paste(format(Sys.time()), "[LoadEngine]", e$message), CRASH_LOG, append = TRUE)
       return(NULL)
     })
     return(df)
   })
   
-  # 【UI】期間選定（データの先頭日時を自動セット）
   output$date_picker_ui <- renderUI({
-    df <- raw_data(); if (is.null(df)) return(helpText("⚠️ 供給不備：データ読込エラー"))
-    dt <- df$datetime_posix[1]
-    tagList(
-      dateInput("start_date", "開始基準日", value = as.Date(dt)),
-      selectInput("start_hour", "時", choices = sprintf("%02d", 0:23), selected = format(dt, "%H"))
-    )
+    df <- raw_data()
+    if (is.null(df) || nrow(df) == 0) return(div(style="color:red;", "❌ 日時解析失敗"))
+    dateInput("start_date", "開始基準日", value = as.Date(df$datetime_posix[1]))
   })
   
-  # 【描画】Plotlyによる実戦チャート表示
   output$mtf_plot <- renderPlotly({
-    df <- raw_data(); req(df)
-    
-    # 成功事例の描画ロジックを流用（中空ローソク足）
-    plot_ly(df, x = ~datetime_posix, type = "candlestick",
-            open = ~Open, high = ~High, low = ~Low, close = ~Close,
-            increasing = list(line = list(color = "black", width = 1), fillcolor = "rgba(0,0,0,0)"),
-            decreasing = list(line = list(color = "black", width = 1), fillcolor = "rgba(0,0,0,0)")) %>%
-      layout(
-        xaxis = list(rangeslider = list(visible = FALSE), title = ""),
-        yaxis = list(title = "Price", tickformat = ".2f"),
-        dragmode = "pan"
-      )
+    df <- raw_data(); req(df, input$start_date)
+    plot_ly(df[1:input$num_bars, ], x = ~datetime_posix, type = "candlestick",
+            open = ~Open, high = ~High, low = ~Low, close = ~Close) %>%
+      layout(xaxis = list(rangeslider = list(visible = FALSE)), dragmode = "pan")
   })
   
-  # 監査モジュールの起動
-  EW_Pro_AuditServer("audit_module", list(path = reactive({ file.path("data", input$main_select) })))
+  EW_Pro_AuditServer("audit_module", NULL)
 }
 
 shinyApp(ui, server)

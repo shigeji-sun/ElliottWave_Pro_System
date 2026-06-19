@@ -1,10 +1,22 @@
-#C: /Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/DESCRIPTION
 Package: ElliottWavePro
 Title: ElliottWave Pro Trading System
 Version: 2.9.2
-Description: Professional Elliott Wave analysis tool for R/Shiny.
+Author: Shigeji
+Maintainer: Shigeji <shigeji@example.com>
+Description: High-performance Elliott Wave analysis system.
+License: MIT
 Encoding: UTF-8
 LazyData: true
-URL: https://github.com/shigeji-sun/debugTool7
-BugReports: https://github.com/shigeji-sun/debugTool7/issues
-RoxygenNote: 7.3.3
+Imports: 
+    shiny,
+    plotly,
+    dplyr,
+    lubridate,
+    TTR,
+    gert,
+    zoo,
+    ggplot2,
+    magrittr
+Suggests: 
+    testthat
+RoxygenNote: 7.2.3
