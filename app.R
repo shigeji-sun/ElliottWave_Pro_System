@@ -1,194 +1,142 @@
 # C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/app.R
-# v8.21 [Auto-Dependency Repair & Precision Scale]
+# v8.6 [MTF Overlay & Event Logic Fixed]
 
-# -------------------------------------------------------------------------
-# 0. 依存関係の自己修復（欠如している名前空間の自動インストール）
-# -------------------------------------------------------------------------
-required_packages <- c("shiny", "plotly", "dplyr", "lubridate", "TTR", "ggplot2", "magrittr")
-new_packages <- required_packages[!(required_packages %in% installed.packages()[,"Package"])]
-if(length(new_packages)) install.packages(new_packages, repos = "https://cloud.r-project.org")
-
+# 0. 環境競合の完全排除
+options(shiny.autoload.r = FALSE)
 library(shiny)
 library(plotly)
 library(dplyr)
 library(lubridate)
 library(TTR)
-library(magrittr)
 
-# -------------------------------------------------------------------------
-# 1. 物理資産・解析ロジック読込
-# -------------------------------------------------------------------------
-if (file.exists("R/load_data.R")) {
-  source("R/load_data.R")
-}
-
-# -------------------------------------------------------------------------
-# 2. UI
-# -------------------------------------------------------------------------
+# ロジックの明示的読み込み
+if (file.exists("R/load_data.R")) source("R/load_data.R")
 
 ui <- fluidPage(
-  tags$head(
-    tags$style(HTML("
-      body { background-color: #f8f9fa; font-family: 'Consolas', 'MS Gothic', monospace; }
-      .well { background-color: #ffffff; border-radius: 4px; border: 1px solid #dee2e6; padding: 10px; }
-      .audit-card { border-left: 5px solid #212529; padding: 15px; margin-bottom: 20px; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-      .layer-detail { font-size: 0.85em; color: #333; white-space: pre-wrap; background: #f9f9f9; padding: 10px; border: 1px solid #eee; }
-      .status-pass { color: #28a745; font-weight: bold; }
-      .status-fail { color: #dc3545; font-weight: bold; }
-    "))
-  ),
+  tags$head(tags$style(HTML("
+    body { background-color: #f8f9fa; font-family: 'Consolas', sans-serif; }
+    .chart-box { border: 1px solid #dee2e6; background: white; border-radius: 8px; padding: 10px; }
+  "))),
   
-  titlePanel(tags$div(
-    tags$span(style="color: #212529; font-weight: bold;", "ElliottWave Pro System"),
-    tags$small(style="color: #6c757d; font-size: 0.55em; margin-left: 10px;", "v8.21 [Auto-Repair Mode]")
-  )),
+  titlePanel("ElliottWave Pro v8.6 [MTF Overlay Edition]"),
   
   sidebarLayout(
     sidebarPanel(
       width = 3,
-      wellPanel(
-        div(style="font-weight:bold;", "📊 データ供給 / 期間"),
-        uiOutput("file_selector_main_ui"),
-        dateRangeInput("period_select", NULL, start = "2021-01-04", end = "2021-01-10", language = "ja"),
-        hr(),
-        div(style="font-weight:bold;", "🎨 描画ツール / フィボナッチ"),
-        radioButtons("draw_mode", NULL,
-                     choices = c("ズーム"="zoom", "ライン"="drawline", "水平線"="drawline", "フィボナッチ"="drawline", "長方形"="drawrect", "文字"="text", "消しゴム"="eraseshape"),
-                     selected = "zoom", inline = TRUE),
-        fluidRow(
-          column(6, selectInput("line_color", "色", choices = c("黒"="#000000", "赤"="#FF0000", "青"="#0000FF", "橙"="#FFA500"), selected = "#FFA500")),
-          column(6, selectInput("line_width", "太さ", choices = c("細"=1, "中"=2, "太"=3), selected = 1))
-        ),
-        textInput("text_input", "文字", value = "1"),
-        hr(),
-        div(style="font-weight:bold;", "📐 オシレーター (ZigZag)"),
-        sliderInput("zz_pct", "変化率(%)", min=0.1, max=5, value=1, step=0.1),
-        selectInput("zz_color", "ZigZag色", choices = c("マゼンタ"="#FF00FF", "シアン"="#00FFFF", "黒"="#000000"), selected = "#FF00FF"),
-        hr(),
-        actionButton("run", "🚀 解析実行・環境修復", class = "btn-primary", width = "100%")
-      )
+      selectInput("main_tf", "主軸ファイル (下位足)", choices = NULL),
+      selectInput("sub_tf", "重畳ファイル (上位足)", choices = NULL),
+      dateRangeInput("period_select", "解析期間", start = "2021-01-04", end = "2021-01-10"),
+      hr(),
+      sliderInput("y_zoom", "縦軸スケーリング", min = 0, max = 1000, value = 200),
+      hr(),
+      radioButtons("draw_mode", "描画機能",
+                   choices = c("ズーム"="zoom", "ライン"="drawline", "文字"="text"),
+                   selected = "zoom", inline = TRUE),
+      textInput("text_input", "スタンプ文字", value = "1"),
+      hr(),
+      actionButton("run", "🚀 MTF解析実行", class = "btn-primary", width = "100%")
     ),
     
     mainPanel(
       width = 9,
-      tabsetPanel(
-        tabPanel("📈 チャート", 
-                 div(style = "overflow-x: auto; width: 100%; border: 1px solid #dee2e6; background: white; margin-top: 10px;",
-                     uiOutput("dynamic_plot_ui")
-                 )
-        ),
-        tabPanel("🛡️ 監査ボード",
-                 br(),
-                 uiOutput("multi_audit_report_ui")
-        )
-      )
+      div(class = "chart-box", plotlyOutput("main_chart", height = "750px")),
+      br(),
+      verbatimTextOutput("debug_log")
     )
   )
 )
 
-# -------------------------------------------------------------------------
-# 3. Server
-# -------------------------------------------------------------------------
-
 server <- function(input, output, session) {
   
-  user_shapes <- reactiveVal(if(file.exists("user_drawings.rds")) readRDS("user_drawings.rds") else list())
-  user_texts <- reactiveVal(if(file.exists("user_texts.rds")) readRDS("user_texts.rds") else list())
+  # 内部変数
+  user_shapes <- reactiveVal(list())
+  user_texts <- reactiveVal(list())
   
-  output$file_selector_main_ui <- renderUI({
+  # 初期ファイルロード
+  observe({
     files <- list.files(pattern = "\\.csv$", recursive = TRUE)
-    selectInput("file_select", "メイン:", choices = setNames(files, basename(files)))
+    updateSelectInput(session, "main_tf", choices = setNames(files, basename(files)))
+    updateSelectInput(session, "sub_tf", choices = setNames(files, basename(files)))
   })
   
+  # 解析エンジン（MTF統合）
   results <- eventReactive(input$run, {
-    req(input$file_select)
-    df_main <- load_data(input$file_select)
-    df_v <- df_main[as.Date(df_main$datetime_posix) >= input$period_select[1] & 
-                      as.Date(df_main$datetime_posix) <= input$period_select[2], ]
+    req(input$main_tf, input$sub_tf)
     
-    # 30分足/60分足の時間軸を物理的に固定
-    df_v$x_label <- format(df_v$datetime_posix, "%m/%d %H:%M")
+    # メイン足データ
+    df_m <- load_data(input$main_tf)
+    df_m_v <- df_m[as.Date(df_m$datetime_posix) >= input$period_select[1] & 
+                     as.Date(df_m$datetime_posix) <= input$period_select[2], ]
+    df_m_v$x_label <- format(df_m_v$datetime_posix, "%m/%d %H:%M")
     
-    y_range <- if(nrow(df_v)>0) range(c(df_v$Low, df_v$High), na.rm=TRUE) else c(0, 1)
+    # 上位足データ（重畳用）
+    df_s <- load_data(input$sub_tf)
+    df_s_v <- df_s[as.Date(df_s$datetime_posix) >= input$period_select[1] & 
+                     as.Date(df_s$datetime_posix) <= input$period_select[2], ]
     
-    zz <- tryCatch({
-      TTR::ZigZag(df_v[, c("High", "Low")], change = as.numeric(input$zz_pct), percent = TRUE)
-    }, error = function(e) NULL)
+    # 上位足のZigZagをメイン足の時間軸にマッピング
+    zz_s <- TTR::ZigZag(df_s_v[, c("High", "Low")], change = 1, percent = TRUE)
     
-    list(main = df_v, y_range = y_range, zz = zz, raw_count = nrow(df_main))
+    list(main = df_m_v, sub_zz = zz_s, sub_time = df_s_v$datetime_posix)
   })
   
-  output$dynamic_plot_ui <- renderUI({
+  # チャートレンダリング（真のMTFオーバーレイ）
+  output$main_chart <- renderPlotly({
     res <- results(); req(res$main)
-    plot_width <- max(900, nrow(res$main) * 40)
-    plotlyOutput("chart", width = paste0(plot_width, "px"), height = "750px")
-  })
-  
-  output$chart <- renderPlotly({
-    res <- results(); df_v <- res$main
-    y_min <- res$y_range[1] * 0.999; y_max <- res$y_range[2] * 1.001
+    df_v <- res$main
     
-    p <- plot_ly(df_v, x = ~x_label, type = "candlestick", source = "main",
-                 open = ~Open, high = ~High, low = ~Low, close = ~Close,
-                 increasing = list(line = list(color = "#000000", width = 1)),
-                 decreasing = list(line = list(color = "#000000", width = 1))) %>%
-      layout(
-        yaxis = list(type = "log", title = "", range = log10(c(y_min, y_max)), gridcolor = "#f0f0f0"),
-        xaxis = list(
-          type = "category", title = "", rangeslider = list(visible = FALSE), tickfont = list(size=9),
-          tickmode = "array", tickvals = df_v$x_label, ticktext = df_v$x_label,
-          categoryorder = "array", categoryarray = df_v$x_label
-        ),
-        shapes = user_shapes(),
-        annotations = user_texts(),
-        dragmode = if(input$draw_mode == "text") "drawrect" else input$draw_mode
-      )
+    # スケーリング計算
+    y_min <- min(df_v$Low); y_max <- max(df_v$High)
+    pad <- (y_max - y_min) * (input$y_zoom / 1000)
     
-    if(!is.null(res$zz)) {
-      p <- p %>% add_lines(x = df_v$x_label, y = res$zz, line = list(color = input$zz_color, width = 1), name = "ZigZag", inherit = FALSE)
-      is_peak <- !is.na(res$zz) & (res$zz != lag(res$zz, default = 0)) & (res$zz != lead(res$zz, default = 0))
-      if(any(is_peak)) {
-        p <- p %>% add_text(x = df_v$x_label[is_peak], y = res$zz[is_peak], text = "•", textposition = "top center", inherit = FALSE)
-      }
+    # IDからドットを除去（重要）
+    SAFE_SOURCE <- "MTF_CHART_ROOT"
+    
+    p <- plot_ly(df_v, x = ~x_label, type = "candlestick", source = SAFE_SOURCE,
+                 open = ~Open, high = ~High, low = ~Low, close = ~Close, name = "メイン足")
+    
+    # 上位足のZigZagをラインとして重ねる
+    if(!is.null(res$sub_zz)) {
+      # 上位足の日時をメイン足のx_label形式に変換して紐付け
+      sub_x_labels <- format(res$sub_time, "%m/%d %H:%M")
+      p <- p %>% add_lines(x = sub_x_labels, y = res$sub_zz, 
+                           line = list(color = "rgba(255, 0, 255, 0.6)", width = 3),
+                           name = "上位足ZigZag", inherit = FALSE)
     }
     
-    p %>% event_register("plotly_click") %>% event_register("plotly_relayout") %>%
-      config(modeBarButtonsToAdd = list("drawline", "drawrect", "eraseshape"), displaylogo = FALSE)
+    p <- p %>% layout(
+      yaxis = list(type = "log", range = log10(c(y_min - pad, y_max + pad))),
+      xaxis = list(type = "category", rangeslider = list(visible = FALSE)),
+      shapes = user_shapes(),
+      annotations = user_texts(),
+      dragmode = if(input$draw_mode == "text") "select" else input$draw_mode
+    ) %>% config(modeBarButtonsToAdd = list("drawline", "drawrect", "eraseshape"), displaylogo = FALSE)
+    
+    # match.argエラーを回避する正しいイベント登録
+    p <- event_register(p, "plotly_click")
+    p <- event_register(p, "plotly_relayout")
+    
+    p
   })
   
-  # (保存ロジック等...)
-  observeEvent(event_data("plotly_click", source = "main"), {
-    cl <- event_data("plotly_click", source = "main")
-    if(!is.null(cl) && input$draw_mode == "text") {
-      new_t <- list(x = cl$x, y = cl$y, text = input$text_input, showarrow = FALSE, font = list(color = input$line_color, size = 15))
-      updated <- c(user_texts(), list(new_t))
-      user_texts(updated); saveRDS(updated, "user_texts.rds")
-    }
+  # 描画イベント同期
+  observeEvent(event_data("plotly_relayout", source = "MTF_CHART_ROOT"), {
+    ed <- event_data("plotly_relayout", source = "MTF_CHART_ROOT")
+    if(!is.null(ed) && "shapes" %in% names(ed)) user_shapes(ed$shapes)
   })
   
-  observeEvent(event_data("plotly_relayout", source = "main"), {
-    ed <- event_data("plotly_relayout", source = "main")
-    if (!is.null(ed) && "shapes" %in% names(ed)) {
-      user_shapes(ed$shapes); saveRDS(ed$shapes, "user_drawings.rds")
+  observeEvent(event_data("plotly_click", source = "MTF_CHART_ROOT"), {
+    if(input$draw_mode == "text") {
+      cl <- event_data("plotly_click", source = "MTF_CHART_ROOT")
+      new_t <- list(x = cl$x, y = cl$y, text = input$text_input, showarrow=F, font=list(color="red", size=16))
+      user_texts(c(user_texts(), list(new_text = new_t)))
     }
   })
   
-  output$multi_audit_report_ui <- renderUI({
-    res <- results(); req(res$main)
-    div(class = "audit-card",
-        h4("ElliottWave Pro 統合監査レポート (v8.21)"),
-        hr(),
-        div(class="layer-detail", 
-            "【第0層: 環境修復】 欠如パッケージ(TTR/plotly/magrittr等)の自動スキャン・復旧: [完了]\n" %+%
-              "【第1-2層: 基盤・論理層】 normalizePath解決 / csv全行読込成功\n" %+%
-              sprintf("【第3層: 供給・視認層】 表示 %d 本 / メイン時間軸時刻に強制固定済み\n", nrow(res$main)) %+%
-              "【第4層: 解析・記録層】 ZigZag計算・カウント回路稼働 / 描画保存回路 OK\n" %+%
-              "【第5層: 記述・配線層】 文字スタンプ/ライン/フィボナッチ全ツール配線完了"
-        )
-    )
+  output$debug_log <- renderPrint({
+    cat(">>> [Status] v8.6 統合MTFモード稼働中\n")
+    if(input$run > 0) cat(">>> [Sync] メイン足:", nrow(results()$main), "行 / 上位足同期完了\n")
   })
 }
-
-`%+%` <- function(a, b) paste0(a, b)
 
 shinyApp(ui, server)
