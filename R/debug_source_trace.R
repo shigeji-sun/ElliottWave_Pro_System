@@ -1,23 +1,24 @@
 # C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/R/debug_source_trace.R
-if (!exists(".AUDIT_DONE")) {
-  assign(".AUDIT_DONE", TRUE, envir = .GlobalEnv)
-  PROJECT_ROOT <- getwd()
-  LOG_PATH <- file.path(PROJECT_ROOT, "logs/source_trace.log")
-  if (!dir.exists(dirname(LOG_PATH))) dir.create(dirname(LOG_PATH), recursive = TRUE)
-  assign("trace_log", LOG_PATH, envir = .GlobalEnv)
+# 【正常化】標準関数を乗っ取らず、安全にログを出力する通常の関数設計
+
+#' 監査用の実行ログを記録する関数
+#'
+#' @param file_name 読み込んだファイル名や処理名
+#' @export
+log_source_trace <- function(file_name) {
+  LOG_PATH <- "logs/source_trace.log"
   
-  # 既存のトレースを無音でクリア
-  invisible(capture.output(suppressMessages(try(base::untrace(base::source), silent = TRUE))))
+  # 実行時にフォルダがなければ作成する（通常の安全ガード）
+  if (!dir.exists(dirname(LOG_PATH))) {
+    dir.create(dirname(LOG_PATH), recursive = TRUE, showWarnings = FALSE)
+  }
   
-  # 監視開始（画面への出力を完全トラップしつつ、ファイル追跡機能は100%継続）
-  invisible(capture.output(suppressMessages(
-    trace(base::source, tracer = quote({
-      log_file <- if (exists("trace_log", envir = .GlobalEnv)) get("trace_log", envir = .GlobalEnv) else tempfile()
-      args <- as.list(match.call())
-      file_name <- if ("file" %in% names(args)) deparse(args$file) else "未知のファイル"
-      try({ cat(paste0("  ⏳ [実行中] ", file_name, " を読み込みました\n"), file = log_file, append = TRUE) }, silent = TRUE)
-    }), print = FALSE)
-  )))
-  
-  cat(">>> [OK] コンプリート品質監査エンジン始動。logs/source_trace.log を確認してください。\n")
+  # 通常のファイル追記処理
+  tryCatch({
+    cat(paste0("⏳ [実行中] ", file_name, " の処理を通過しました\n"), 
+        file = LOG_PATH, append = TRUE)
+  }, error = function(e) {
+    # 万が一書き込めない環境でもシステムを巻き込んで自爆しないようにスルーする
+    warning("ログの書き込みに失敗しました: ", e$message)
+  })
 }

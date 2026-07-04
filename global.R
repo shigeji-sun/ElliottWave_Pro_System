@@ -1,12 +1,25 @@
-# C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/globals.R
-if(getRversion() >= "2.15.1") {
-  utils::globalVariables(c(
-    "Open", "High", "Low", "Close", "Volume", "datetime_posix", "is_filled", ".", 
-    "rsi", "O2", "H2", "L2", "C2", "zz1", "zz2", "label", "price", "idx",
-    "trace_log", ".AUDIT_DONE", "DateTime", "始値", "高値", "安値", "終値", "出来高",
-    "actionButton", "add_annotations", "add_lines", "add_markers", "add_segments",
-    "capture.output", "config", "eventReactive", "event_register", "first", "head",
-    "hr", "last", "layout", "median", "moduleServer", "plot_ly", "renderTable", 
-    "req", "tableOutput", "tagList", "tail", "textInput"
-  ))
+# C:/Users/user/Desktop/test8/debugTool8/Elliottwave_Pro_System/global.R
+# v8.98 [STANDARD COMPONENT: Global Environment & Resource Setup]
+
+# 1. パッケージの展開（app.R および全モジュールで共有）
+library(shiny)
+library(plotly)
+library(dplyr)
+library(lubridate)
+library(TTR)
+library(tidyr)
+
+# 2. サブシステムの自動統合
+# Shiny 1.5.0以降、R/ フォルダは自動ロードされますが、
+# 明示的な読み込み順が必要な場合はここで制御します。
+if (!exists(".AUDIT_INITIALIZED")) {
+  source("R/load_data.R")
+  source("R/wave_logic.R")
+  
+  # 監査エンジンの二重起動を物理的に防止
+  .AUDIT_INITIALIZED <<- TRUE
+  message(">>> [OK] コンプリート品質監査エンジン始動。")
 }
+
+# 3. 定数定義
+APP_TITLE <- "Elliottwave Pro v8.2 [Physical Integrity Edition]"

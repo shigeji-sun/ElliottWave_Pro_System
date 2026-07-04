@@ -1,22 +1,12 @@
 Package: ElliottWavePro
-Title: ElliottWave Pro Trading System
+Type: Package
+Title: Elliott Wave Pro Trading System
 Version: 2.9.2
-Author: Shigeji
-Maintainer: Shigeji <shigeji@example.com>
-Description: High-performance Elliott Wave analysis system.
-License: MIT
+Author: User <user@example.com>
+Maintainer: User <user@example.com>
+Description: Professional Elliott Wave and technical analysis trading tool implemented with Shiny and Plotly.
+License: MIT + file LICENSE
 Encoding: UTF-8
-LazyData: true
-Imports: 
-    shiny,
-    plotly,
-    dplyr,
-    lubridate,
-    TTR,
-    gert,
-    zoo,
-    ggplot2,
-    magrittr
-Suggests: 
-    testthat
+Imports: shiny, plotly, dplyr, lubridate, TTR, tidyr, ggplot2, magrittr, zoo, gert
+Suggests: testthat
 RoxygenNote: 7.3.3
