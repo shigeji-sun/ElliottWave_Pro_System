@@ -53,21 +53,11 @@ server <- function(input, output, session) {
   observe({
     cat("\n=== [DEBUG] ファイル選別＆ソート開始 ===\n")
     paths_to_try <- c("tests/test_data", "test/test-data", "test_data", "C:/Users/user/Desktop/test8/debugTool8/Elliottwave_Pro_System/tests/test_data")
-    fs <- c(); detected_dir <- ""
-    for (tp in paths_to_try) {
-      if (dir.exists(tp)) {
-        found_files <- list.files(path = tp, pattern = "\\.rds$|\\.csv$", full.names = TRUE, recursive = TRUE)
-        if (length(found_files) > 0) { fs <- found_files; detected_dir <- tp; break }
-      }
-    }
-    if (length(fs) == 0) {
-      fs <- list.files(pattern = "\\.rds$|\\.csv$", recursive = TRUE)
-      detected_dir <- "ルート配下"
-    }
+    # 探索をすべてやめ、画像通りの正しいフォルダだけをストレートに見に行きます
+    detected_dir <- "tests/test-data"
+    fs <- list.files(path = detected_dir, pattern = "\\.rds$", full.names = TRUE, recursive = FALSE)
     if (length(fs) > 0) {
-      ignore_keywords <- c("1min.csv", "1mini")
-      pattern_ignore <- paste(ignore_keywords, collapse = "|")
-      if (pattern_ignore != "") { fs <- fs[!grepl(pattern_ignore, basename(fs), ignore.case = TRUE)] }
+      # 1. ファイル名からソート順（分換算）を計算
       file_names <- basename(fs)
       sort_minutes <- sapply(file_names, function(x) {
         num <- as.numeric(gsub("[^0-9]", "", x))
@@ -75,11 +65,32 @@ server <- function(input, output, session) {
         if (grepl("hour|h", x, ignore.case = TRUE)) return(num * 60) else return(num)
       })
       fs <- fs[order(sort_minutes)]
+      
       cat("[💡確定]", detected_dir, "から選別・ソート後のファイル数:", length(fs), "個をUIに反映します。\n")
-      choices_list <- setNames(fs, basename(fs))
+      
+      # 2. 画面の表示名（見た目）を「1min」や「5min」のような純粋な名前だけに統一
+      clean_names <- gsub("\\.csv_.*\\.rds$|\\.csv\\.rds$|\\.rds$", "", basename(fs), ignore.case = TRUE)
+      choices_list <- setNames(fs, clean_names)
+      
+      # 3. これで完全解決：名前のダブり（1minが複数ある状態）を自動で1つに集約します
+      choices_list <- choices_list[!duplicated(names(choices_list))]
+      # --- 【今回の修正】表示名から拡張子を削る2行をここに組み込みました ---
+      # 表示名から拡張子を削る処理
+      clean_names <- gsub("\\.csv\\.rds$|\\.rds$", "", basename(fs), ignore.case = TRUE)
+      
+      # 補足: さらに細かなバージョン表記（_v9_utc_final 等）も削って「1min」等に統一する場合
+      clean_names <- gsub("(_v[0-9]+|_[a-z_]+)+$", "", clean_names, ignore.case = TRUE)
+      
+      choices_list <- setNames(fs, clean_names)
+      
+      # ★ここを追加：画面表示名（1min等）のダブりを完全に除去し、ユニークなものだけに絞り込みます
+      choices_list <- choices_list[!duplicated(names(choices_list))]
+      
+      # 割り当て処理（元からある処理）
       choices_list_o <- c("なし" = "", choices_list)
       updateSelectInput(session, "file_m", choices = choices_list)
       updateSelectInput(session, "file_o", choices = choices_list_o)
+     
     } else {
       cat("[❌警告] 表示できるファイルがありません。\n")
       updateSelectInput(session, "file_m", choices = c("※ファイルなし" = ""))
