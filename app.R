@@ -70,35 +70,35 @@ server <- function(input, output, session) {
       
       # 2. 画面の表示名（見た目）を「1min」や「5min」のような純粋な名前だけに統一
       clean_names <- gsub("\\.csv_.*\\.rds$|\\.csv\\.rds$|\\.rds$", "", basename(fs), ignore.case = TRUE)
-      choices_list <- setNames(fs, clean_names)
       
-      # 3. これで完全解決：名前のダブり（1minが複数ある状態）を自動で1つに集約します
-      choices_list <- choices_list[!duplicated(names(choices_list))]
-      # --- 【今回の修正】表示名から拡張子を削る2行をここに組み込みました ---
-      # 表示名から拡張子を削る処理
-      clean_names <- gsub("\\.csv\\.rds$|\\.rds$", "", basename(fs), ignore.case = TRUE)
-      
-      # 補足: さらに細かなバージョン表記（_v9_utc_final 等）も削って「1min」等に統一する場合
+      # さらに細かなバージョン表記（_v9_utc_final 等）も削って「1min」等に統一
       clean_names <- gsub("(_v[0-9]+|_[a-z_]+)+$", "", clean_names, ignore.case = TRUE)
       
+      # いったん選択肢のリストを組み立てる
       choices_list <- setNames(fs, clean_names)
       
-      # ★ここを追加：画面表示名（1min等）のダブりを完全に除去し、ユニークなものだけに絞り込みます
+      # =================================================================
+      # ★【最高精度の修正】画面に表示される「見た目の名前」からノイズを完全に消し去ります
+      # =================================================================
+      # 画面上の名前（names）が「1mini」または「1mini.csv」または「1min.csv」になっているものを完全に除外
+      bad_display_names <- names(choices_list) %in% c("1mini", "1mini.csv", "1min.csv")
+      choices_list <- choices_list[!bad_display_names]
+      
+      # 3. 画面表示名（1min等）のダブりを完全に除去し、純粋な1つの「1min」だけに絞り込みます
       choices_list <- choices_list[!duplicated(names(choices_list))]
       
       # 割り当て処理（元からある処理）
       choices_list_o <- c("なし" = "", choices_list)
       updateSelectInput(session, "file_m", choices = choices_list)
       updateSelectInput(session, "file_o", choices = choices_list_o)
-     
+      
     } else {
       cat("[❌警告] 表示できるファイルがありません。\n")
       updateSelectInput(session, "file_m", choices = c("※ファイルなし" = ""))
       updateSelectInput(session, "file_o", choices = c("なし" = ""))
     }
     cat("===================================\n\n")
-  })
-  
+  })   
   res_data <- eventReactive(input$run, {
     req(input$file_m)
     if(input$file_m == "" || grepl("^※", input$file_m)) return(NULL)
