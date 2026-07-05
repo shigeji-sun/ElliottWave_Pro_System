@@ -22,3 +22,5 @@
 ^user_drawings\.rds$
 ^user_texts\.rds$
 ^www$
+^.*\.Rproj$
+^\.Rproj\.user$
