@@ -13,8 +13,7 @@ library(tidyr)
 # Shiny 1.5.0以降、R/ フォルダは自動ロードされますが、
 # 明示的な読み込み順が必要な場合はここで制御します。
 if (!exists(".AUDIT_INITIALIZED")) {
-  source("R/load_data.R")
-  source("R/wave_logic.R")
+  
   
   # 監査エンジンの二重起動を物理的に防止
   .AUDIT_INITIALIZED <<- TRUE

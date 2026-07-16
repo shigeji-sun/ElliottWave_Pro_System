@@ -1,3 +1,4 @@
+#C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/DESCRIPTION
 Package: ElliottWavePro
 Type: Package
 Title: Elliott Wave Pro Trading System
@@ -7,6 +8,14 @@ Maintainer: User <user@example.com>
 Description: Professional Elliott Wave and technical analysis trading tool implemented with Shiny and Plotly.
 License: MIT + file LICENSE
 Encoding: UTF-8
-Imports: shiny, plotly, dplyr, lubridate, TTR, tidyr, ggplot2, magrittr, zoo, gert
-Suggests: testthat
+LazyData: true
+Imports:
+    shiny,
+    plotly,
+    DT,
+    TTR,
+    stats,
+    utils
+Suggests:
+    testthat
 RoxygenNote: 7.3.3

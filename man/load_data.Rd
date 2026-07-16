@@ -2,16 +2,18 @@
 % Please edit documentation in R/load_data.R
 \name{load_data}
 \alias{load_data}
-\title{拡張子自動判別・時系列ソート・LOCF補完付き読み込み関数}
+\title{CSVデータを読み込む}
 \usage{
-load_data(file_path)
+load_data(path, encoding = "UTF-8")
 }
 \arguments{
-\item{file_path}{読み込み対象ファイルのフルパス}
+\item{path}{CSVファイルのパス}
+
+\item{encoding}{文字コード}
 }
 \value{
-整形済みのデータフレーム
+data.frame
 }
 \description{
-拡張子自動判別・時系列ソート・LOCF補完付き読み込み関数
+CSVデータを読み込む
 }
