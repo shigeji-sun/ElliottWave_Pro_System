@@ -1,6 +1,6 @@
 # C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/R/audit.R
 
-# --- [1] 階層構造図（折り畳み式HTML） ---
+# --- [1] Hierarchical diagram (collapsible HTML) ---
 generate_hierarchy_html <- function(path) {
   all_files <- list.files(path, recursive = TRUE, full.names = FALSE)
   if(length(all_files) == 0) return(shiny::tags$div("❌ ファイルが見つかりません"))

@@ -1,7 +1,7 @@
 #C:/Users/user/Desktop/test8/debugTool8/ElliottWave_Pro_System/R/wave_logic.R
 # v8.98 [Final Core: Dual-Candle overlay, RSI, Audit & Text-Attributes]
 
-#' エリオット鉄則 (v8.57 刷新案 準拠)
+#' Elliott rules (aligned with v8.57 refresh plan)
 #' @export
 calculate_elliott_analysis <- function(df, zz_vec) {
   idx <- which(!is.na(zz_vec))

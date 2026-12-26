@@ -2,10 +2,10 @@
 % Please edit documentation in R/wave_logic.R
 \name{calculate_elliott_analysis}
 \alias{calculate_elliott_analysis}
-\title{エリオット鉄則 (v8.57 刷新案 準拠)}
+\title{Elliott rules (aligned with v8.57 refresh plan)}
 \usage{
 calculate_elliott_analysis(df, zz_vec)
 }
 \description{
-エリオット鉄則 (v8.57 刷新案 準拠)
+Elliott rules (aligned with v8.57 refresh plan)
 }
